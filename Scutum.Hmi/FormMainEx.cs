@@ -139,37 +139,9 @@ namespace Scutum.Hmi
                 if (execResult.Status.ToString() == "Success")
                 {
                     var dataResult = JsonConvert.DeserializeObject<QueryResult<WorkOrder>>(execResult.Data);
-
-                    //对工单属性进行简单的处理
                     if (_WorkOrders != null)
                         _WorkOrders.Clear();
                     _WorkOrders = dataResult.Collection;
-                    if (_WorkOrders != null && _WorkOrders.Count > 0)
-                    {
-                        foreach (var item in _WorkOrders)
-                        {
-                            //拆分产品名称ProductName,按照/拆分
-                            var invProps = item.ProductName.Split('/');
-                            item.ProductProp1 = invProps.Length < 1 ? "" : invProps[0];
-                            item.ProductProp2 = invProps.Length < 2 ? "" : invProps[1];
-                            item.ProductProp3 = invProps.Length < 3 ? "" : invProps[2];
-
-                            //读取Prop
-                            if (item.WorkOrderPropItem != null && item.WorkOrderPropItem.Count > 0)
-                            {
-                                var items = item.WorkOrderPropItem.ToList();
-                                item.OrderProp1 = items.FirstOrDefault(a => a.WorkOrderPropName == "带头根数") == null ? "" : items.FirstOrDefault(a => a.WorkOrderPropName == "带头根数").WorkOrderPropValue;
-                                item.OrderProp2 = items.FirstOrDefault(a => a.WorkOrderPropName == "加热1段") == null ? "" : items.FirstOrDefault(a => a.WorkOrderPropName == "加热1段").WorkOrderPropValue;
-                                item.OrderProp3 = items.FirstOrDefault(a => a.WorkOrderPropName == "加热2段") == null ? "" : items.FirstOrDefault(a => a.WorkOrderPropName == "加热2段").WorkOrderPropValue;
-                                item.OrderProp4 = items.FirstOrDefault(a => a.WorkOrderPropName == "加热3段") == null ? "" : items.FirstOrDefault(a => a.WorkOrderPropName == "加热3段").WorkOrderPropValue;
-                                item.OrderProp5 = items.FirstOrDefault(a => a.WorkOrderPropName == "均热段") == null ? "" : items.FirstOrDefault(a => a.WorkOrderPropName == "均热段").WorkOrderPropValue;
-                                item.OrderProp6 = items.FirstOrDefault(a => a.WorkOrderPropName == "线温") == null ? "" : items.FirstOrDefault(a => a.WorkOrderPropName == "线温").WorkOrderPropValue;
-                                item.OrderProp7 = items.FirstOrDefault(a => a.WorkOrderPropName == "铅温") == null ? "" : items.FirstOrDefault(a => a.WorkOrderPropName == "铅温").WorkOrderPropValue;
-                                item.OrderProp8 = items.FirstOrDefault(a => a.WorkOrderPropName == "车速") == null ? "" : items.FirstOrDefault(a => a.WorkOrderPropName == "车速").WorkOrderPropValue;
-                            }
-                        }
-                    }
-
                     gridWorkOrder.DataSource = _WorkOrders;
                 }
                 else
@@ -185,7 +157,7 @@ namespace Scutum.Hmi
             }
         }
 
-        private void LoadWorkOrderHistoryData(DateTime startTime, DateTime endTime)
+        private void LoadWorkOrderData(DateTime startTime, DateTime endTime)
         {
             try
             {
@@ -234,32 +206,6 @@ namespace Scutum.Hmi
                     //对工单属性进行简单的处理
                     _WorkOrders.Clear();
                     _WorkOrders = dataResult.Collection;
-                    if (_WorkOrders != null && _WorkOrders.Count > 0)
-                    {
-                        foreach (var item in _WorkOrders)
-                        {
-                            //拆分产品名称ProductName,按照/拆分
-                            var invProps = item.ProductName.Split('/');
-                            item.ProductProp1 = invProps.Length < 1 ? "" : invProps[0];
-                            item.ProductProp2 = invProps.Length < 2 ? "" : invProps[1];
-                            item.ProductProp3 = invProps.Length < 3 ? "" : invProps[2];
-
-                            //读取Prop
-                            if (item.WorkOrderPropItem != null && item.WorkOrderPropItem.Count > 0)
-                            {
-                                var items = item.WorkOrderPropItem.ToList();
-                                item.OrderProp1 = items.FirstOrDefault(a => a.WorkOrderPropName == "带头根数") == null ? "" : items.FirstOrDefault(a => a.WorkOrderPropName == "带头根数").WorkOrderPropValue;
-                                item.OrderProp2 = items.FirstOrDefault(a => a.WorkOrderPropName == "加热1段") == null ? "" : items.FirstOrDefault(a => a.WorkOrderPropName == "加热1段").WorkOrderPropValue;
-                                item.OrderProp3 = items.FirstOrDefault(a => a.WorkOrderPropName == "加热2段") == null ? "" : items.FirstOrDefault(a => a.WorkOrderPropName == "加热2段").WorkOrderPropValue;
-                                item.OrderProp4 = items.FirstOrDefault(a => a.WorkOrderPropName == "加热3段") == null ? "" : items.FirstOrDefault(a => a.WorkOrderPropName == "加热3段").WorkOrderPropValue;
-                                item.OrderProp5 = items.FirstOrDefault(a => a.WorkOrderPropName == "均热段") == null ? "" : items.FirstOrDefault(a => a.WorkOrderPropName == "均热段").WorkOrderPropValue;
-                                item.OrderProp6 = items.FirstOrDefault(a => a.WorkOrderPropName == "线温") == null ? "" : items.FirstOrDefault(a => a.WorkOrderPropName == "线温").WorkOrderPropValue;
-                                item.OrderProp7 = items.FirstOrDefault(a => a.WorkOrderPropName == "铅温") == null ? "" : items.FirstOrDefault(a => a.WorkOrderPropName == "铅温").WorkOrderPropValue;
-                                item.OrderProp8 = items.FirstOrDefault(a => a.WorkOrderPropName == "车速") == null ? "" : items.FirstOrDefault(a => a.WorkOrderPropName == "车速").WorkOrderPropValue;
-                            }
-                        }
-                    }
-
                     gridWorkOrder.DataSource = _WorkOrders;
                 }
                 else
@@ -334,37 +280,14 @@ namespace Scutum.Hmi
                 workOrder = viewWorkOrder.GetFocusedRow() as WorkOrder;
             switch (windowsUIButton.Caption)
             {
-                case "数据刷新":
-                    var id = 0;
-                    if (viewWorkOrder.GetFocusedRowCellValue("WorkOrderID") != null)
-                    {
-                        id = Convert.ToInt32(viewWorkOrder.GetFocusedRowCellValue("WorkOrderID"));
-                    }
-
-                    LoadWorkOrderExecutionData();
-
-                    if (id > 0)
-                    {
-                        for (int i = 0; i < viewWorkOrder.DataRowCount; i++)
-                        {
-                            object cellValue = viewWorkOrder.GetRowCellValue(i, "WorkOrderID");
-                            if (cellValue != null && cellValue.ToString() == id.ToString())
-                            {
-                                int rowIndex = i;
-                                viewWorkOrder.FocusedRowHandle = rowIndex;
-                                break;
-                            }
-                        }
-                    }
-                    break;
-                case "历史查找":
+                case "过滤":
                     FormWoFilter filter = new FormWoFilter();
                     if (filter.ShowDialog() == DialogResult.OK)
                     {
                         _StartDateTime = filter._StartDateTime;
                         _EndDateTime = filter._EndDateTime;
 
-                        LoadWorkOrderHistoryData(_StartDateTime, _EndDateTime);
+                        LoadWorkOrderData(_StartDateTime, _EndDateTime);
                     }
                     break;
                
@@ -422,11 +345,6 @@ namespace Scutum.Hmi
             }
         }
 
-        /// <summary>
-        /// 热处理工单
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void viewWorkOrder_CustomDrawCell(object sender, DevExpress.XtraGrid.Views.Base.RowCellCustomDrawEventArgs e)
         {
             if (e.Column.FieldName == "OrderStatus")
@@ -470,24 +388,6 @@ namespace Scutum.Hmi
                 e.Appearance.ForeColor = System.Drawing.Color.Black;
             }
 
-            if (e.Column.FieldName == "ProductProp1")
-            {
-                e.Appearance.BackColor = System.Drawing.Color.Yellow;
-                e.Appearance.ForeColor = System.Drawing.Color.Black;
-            }
-
-            if (e.Column.FieldName == "ProductProp2")
-            {
-                e.Appearance.BackColor = System.Drawing.Color.Yellow;
-                e.Appearance.ForeColor = System.Drawing.Color.Black;
-            }
-
-            if (e.Column.FieldName == "ProductProp3")
-            {
-                e.Appearance.BackColor = System.Drawing.Color.Yellow;
-                e.Appearance.ForeColor = System.Drawing.Color.Black;
-            }
-
             if (e.Column.FieldName == "CompletionQuantity")
             {
                 e.Appearance.BackColor = System.Drawing.Color.Yellow;
@@ -495,11 +395,6 @@ namespace Scutum.Hmi
             }
         }
 
-        /// <summary>
-        /// 热处理工单
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void viewWorkOrder_CustomUnboundColumnData(object sender, DevExpress.XtraGrid.Views.Base.CustomColumnDataEventArgs e)
         {
             WorkOrder workOrder = e.Row as WorkOrder;
@@ -534,17 +429,6 @@ namespace Scutum.Hmi
                                     workOrder.ImageUrl = GlobalArgs.Host + "DefaultImage/" + invs[0].InventoryTypeIcon;
                                 }
                             }
-                            //读取Prop
-                            //if (invs[0].InventoryPropItem != null)
-                            //{
-                            //    var items = invs[0].InventoryPropItem.ToList();
-                            //    workOrder.ProductProp1 = items.Count < 1 ? string.Empty : items[0].InventoryPropValue;
-                            //    workOrder.ProductProp2 = items.Count < 2 ? string.Empty : items[1].InventoryPropValue;
-                            //    workOrder.ProductProp3 = items.Count < 3 ? string.Empty : items[2].InventoryPropValue;
-                            //    workOrder.ProductProp4 = items.Count < 4 ? string.Empty : items[3].InventoryPropValue;
-                            //    workOrder.ProductProp5 = items.Count < 5 ? string.Empty : items[4].InventoryPropValue;
-                            //    workOrder.ProductProp6 = items.Count < 6 ? string.Empty : items[5].InventoryPropValue;
-                            //}
                         }
                     }
                 }
@@ -568,9 +452,5 @@ namespace Scutum.Hmi
             }
         }
 
-        private void imgLogo_EditValueChanged(object sender, EventArgs e)
-        {
-
-        }
     }
 }

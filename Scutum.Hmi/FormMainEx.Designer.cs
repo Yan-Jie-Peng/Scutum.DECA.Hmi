@@ -183,7 +183,6 @@
             this.imgLogo.Size = new System.Drawing.Size(261, 87);
             this.imgLogo.StyleController = this.layoutControl1;
             this.imgLogo.TabIndex = 14;
-            this.imgLogo.EditValueChanged += new System.EventHandler(this.imgLogo_EditValueChanged);
             // 
             // nvfMain
             // 
