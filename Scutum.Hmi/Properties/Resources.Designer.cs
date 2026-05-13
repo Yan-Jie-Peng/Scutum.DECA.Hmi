@@ -63,19 +63,9 @@ namespace Scutum.Hmi.Properties {
         /// <summary>
         ///   查找 System.Drawing.Bitmap 类型的本地化资源。
         /// </summary>
-        internal static System.Drawing.Bitmap HL {
+        internal static System.Drawing.Bitmap DecaLogo {
             get {
-                object obj = ResourceManager.GetObject("HL", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   查找 System.Drawing.Bitmap 类型的本地化资源。
-        /// </summary>
-        internal static System.Drawing.Bitmap HLS {
-            get {
-                object obj = ResourceManager.GetObject("HLS", resourceCulture);
+                object obj = ResourceManager.GetObject("DecaLogo", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

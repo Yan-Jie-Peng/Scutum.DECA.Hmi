@@ -36,6 +36,7 @@
             this.layoutControlItem4 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
             this.emptySpaceItem1 = new DevExpress.XtraLayout.EmptySpaceItem();
+            this.emptySpaceItem2 = new DevExpress.XtraLayout.EmptySpaceItem();
             this.imgLogo = new DevExpress.XtraEditors.PictureEdit();
             this.txtPassword = new DevExpress.XtraEditors.TextEdit();
             this.txtUserCode = new DevExpress.XtraEditors.TextEdit();
@@ -48,6 +49,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItem1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItem2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.imgLogo.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtPassword.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtUserCode.Properties)).BeginInit();
@@ -109,7 +111,8 @@
             this.layoutControlItem4,
             this.layoutControlItem1,
             this.layoutPassword,
-            this.emptySpaceItem1});
+            this.emptySpaceItem1,
+            this.emptySpaceItem2});
             this.Root.Name = "Root";
             this.Root.Size = new System.Drawing.Size(403, 264);
             this.Root.TextVisible = false;
@@ -146,9 +149,17 @@
             this.emptySpaceItem1.Size = new System.Drawing.Size(163, 42);
             this.emptySpaceItem1.TextSize = new System.Drawing.Size(0, 0);
             // 
+            // emptySpaceItem2
+            // 
+            this.emptySpaceItem2.AllowHotTrack = false;
+            this.emptySpaceItem2.Location = new System.Drawing.Point(0, 188);
+            this.emptySpaceItem2.Name = "emptySpaceItem2";
+            this.emptySpaceItem2.Size = new System.Drawing.Size(383, 14);
+            this.emptySpaceItem2.TextSize = new System.Drawing.Size(0, 0);
+            // 
             // imgLogo
             // 
-            this.imgLogo.EditValue = ((object)(resources.GetObject("imgLogo.EditValue")));
+            this.imgLogo.EditValue = global::Scutum.Hmi.Properties.Resources.DecaLogo;
             this.imgLogo.Location = new System.Drawing.Point(12, 12);
             this.imgLogo.Margin = new System.Windows.Forms.Padding(4);
             this.imgLogo.Name = "imgLogo";
@@ -156,7 +167,6 @@
             this.imgLogo.Properties.Appearance.Options.UseBackColor = true;
             this.imgLogo.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             this.imgLogo.Properties.ShowCameraMenuItem = DevExpress.XtraEditors.Controls.CameraMenuItemVisibility.Auto;
-            this.imgLogo.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom;
             this.imgLogo.Size = new System.Drawing.Size(370, 98);
             this.imgLogo.StyleController = this.layoutControl1;
             this.imgLogo.TabIndex = 13;
@@ -169,7 +179,7 @@
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Properties.AutoHeight = false;
             this.txtPassword.Properties.UseSystemPasswordChar = true;
-            this.txtPassword.Size = new System.Drawing.Size(265, 53);
+            this.txtPassword.Size = new System.Drawing.Size(265, 39);
             this.txtPassword.StyleController = this.layoutControl1;
             this.txtPassword.TabIndex = 12;
             // 
@@ -212,7 +222,7 @@
             this.layoutPassword.Control = this.txtPassword;
             this.layoutPassword.Location = new System.Drawing.Point(0, 145);
             this.layoutPassword.Name = "layoutPassword";
-            this.layoutPassword.Size = new System.Drawing.Size(383, 57);
+            this.layoutPassword.Size = new System.Drawing.Size(383, 43);
             this.layoutPassword.Text = "密码：";
             this.layoutPassword.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize;
             this.layoutPassword.TextSize = new System.Drawing.Size(109, 39);
@@ -239,6 +249,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItem1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItem2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.imgLogo.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtPassword.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtUserCode.Properties)).EndInit();
@@ -264,5 +275,6 @@
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItem4;
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItem1;
         private DevExpress.XtraLayout.EmptySpaceItem emptySpaceItem1;
+        private DevExpress.XtraLayout.EmptySpaceItem emptySpaceItem2;
     }
 }

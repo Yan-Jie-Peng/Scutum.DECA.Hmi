@@ -81,7 +81,7 @@
             this.xrTable2,
             this.xrBarCode1});
             this.Detail.Dpi = 254F;
-            this.Detail.HeightF = 298F;
+            this.Detail.HeightF = 420F;
             this.Detail.HierarchyPrintOptions.Indent = 50.8F;
             this.Detail.Name = "Detail";
             // 
@@ -137,7 +137,6 @@
             // xrPictureBox1
             // 
             this.xrPictureBox1.Dpi = 254F;
-            this.xrPictureBox1.ImageSource = new DevExpress.XtraPrinting.Drawing.ImageSource(global::Scutum.Hmi.Properties.Resources.HLS, true);
             this.xrPictureBox1.LocationFloat = new DevExpress.Utils.PointFloat(365.7928F, 186.8475F);
             this.xrPictureBox1.Name = "xrPictureBox1";
             this.xrPictureBox1.SizeF = new System.Drawing.SizeF(125F, 105F);
@@ -375,8 +374,8 @@
             this.Dpi = 254F;
             this.Font = new System.Drawing.Font("Arial", 9.75F);
             this.Margins = new System.Drawing.Printing.Margins(0, 0, 1, 1);
-            this.PageHeight = 300;
-            this.PageWidth = 500;
+            this.PageHeight = 420;
+            this.PageWidth = 1000;
             this.PaperKind = System.Drawing.Printing.PaperKind.Custom;
             this.Parameters.AddRange(new DevExpress.XtraReports.Parameters.Parameter[] {
             this.PrintUserName});

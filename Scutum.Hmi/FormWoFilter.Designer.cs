@@ -60,7 +60,7 @@
             this.layoutControl1.Location = new System.Drawing.Point(0, 0);
             this.layoutControl1.Name = "layoutControl1";
             this.layoutControl1.Root = this.layoutControlGroup1;
-            this.layoutControl1.Size = new System.Drawing.Size(450, 126);
+            this.layoutControl1.Size = new System.Drawing.Size(322, 126);
             this.layoutControl1.TabIndex = 0;
             this.layoutControl1.Text = "layoutControl1";
             // 
@@ -68,10 +68,10 @@
             // 
             this.btnOK.ImageOptions.ImageToTextAlignment = DevExpress.XtraEditors.ImageAlignToText.LeftCenter;
             this.btnOK.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("btnOK.ImageOptions.SvgImage")));
-            this.btnOK.Location = new System.Drawing.Point(334, 76);
+            this.btnOK.Location = new System.Drawing.Point(236, 76);
             this.btnOK.Margin = new System.Windows.Forms.Padding(5);
             this.btnOK.Name = "btnOK";
-            this.btnOK.Size = new System.Drawing.Size(104, 36);
+            this.btnOK.Size = new System.Drawing.Size(74, 36);
             this.btnOK.StyleController = this.layoutControl1;
             this.btnOK.TabIndex = 24;
             this.btnOK.Text = "确定";
@@ -87,15 +87,15 @@
             this.layoutControlItem4,
             this.emptySpaceItem2});
             this.layoutControlGroup1.Name = "layoutControlGroup1";
-            this.layoutControlGroup1.Size = new System.Drawing.Size(450, 126);
+            this.layoutControlGroup1.Size = new System.Drawing.Size(322, 126);
             this.layoutControlGroup1.TextVisible = false;
             // 
             // layoutControlItem4
             // 
             this.layoutControlItem4.Control = this.btnOK;
-            this.layoutControlItem4.Location = new System.Drawing.Point(322, 64);
+            this.layoutControlItem4.Location = new System.Drawing.Point(224, 64);
             this.layoutControlItem4.Name = "layoutControlItem4";
-            this.layoutControlItem4.Size = new System.Drawing.Size(108, 42);
+            this.layoutControlItem4.Size = new System.Drawing.Size(78, 42);
             this.layoutControlItem4.TextSize = new System.Drawing.Size(0, 0);
             this.layoutControlItem4.TextVisible = false;
             // 
@@ -104,7 +104,7 @@
             this.emptySpaceItem2.AllowHotTrack = false;
             this.emptySpaceItem2.Location = new System.Drawing.Point(0, 64);
             this.emptySpaceItem2.Name = "emptySpaceItem2";
-            this.emptySpaceItem2.Size = new System.Drawing.Size(322, 42);
+            this.emptySpaceItem2.Size = new System.Drawing.Size(224, 42);
             this.emptySpaceItem2.TextSize = new System.Drawing.Size(0, 0);
             // 
             // dateEnd
@@ -116,7 +116,7 @@
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.dateEnd.Properties.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.dateEnd.Size = new System.Drawing.Size(334, 28);
+            this.dateEnd.Size = new System.Drawing.Size(206, 28);
             this.dateEnd.StyleController = this.layoutControl1;
             this.dateEnd.TabIndex = 5;
             // 
@@ -129,7 +129,7 @@
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.dateStart.Properties.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.dateStart.Size = new System.Drawing.Size(334, 28);
+            this.dateStart.Size = new System.Drawing.Size(206, 28);
             this.dateStart.StyleController = this.layoutControl1;
             this.dateStart.TabIndex = 4;
             // 
@@ -139,7 +139,7 @@
             this.layoutControlItem1.CustomizationFormText = "开始日期：";
             this.layoutControlItem1.Location = new System.Drawing.Point(0, 0);
             this.layoutControlItem1.Name = "layoutControlItem1";
-            this.layoutControlItem1.Size = new System.Drawing.Size(430, 32);
+            this.layoutControlItem1.Size = new System.Drawing.Size(302, 32);
             this.layoutControlItem1.Text = "开始日期：";
             this.layoutControlItem1.TextSize = new System.Drawing.Size(80, 21);
             // 
@@ -148,7 +148,7 @@
             this.layoutControlItem2.Control = this.dateEnd;
             this.layoutControlItem2.Location = new System.Drawing.Point(0, 32);
             this.layoutControlItem2.Name = "layoutControlItem2";
-            this.layoutControlItem2.Size = new System.Drawing.Size(430, 32);
+            this.layoutControlItem2.Size = new System.Drawing.Size(302, 32);
             this.layoutControlItem2.Text = "结束日期：";
             this.layoutControlItem2.TextSize = new System.Drawing.Size(80, 21);
             // 
@@ -156,7 +156,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(450, 126);
+            this.ClientSize = new System.Drawing.Size(322, 126);
             this.Controls.Add(this.layoutControl1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.IconOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("FormWoFilter.IconOptions.SvgImage")));
