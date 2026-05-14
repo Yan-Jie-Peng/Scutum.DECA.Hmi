@@ -113,7 +113,7 @@ namespace Scutum.Hmi
                 {
                     new QueryFilter
                     {
-                        FieldName = "WorkCenterID",
+                        FieldName = "SiteID",
                         Operator = QueryFilterOperator.Equals,
                         FieldValues = new List<string>{ GlobalArgs.WorkCenterID }
                     },
@@ -133,7 +133,7 @@ namespace Scutum.Hmi
                 });
                 var postData = JsonConvert.SerializeObject(queryCondition);
                 //调用生产工单的查询接口
-                var result = HttpHelper.HttpPostDefault(@"api/WorkOrder/GetList", postData);
+                var result = HttpHelper.HttpPostDefault(@"api/OrderMgmt/GetWorkOrderList", postData);
                 //判断接口返回的值
                 var execResult = JsonConvert.DeserializeObject<ExecResult>(result);
                 if (execResult.Status.ToString() == "Success")

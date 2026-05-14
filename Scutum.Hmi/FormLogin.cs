@@ -20,7 +20,7 @@ namespace Scutum.Hmi
             try
             {
                 //调用Loin接口
-                var result = HttpHelper.HttpGet(GlobalArgs.Host + @"api/User/Login?userCode=" + userCode + "&password=" + password, null, "application/json");
+                var result = HttpHelper.HttpGet(GlobalArgs.Host + @"api/SystemMgmt/Login?userCode=" + userCode + "&password=" + password, null, "application/json");
                 //判断接口返回的值
                 var execResult = JsonConvert.DeserializeObject<ExecResult>(result);
                 //登录成功
