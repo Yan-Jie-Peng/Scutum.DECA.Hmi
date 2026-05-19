@@ -179,11 +179,59 @@
     <Compile Include="FormLogin.Designer.cs">
       <DependentUpon>FormLogin.cs</DependentUpon>
     </Compile>
+    <Compile Include="RptMwContainer.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="RptMwContainer.Designer.cs">
+      <DependentUpon>RptMwContainer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RptSimple2Container.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="RptSimple2Container.Designer.cs">
+      <DependentUpon>RptSimple2Container.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RptStandardContainer.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="RptStandardContainer.Designer.cs">
+      <DependentUpon>RptStandardContainer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RptSimpleContainer.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="RptSimpleContainer.Designer.cs">
+      <DependentUpon>RptSimpleContainer.cs</DependentUpon>
+    </Compile>
     <Compile Include="RptDuplexContainer.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="RptDuplexContainer.Designer.cs">
       <DependentUpon>RptDuplexContainer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UcMwContainer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UcMwContainer.Designer.cs">
+      <DependentUpon>UcMwContainer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UcSimple2Container.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UcSimple2Container.Designer.cs">
+      <DependentUpon>UcSimple2Container.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UcStandardContainer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UcStandardContainer.Designer.cs">
+      <DependentUpon>UcStandardContainer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UcSimpleContainer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UcSimpleContainer.Designer.cs">
+      <DependentUpon>UcSimpleContainer.cs</DependentUpon>
     </Compile>
     <Compile Include="UcDuplexContainer.cs">
       <SubType>UserControl</SubType>
@@ -220,8 +268,32 @@
     <EmbeddedResource Include="FormLogin.resx">
       <DependentUpon>FormLogin.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="RptMwContainer.resx">
+      <DependentUpon>RptMwContainer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RptSimple2Container.resx">
+      <DependentUpon>RptSimple2Container.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RptStandardContainer.resx">
+      <DependentUpon>RptStandardContainer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RptSimpleContainer.resx">
+      <DependentUpon>RptSimpleContainer.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="RptDuplexContainer.resx">
       <DependentUpon>RptDuplexContainer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UcMwContainer.resx">
+      <DependentUpon>UcMwContainer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UcSimple2Container.resx">
+      <DependentUpon>UcSimple2Container.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UcStandardContainer.resx">
+      <DependentUpon>UcStandardContainer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UcSimpleContainer.resx">
+      <DependentUpon>UcSimpleContainer.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UcDuplexContainer.resx">
       <DependentUpon>UcDuplexContainer.cs</DependentUpon>

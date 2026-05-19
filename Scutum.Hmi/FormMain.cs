@@ -26,5 +26,32 @@ namespace Scutum.Hmi
             ucDuplexContainer.Dock = DockStyle.Fill;
             ucDuplexContainer.Show();
         }
+
+        private void btnSimpleContainer_Click(object sender, EventArgs e)
+        {
+            UcSimpleContainer ucSimpleContainer = new UcSimpleContainer();
+            ucContainer.Controls.Clear();
+            ucContainer.AddControl(ucSimpleContainer);
+            ucSimpleContainer.Dock = DockStyle.Fill;
+            ucSimpleContainer.Show();
+        }
+
+        private void btnStandardPack_Click(object sender, EventArgs e)
+        {
+            UcStandardContainer ucStandardContainer = new UcStandardContainer();
+            ucContainer.Controls.Clear();
+            ucContainer.AddControl(ucStandardContainer);
+            ucStandardContainer.Dock = DockStyle.Fill;
+            ucStandardContainer.Show();
+        }
+
+        private void btnMwPack_Click(object sender, EventArgs e)
+        {
+            UcMwContainer ucMwContainer = new UcMwContainer();
+            ucContainer.Controls.Clear();
+            ucContainer.AddControl(ucMwContainer);
+            ucMwContainer.Dock = DockStyle.Fill;
+            ucMwContainer.Show();
+        }
     }
 }

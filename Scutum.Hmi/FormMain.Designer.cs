@@ -92,6 +92,7 @@
             this.btnSimpleContainer.Name = "btnSimpleContainer";
             this.btnSimpleContainer.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.btnSimpleContainer.Text = "单联周转箱";
+            this.btnSimpleContainer.Click += new System.EventHandler(this.btnSimpleContainer_Click);
             // 
             // accordionControlElement5
             // 
@@ -107,12 +108,14 @@
             this.btnStandardPack.Name = "btnStandardPack";
             this.btnStandardPack.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.btnStandardPack.Text = "标准产品包装箱";
+            this.btnStandardPack.Click += new System.EventHandler(this.btnStandardPack_Click);
             // 
             // btnMwPack
             // 
             this.btnMwPack.Name = "btnMwPack";
             this.btnMwPack.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.btnMwPack.Text = "明纬产品包装箱";
+            this.btnMwPack.Click += new System.EventHandler(this.btnMwPack_Click);
             // 
             // fluentDesignFormControl1
             // 
