@@ -18,7 +18,7 @@ namespace Scutum.Hmi
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FormMainEx());
+            Application.Run(new FormMain());
         }
     }
 }

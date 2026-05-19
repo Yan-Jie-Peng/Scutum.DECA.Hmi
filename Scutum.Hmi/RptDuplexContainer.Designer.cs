@@ -1,6 +1,6 @@
 ﻿namespace Scutum.Hmi
 {
-    partial class RptLabel
+    partial class RptDuplexContainer
     {
         /// <summary>
         /// Required designer variable.

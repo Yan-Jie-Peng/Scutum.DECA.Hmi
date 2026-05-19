@@ -6,9 +6,9 @@ using DevExpress.XtraReports.UI;
 
 namespace Scutum.Hmi
 {
-    public partial class RptLabel : DevExpress.XtraReports.UI.XtraReport
+    public partial class RptDuplexContainer : DevExpress.XtraReports.UI.XtraReport
     {
-        public RptLabel()
+        public RptDuplexContainer()
         {
             InitializeComponent();
         }

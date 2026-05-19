@@ -331,7 +331,7 @@ namespace Scutum.Hmi
                         workOrders.Add(workOrder);
                     }
 
-                    RptLabel rptLabel = new RptLabel();
+                    RptDuplexContainer rptLabel = new RptDuplexContainer();
                     rptLabel.Parameters["PrintUserName"].Value = GlobalArgs.UserName;
                     rptLabel.ShowPrintMarginsWarning = false;
                     rptLabel.DataSource = workOrders;
