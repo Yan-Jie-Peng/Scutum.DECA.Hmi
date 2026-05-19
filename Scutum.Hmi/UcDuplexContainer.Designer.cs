@@ -99,6 +99,7 @@
             this.btnPrint.StyleController = this.layoutControl1;
             this.btnPrint.TabIndex = 11;
             this.btnPrint.Text = "打印";
+            this.btnPrint.Click += new System.EventHandler(this.btnPrint_Click);
             // 
             // btnPreview
             // 
@@ -109,11 +110,13 @@
             this.btnPreview.StyleController = this.layoutControl1;
             this.btnPreview.TabIndex = 10;
             this.btnPreview.Text = "预览";
+            this.btnPreview.Click += new System.EventHandler(this.btnPreview_Click);
             // 
             // txtRptQty
             // 
             this.txtRptQty.Location = new System.Drawing.Point(872, 140);
             this.txtRptQty.Name = "txtRptQty";
+            this.txtRptQty.Properties.EditFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.txtRptQty.Size = new System.Drawing.Size(203, 28);
             this.txtRptQty.StyleController = this.layoutControl1;
             this.txtRptQty.TabIndex = 9;
@@ -122,6 +125,7 @@
             // 
             this.txtQty.Location = new System.Drawing.Point(872, 76);
             this.txtQty.Name = "txtQty";
+            this.txtQty.Properties.EditFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.txtQty.Size = new System.Drawing.Size(203, 28);
             this.txtQty.StyleController = this.layoutControl1;
             this.txtQty.TabIndex = 7;

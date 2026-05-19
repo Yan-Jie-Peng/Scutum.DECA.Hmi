@@ -121,16 +121,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Dtos\Attachment.cs" />
     <Compile Include="Dtos\Equipment.cs" />
     <Compile Include="Dtos\Inventory.cs" />
     <Compile Include="Dtos\InventoryPropItem.cs" />
     <Compile Include="Dtos\ManufacturingOrder.cs" />
-    <Compile Include="Dtos\Process.cs" />
-    <Compile Include="Dtos\ProcessFlow.cs" />
     <Compile Include="Dtos\ProductionCompletionOrder.cs" />
     <Compile Include="Dtos\UserLogin.cs" />
-    <Compile Include="Dtos\WoOutputRecord.cs" />
     <Compile Include="Dtos\WorkCenter.cs" />
     <Compile Include="Dtos\WorkGroup.cs" />
     <Compile Include="Dtos\WorkOrder.cs" />

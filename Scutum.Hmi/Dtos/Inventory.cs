@@ -10,7 +10,6 @@ namespace Scutum.Hmi.Dtos
     {
         public Inventory()
         {
-            InventoryImage = new List<Attachment>();
             InventoryPropItem = new HashSet<InventoryPropItem>();
         }
         public virtual ICollection<InventoryPropItem> InventoryPropItem { get; set; }
@@ -57,7 +56,6 @@ namespace Scutum.Hmi.Dtos
         public string InventoryTypeCode { get; set; }
         public string InventoryTypeName { get; set; }
         public string InventoryTypeIcon { get; set; }
-        public IList<Attachment> InventoryImage { get; set; }
 
     }
 }

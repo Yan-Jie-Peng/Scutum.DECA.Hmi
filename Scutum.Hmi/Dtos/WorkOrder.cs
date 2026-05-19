@@ -6,14 +6,8 @@ namespace Scutum.Hmi.Dtos
     /// <summary>
     /// 生产工单
     /// </summary>
-    public partial class WorkOrder
+    public class WorkOrder
     {
-        public WorkOrder()
-        {
-            WoToPs = new List<WoToPs>();
-            WorkOrderEquipment = new List<WorkOrderEquipment>();
-            WorkOrderPropItem = new HashSet<WorkOrderPropItem>();
-        }
 
         public int WorkOrderID { get; set; }
         public int WorkCenterID { get; set; }
@@ -40,10 +34,6 @@ namespace Scutum.Hmi.Dtos
         public string UserDefine4 { get; set; }
         public string UserDefine5 { get; set; }
         public string ImageUrl { get; set; }
-
-        public virtual IList<WoToPs> WoToPs { get; set; }
-        public virtual IList<WorkOrderEquipment> WorkOrderEquipment { get; set; }
-        public virtual ICollection<WorkOrderPropItem> WorkOrderPropItem { get; set; }
 
         //扩展
         public string OrderProp1 { get; set; }
@@ -101,47 +91,4 @@ namespace Scutum.Hmi.Dtos
         public DateTime? ActualEndDateTime { get; set; }
     }
 
-    /// <summary>
-    /// 工单与工艺关联
-    /// </summary>
-    public partial class WoToPs
-    {
-        public int WoToPsID { get; set; }
-        public int ProcessID { get; set; }
-        public int WorkOrderID { get; set; }
-
-        //扩展
-        public int ProcessSN { get; set; }
-        public string ProcessCode { get; set; }
-        public string ProcessName { get; set; }
-    }
-
-    /// <summary>
-    /// 工单与设备关联
-    /// </summary>
-    public partial class WorkOrderEquipment
-    {
-        public int WorkOrderEquipmentID { get; set; }
-        public int WorkOrderID { get; set; }
-        public int EquipmentID { get; set; }
-
-        //扩展
-        public string EquipmentCode { get; set; }
-        public string EquipmentName { get; set; }
-    }
-
-    /// <summary>
-    /// 工单与属性关联
-    /// </summary>
-    public partial class WorkOrderPropItem
-    {
-        public int WorkOrderPropItemID { get; set; }
-        public int WorkOrderID { get; set; }
-        public int WorkOrderPropID { get; set; }
-        public string WorkOrderPropValue { get; set; }
-
-        //扩展
-        public string WorkOrderPropCode { get; set; }
-        public string WorkOrderPropName { get; set; }
-    }
 }

@@ -414,41 +414,24 @@ namespace Scutum.Hmi
                     var postData = JsonConvert.SerializeObject(queryCondition);
                     var result = HttpHelper.HttpPostDefault(@"api/Inventory/GetList", postData);
                     var execResult = JsonConvert.DeserializeObject<ExecResult>(result);
-                    if (execResult != null && execResult.Status.ToString() == "Success")
-                    {
-                        var invs = JsonConvert.DeserializeObject<QueryResult<Dtos.Inventory>>(execResult.Data).Collection;
-                        if (invs != null && invs.Count > 0)
-                        {
-                            //读取图片路径
-                            if (invs[0].InventoryImage != null && invs[0].InventoryImage.Count > 0)
-                                workOrder.ImageUrl = GlobalArgs.Host + "Files/" + invs[0].InventoryImage[0].ServerPath.Replace("/Upload/Attachment/", "");
-                            else
-                            {
-                                if (!string.IsNullOrEmpty(invs[0].InventoryTypeIcon))
-                                {
-                                    workOrder.ImageUrl = GlobalArgs.Host + "DefaultImage/" + invs[0].InventoryTypeIcon;
-                                }
-                            }
-                        }
-                    }
                 }
                 catch { }
                 //读取图片
-                WebRequest imgRequest = WebRequest.Create(workOrder.ImageUrl);
-                HttpWebResponse res;
-                try
-                {
-                    res = (HttpWebResponse)imgRequest.GetResponse();
-                }
-                catch (WebException ex)
-                {
-                    res = (HttpWebResponse)ex.Response;
-                }
-                if (res.StatusCode.ToString() == "OK")
-                {
-                    System.Drawing.Image downImage = System.Drawing.Image.FromStream(imgRequest.GetResponse().GetResponseStream());
-                    e.Value = downImage;
-                }
+                //WebRequest imgRequest = WebRequest.Create(workOrder.ImageUrl);
+                //HttpWebResponse res;
+                //try
+                //{
+                //    res = (HttpWebResponse)imgRequest.GetResponse();
+                //}
+                //catch (WebException ex)
+                //{
+                //    res = (HttpWebResponse)ex.Response;
+                //}
+                //if (res.StatusCode.ToString() == "OK")
+                //{
+                //    System.Drawing.Image downImage = System.Drawing.Image.FromStream(imgRequest.GetResponse().GetResponseStream());
+                //    e.Value = downImage;
+                //}
             }
         }
 
