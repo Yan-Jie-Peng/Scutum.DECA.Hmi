@@ -62,7 +62,7 @@ namespace Scutum.Hmi
 
         private RptMwContainer BuildReport()
         {
-            if (!TryGetInput(out string item, out int quantity, out string remark,out int labelCount))
+            if (!TryGetInput(out string item, out int quantity, out string remark, out DateTime rptDate, out int labelCount))
                 return null;
 
             var workOrders = new List<WorkOrder>(labelCount);
@@ -73,6 +73,7 @@ namespace Scutum.Hmi
                     UserDefine1 = item,
                     Quantity = quantity,
                     UserDefine2 = remark,
+                    OrderDate = rptDate,
                 });
             }
 
@@ -83,11 +84,12 @@ namespace Scutum.Hmi
             return report;
         }
 
-        private bool TryGetInput(out string item, out int quantity, out string remark, out int labelCount)
+        private bool TryGetInput(out string item, out int quantity, out string remark, out DateTime rptDate, out int labelCount)
         {
             item = txtItem.Text.Trim();
             quantity = 0;
             remark = txtRemark.Text.Trim();
+            rptDate = DateTime.Now.Date;
             labelCount = 0;
 
             if (string.IsNullOrEmpty(item))
