@@ -179,6 +179,12 @@
     <Compile Include="FormLogin.Designer.cs">
       <DependentUpon>FormLogin.cs</DependentUpon>
     </Compile>
+    <Compile Include="RptSimpleContainer.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="RptSimpleContainer.Designer.cs">
+      <DependentUpon>RptSimpleContainer.cs</DependentUpon>
+    </Compile>
     <Compile Include="RptMwContainer.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -197,11 +203,11 @@
     <Compile Include="RptStandardContainer.Designer.cs">
       <DependentUpon>RptStandardContainer.cs</DependentUpon>
     </Compile>
-    <Compile Include="RptSimpleContainer.cs">
+    <Compile Include="RptSimpleOldContainer.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="RptSimpleContainer.Designer.cs">
-      <DependentUpon>RptSimpleContainer.cs</DependentUpon>
+    <Compile Include="RptSimpleOldContainer.Designer.cs">
+      <DependentUpon>RptSimpleOldContainer.cs</DependentUpon>
     </Compile>
     <Compile Include="RptDuplexContainer.cs">
       <SubType>Component</SubType>
@@ -268,6 +274,9 @@
     <EmbeddedResource Include="FormLogin.resx">
       <DependentUpon>FormLogin.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="RptSimpleContainer.resx">
+      <DependentUpon>RptSimpleContainer.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="RptMwContainer.resx">
       <DependentUpon>RptMwContainer.cs</DependentUpon>
     </EmbeddedResource>
@@ -277,8 +286,8 @@
     <EmbeddedResource Include="RptStandardContainer.resx">
       <DependentUpon>RptStandardContainer.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="RptSimpleContainer.resx">
-      <DependentUpon>RptSimpleContainer.cs</DependentUpon>
+    <EmbeddedResource Include="RptSimpleOldContainer.resx">
+      <DependentUpon>RptSimpleOldContainer.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="RptDuplexContainer.resx">
       <DependentUpon>RptDuplexContainer.cs</DependentUpon>

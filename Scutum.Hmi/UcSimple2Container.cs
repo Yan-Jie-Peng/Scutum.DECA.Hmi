@@ -60,7 +60,7 @@ namespace Scutum.Hmi
             }
         }
 
-        private RptSimpleContainer BuildReport()
+        private RptSimpleOldContainer BuildReport()
         {
             if (!TryGetInput(out string invCode, out string bacthNo, out string userName, out string userDefine1, out int quantity, out string userDefine2, out int labelCount))
                 return null;
@@ -79,7 +79,7 @@ namespace Scutum.Hmi
                 });
             }
 
-            var report = new RptSimpleContainer();
+            var report = new RptSimpleOldContainer();
             report.RequestParameters = false;
             report.ShowPrintMarginsWarning = false;
             report.DataSource = workOrders;
