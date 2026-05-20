@@ -61,9 +61,9 @@ namespace Scutum.Hmi
             }
         }
 
-        private RptDuplexContainer BuildReport()
+        private RptStandardContainer BuildReport()
         {
-            if (!TryGetInput(out string invCode, out string woNo, out int quantity, out DateTime rptDate,out int labelCount))
+            if (!TryGetInput(out string client, out string item, out DateTime rptDate, out int quantity, out string remark,out int labelCount))
                 return null;
 
             var workOrders = new List<WorkOrder>(labelCount);
@@ -71,39 +71,34 @@ namespace Scutum.Hmi
             {
                 workOrders.Add(new WorkOrder
                 {
-                    OrderNO = woNo,
-                    ProductCode = invCode,
-                    Quantity = quantity,
+                    UserDefine1 = client,
+                    UserDefine2 = item,
                     OrderDate = rptDate,
+                    Quantity = quantity,
+                    UserDefine3 = remark,
                 });
             }
 
-            var report = new RptDuplexContainer();
+            var report = new RptStandardContainer();
             report.RequestParameters = false;
             report.ShowPrintMarginsWarning = false;
             report.DataSource = workOrders;
             return report;
         }
 
-        private bool TryGetInput(out string invCode, out string woNo, out int quantity, out DateTime rptDate, out int labelCount)
+        private bool TryGetInput(out string client, out string item, out DateTime rptDate, out int quantity, out string remark, out int labelCount)
         {
-            invCode = txtInvCode.Text.Trim();
-            woNo = txtWoNo.Text.Trim();
-            quantity = 0;
+            client = txtClient.Text.Trim();
+            item = txtItem.Text.Trim();
             rptDate = dtDate.DateTime.Date;
+            quantity = 0;
+            remark = txtRemark.Text.Trim();
             labelCount = 0;
 
-            if (string.IsNullOrEmpty(invCode))
+            if (string.IsNullOrEmpty(item))
             {
-                XtraMessageBox.Show(this, "请输入料号。", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtInvCode.Focus();
-                return false;
-            }
-
-            if (string.IsNullOrEmpty(woNo))
-            {
-                XtraMessageBox.Show(this, "请输入工单号。", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtWoNo.Focus();
+                XtraMessageBox.Show(this, "请输入ITEM。", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtItem.Focus();
                 return false;
             }
 
