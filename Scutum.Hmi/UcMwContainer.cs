@@ -62,7 +62,7 @@ namespace Scutum.Hmi
 
         private RptMwContainer BuildReport()
         {
-            if (!TryGetInput(out string item, out int quantity, out string remark, out DateTime rptDate, out int labelCount))
+            if (!TryGetInput(out string item, out string quantity, out string remark, out DateTime rptDate, out int labelCount))
                 return null;
 
             var workOrders = new List<WorkOrder>(labelCount);
@@ -71,7 +71,7 @@ namespace Scutum.Hmi
                 workOrders.Add(new WorkOrder
                 {
                     UserDefine1 = item,
-                    Quantity = quantity,
+                    Quantity = Convert.ToInt32(quantity),
                     UserDefine2 = remark,
                     OrderDate = rptDate,
                 });
@@ -84,10 +84,10 @@ namespace Scutum.Hmi
             return report;
         }
 
-        private bool TryGetInput(out string item, out int quantity, out string remark, out DateTime rptDate, out int labelCount)
+        private bool TryGetInput(out string item, out string quantity, out string remark, out DateTime rptDate, out int labelCount)
         {
             item = txtItem.Text.Trim();
-            quantity = 0;
+            quantity = txtQty.Text.Trim();
             remark = txtRemark.Text.Trim();
             rptDate = DateTime.Now.Date;
             labelCount = 0;
@@ -103,13 +103,6 @@ namespace Scutum.Hmi
             {
                 XtraMessageBox.Show(this, "请输入REMARK。", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtRemark.Focus();
-                return false;
-            }
-
-            if (!int.TryParse(txtQty.Text.Trim(), out quantity) || quantity <= 0)
-            {
-                XtraMessageBox.Show(this, "请输入有效的数量。", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtQty.Focus();
                 return false;
             }
 

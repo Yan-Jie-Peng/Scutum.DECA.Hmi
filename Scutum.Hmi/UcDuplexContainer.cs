@@ -63,7 +63,7 @@ namespace Scutum.Hmi
 
         private RptDuplexContainer BuildReport()
         {
-            if (!TryGetInput(out string invCode, out string woNo, out int quantity, out DateTime rptDate,out int labelCount))
+            if (!TryGetInput(out string invCode, out string woNo, out string quantity1, out string quantity2, out DateTime rptDate, out int labelCount))
                 return null;
 
             var workOrders = new List<WorkOrder>(labelCount);
@@ -73,7 +73,8 @@ namespace Scutum.Hmi
                 {
                     OrderNO = woNo,
                     ProductCode = invCode,
-                    Quantity = quantity,
+                    UserDefine1 = quantity1,
+                    UserDefine2 = quantity2,
                     OrderDate = rptDate,
                 });
             }
@@ -85,11 +86,12 @@ namespace Scutum.Hmi
             return report;
         }
 
-        private bool TryGetInput(out string invCode, out string woNo, out int quantity, out DateTime rptDate, out int labelCount)
+        private bool TryGetInput(out string invCode, out string woNo, out string quantity1, out string quantity2, out DateTime rptDate, out int labelCount)
         {
             invCode = txtInvCode.Text.Trim();
             woNo = txtWoNo.Text.Trim();
-            quantity = 0;
+            quantity1 = txtQty1.Text.Trim();
+            quantity2 = txtQty2.Text.Trim();
             rptDate = dtDate.DateTime.Date;
             labelCount = 0;
 
@@ -104,13 +106,6 @@ namespace Scutum.Hmi
             {
                 XtraMessageBox.Show(this, "请输入工单号。", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtWoNo.Focus();
-                return false;
-            }
-
-            if (!int.TryParse(txtQty.Text.Trim(), out quantity) || quantity <= 0)
-            {
-                XtraMessageBox.Show(this, "请输入有效的数量。", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtQty.Focus();
                 return false;
             }
 
