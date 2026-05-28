@@ -68,6 +68,8 @@
             // 
             // accordionControlElement1
             // 
+            this.accordionControlElement1.Appearance.Default.Font = new System.Drawing.Font("微软雅黑", 16F, System.Drawing.FontStyle.Bold);
+            this.accordionControlElement1.Appearance.Default.Options.UseFont = true;
             this.accordionControlElement1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] {
             this.btnDuplexContainer,
             this.btnSimpleContainer});
@@ -82,6 +84,8 @@
             // 
             // btnDuplexContainer
             // 
+            this.btnDuplexContainer.Appearance.Default.Font = new System.Drawing.Font("微软雅黑", 13F);
+            this.btnDuplexContainer.Appearance.Default.Options.UseFont = true;
             this.btnDuplexContainer.Name = "btnDuplexContainer";
             this.btnDuplexContainer.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.btnDuplexContainer.Text = "双联周转箱";
@@ -89,6 +93,8 @@
             // 
             // btnSimpleContainer
             // 
+            this.btnSimpleContainer.Appearance.Default.Font = new System.Drawing.Font("微软雅黑", 13F);
+            this.btnSimpleContainer.Appearance.Default.Options.UseFont = true;
             this.btnSimpleContainer.Name = "btnSimpleContainer";
             this.btnSimpleContainer.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.btnSimpleContainer.Text = "单联周转箱";
@@ -96,6 +102,8 @@
             // 
             // accordionControlElement5
             // 
+            this.accordionControlElement5.Appearance.Default.Font = new System.Drawing.Font("微软雅黑", 16F, System.Drawing.FontStyle.Bold);
+            this.accordionControlElement5.Appearance.Default.Options.UseFont = true;
             this.accordionControlElement5.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] {
             this.btnStandardPack,
             this.btnMwPack});
@@ -105,6 +113,8 @@
             // 
             // btnStandardPack
             // 
+            this.btnStandardPack.Appearance.Default.Font = new System.Drawing.Font("微软雅黑", 13F);
+            this.btnStandardPack.Appearance.Default.Options.UseFont = true;
             this.btnStandardPack.Name = "btnStandardPack";
             this.btnStandardPack.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.btnStandardPack.Text = "标准产品包装箱";
@@ -112,6 +122,8 @@
             // 
             // btnMwPack
             // 
+            this.btnMwPack.Appearance.Default.Font = new System.Drawing.Font("微软雅黑", 13F);
+            this.btnMwPack.Appearance.Default.Options.UseFont = true;
             this.btnMwPack.Name = "btnMwPack";
             this.btnMwPack.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.btnMwPack.Text = "明纬产品包装箱";
