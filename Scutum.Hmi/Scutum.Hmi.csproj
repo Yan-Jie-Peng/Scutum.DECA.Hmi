@@ -68,9 +68,12 @@
     <Reference Include="Accessibility" />
     <Reference Include="DevExpress.BonusSkins.v21.2" />
     <Reference Include="DevExpress.Charts.v21.2.Core, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.CodeParser.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
     <Reference Include="DevExpress.Data.Desktop.v21.2" />
     <Reference Include="DevExpress.Data.v21.2" />
     <Reference Include="DevExpress.DataAccess.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.DataAccess.v21.2.UI, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Diagram.v21.2.Core, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
     <Reference Include="DevExpress.Images.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="DevExpress.Office.v21.2.Core, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
     <Reference Include="DevExpress.Pdf.v21.2.Core, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
@@ -84,18 +87,24 @@
     <Reference Include="DevExpress.Xpo.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
     <Reference Include="DevExpress.XtraBars.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="DevExpress.XtraCharts.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v21.2.Extensions, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
     <Reference Include="DevExpress.XtraCharts.v21.2.UI, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="DevExpress.XtraCharts.v21.2.Wizard, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraDiagram.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
     <Reference Include="DevExpress.XtraEditors.v21.2" />
     <Reference Include="DevExpress.Printing.v21.2.Core" />
     <Reference Include="DevExpress.XtraGauges.v21.2.Core, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="DevExpress.XtraGrid.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="DevExpress.XtraLayout.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraNavBar.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraPivotGrid.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
     <Reference Include="DevExpress.XtraPrinting.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
     <Reference Include="DevExpress.XtraReports.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraReports.v21.2.CodeCompletion, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
     <Reference Include="DevExpress.XtraReports.v21.2.Extensions, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
     <Reference Include="DevExpress.XtraRichEdit.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="DevExpress.XtraTreeList.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraVerticalGrid.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
     <Reference Include="DevExpress.XtraWizard.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
@@ -121,16 +130,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Dtos\Equipment.cs" />
-    <Compile Include="Dtos\Inventory.cs" />
-    <Compile Include="Dtos\InventoryPropItem.cs" />
-    <Compile Include="Dtos\ManufacturingOrder.cs" />
-    <Compile Include="Dtos\ProductionCompletionOrder.cs" />
     <Compile Include="Dtos\UserLogin.cs" />
-    <Compile Include="Dtos\WorkCenter.cs" />
-    <Compile Include="Dtos\WorkGroup.cs" />
     <Compile Include="Dtos\WorkOrder.cs" />
-    <Compile Include="Dtos\WorkShift.cs" />
     <Compile Include="EnumEntry.cs" />
     <Compile Include="EnumHelper.cs" />
     <Compile Include="FormMain.cs">
@@ -139,32 +140,10 @@
     <Compile Include="FormMain.Designer.cs">
       <DependentUpon>FormMain.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMainEx.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormMainEx.Designer.cs">
-      <DependentUpon>FormMainEx.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormPrintLabel.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormPrintLabel.Designer.cs">
-      <DependentUpon>FormPrintLabel.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormSetWorkCenter.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormSetWorkCenter.Designer.cs">
-      <DependentUpon>FormSetWorkCenter.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormWoFilter.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormWoFilter.Designer.cs">
-      <DependentUpon>FormWoFilter.cs</DependentUpon>
-    </Compile>
     <Compile Include="GlobalArgs.cs" />
+    <Compile Include="LabelReportHelper.cs" />
     <Compile Include="LabelSetting.cs" />
+    <Compile Include="LabelTemplateStorage.cs" />
     <Compile Include="Md5Helper.cs" />
     <Compile Include="HttpHelper.cs" />
     <Compile Include="QueryResult.cs" />
@@ -215,6 +194,12 @@
     <Compile Include="RptDuplexContainer.Designer.cs">
       <DependentUpon>RptDuplexContainer.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormLabelDesigner.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormLabelDesigner.Designer.cs">
+      <DependentUpon>FormLabelDesigner.cs</DependentUpon>
+    </Compile>
     <Compile Include="UcMwContainer.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -248,18 +233,6 @@
     <EmbeddedResource Include="FormMain.resx">
       <DependentUpon>FormMain.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMainEx.resx">
-      <DependentUpon>FormMainEx.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormPrintLabel.resx">
-      <DependentUpon>FormPrintLabel.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormSetWorkCenter.resx">
-      <DependentUpon>FormSetWorkCenter.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormWoFilter.resx">
-      <DependentUpon>FormWoFilter.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Properties\licenses.licx" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -291,6 +264,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="RptDuplexContainer.resx">
       <DependentUpon>RptDuplexContainer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormLabelDesigner.resx">
+      <DependentUpon>FormLabelDesigner.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UcMwContainer.resx">
       <DependentUpon>UcMwContainer.cs</DependentUpon>

@@ -37,6 +37,8 @@
             this.accordionControlElement5 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             this.btnStandardPack = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             this.btnMwPack = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            this.accordionControlElementDesign = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            this.btnLabelDesigner = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             this.fluentDesignFormControl1 = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl();
             this.barButtonItem1 = new DevExpress.XtraBars.BarButtonItem();
             this.fluentFormDefaultManager1 = new DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager(this.components);
@@ -58,7 +60,8 @@
             this.accordionControl1.Dock = System.Windows.Forms.DockStyle.Left;
             this.accordionControl1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] {
             this.accordionControlElement1,
-            this.accordionControlElement5});
+            this.accordionControlElement5,
+            this.accordionControlElementDesign});
             this.accordionControl1.Location = new System.Drawing.Point(0, 31);
             this.accordionControl1.Name = "accordionControl1";
             this.accordionControl1.ScrollBarMode = DevExpress.XtraBars.Navigation.ScrollBarMode.Touch;
@@ -129,6 +132,25 @@
             this.btnMwPack.Text = "明纬产品包装箱";
             this.btnMwPack.Click += new System.EventHandler(this.btnMwPack_Click);
             // 
+            // accordionControlElementDesign
+            // 
+            this.accordionControlElementDesign.Appearance.Default.Font = new System.Drawing.Font("微软雅黑", 16F, System.Drawing.FontStyle.Bold);
+            this.accordionControlElementDesign.Appearance.Default.Options.UseFont = true;
+            this.accordionControlElementDesign.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] {
+            this.btnLabelDesigner});
+            this.accordionControlElementDesign.Expanded = true;
+            this.accordionControlElementDesign.Name = "accordionControlElementDesign";
+            this.accordionControlElementDesign.Text = "标签";
+            // 
+            // btnLabelDesigner
+            // 
+            this.btnLabelDesigner.Appearance.Default.Font = new System.Drawing.Font("微软雅黑", 13F);
+            this.btnLabelDesigner.Appearance.Default.Options.UseFont = true;
+            this.btnLabelDesigner.Name = "btnLabelDesigner";
+            this.btnLabelDesigner.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            this.btnLabelDesigner.Text = "标签设计";
+            this.btnLabelDesigner.Click += new System.EventHandler(this.btnLabelDesigner_Click);
+            // 
             // fluentDesignFormControl1
             // 
             this.fluentDesignFormControl1.FluentDesignForm = this;
@@ -187,5 +209,7 @@
         private DevExpress.XtraBars.Navigation.AccordionControlElement accordionControlElement5;
         private DevExpress.XtraBars.Navigation.AccordionControlElement btnStandardPack;
         private DevExpress.XtraBars.Navigation.AccordionControlElement btnMwPack;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement accordionControlElementDesign;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement btnLabelDesigner;
     }
 }

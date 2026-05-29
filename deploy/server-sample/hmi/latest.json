@@ -1,0 +1,12 @@
+{
+  "Product": "Scutum.Hmi",
+  "Version": "1.0.0.1",
+  "MinSupportedVersion": "1.0.0.0",
+  "ReleaseDate": "2026-05-29",
+  "Mandatory": false,
+  "ReleaseNotes": "初始 Loader 自动更新",
+  "PackageUrl": "http://192.168.76.121:10086/hmi/Scutum.Hmi-1.0.0.1.zip",
+  "PackageSize": 0,
+  "Sha256": "",
+  "Channel": "stable"
+}

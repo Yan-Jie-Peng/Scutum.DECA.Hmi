@@ -53,5 +53,13 @@ namespace Scutum.Hmi
             ucMwContainer.Dock = DockStyle.Fill;
             ucMwContainer.Show();
         }
+
+        private void btnLabelDesigner_Click(object sender, EventArgs e)
+        {
+            using (var designer = new FormLabelDesigner())
+            {
+                designer.ShowDialog(this);
+            }
+        }
     }
 }
