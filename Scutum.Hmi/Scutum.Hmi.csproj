@@ -64,6 +64,12 @@
   <PropertyGroup>
     <SignManifests>false</SignManifests>
   </PropertyGroup>
+  <!-- Loader 自动更新打包（Release 编译后执行，Debug 跳过） -->
+  <PropertyGroup>
+    <UpdateServerBaseUrl>http://192.168.76.121:10086/</UpdateServerBaseUrl>
+    <PublishOutputRoot>$(MSBuildProjectDirectory)\..\publish</PublishOutputRoot>
+    <PublishLoaderPackage Condition="'$(PublishLoaderPackage)' == ''">true</PublishLoaderPackage>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="Accessibility" />
     <Reference Include="DevExpress.BonusSkins.v21.2" />
@@ -309,13 +315,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\DecaLogo.png" />
+    <None Include="PublishPackage.ps1" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
+  <Target Name="PublishLoaderPackage" AfterTargets="Build" Condition="'$(Configuration)' == 'Release' And '$(PublishLoaderPackage)' == 'true'">
+    <Message Importance="high" Text="正在编译 Loader 并打包更新文件..." />
+    <MSBuild Projects="$(MSBuildProjectDirectory)\..\Scutum.Hmi.Loader\Scutum.Hmi.Loader.csproj" Properties="Configuration=$(Configuration);Platform=$(Platform)" Targets="Build" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\PublishPackage.ps1&quot; -Configuration $(Configuration) -ServerBaseUrl &quot;$(UpdateServerBaseUrl)&quot; -OutputRoot &quot;$(PublishOutputRoot)&quot;" />
   </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>

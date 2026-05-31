@@ -29,11 +29,29 @@ IIS / Nginx 静态站点，目录示例：
 
 ## 发布新版本
 
+**方式一（推荐）**：在 Visual Studio 中将 `Scutum.Hmi` 设为 **Release** 后编译，或命令行：
+
 ```powershell
-.\scripts\publish-update.ps1 -Version "1.0.0.2"
+msbuild Scutum.Hmi\Scutum.Hmi.csproj /p:Configuration=Release
 ```
 
-将 `publish\server\hmi\` 下文件上传到内网服务器对应路径。
+Release 编译完成后会自动：
+
+1. 编译 `Scutum.Hmi.Loader`
+2. 生成 `publish\client\`（给客户部署）
+3. 生成 `publish\server\hmi\latest.json` 与 `Scutum.Hmi-{版本}.zip`
+
+版本号来自 `Scutum.Hmi\Properties\AssemblyInfo.cs` 中的 `AssemblyFileVersion`。
+
+跳过打包：`msbuild ... /p:PublishLoaderPackage=false`
+
+**方式二**：仍可使用脚本（内部也是编译 HMI Release）：
+
+```powershell
+.\scripts\publish-update.ps1
+```
+
+将 `publish\server\hmi\` 下文件上传到内网服务器 `/hmi/` 目录。
 
 ## 配置
 
