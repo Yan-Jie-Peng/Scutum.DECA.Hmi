@@ -62,7 +62,7 @@ namespace Scutum.Hmi
 
         private RptSimpleOldContainer BuildReport()
         {
-            if (!TryGetInput(out string invCode, out string bacthNo, out string userName, out string userDefine1, out int quantity, out string userDefine2, out int labelCount))
+            if (!TryGetInput(out string invCode, out string bacthNo, out string userName, out string userDefine1, out string quantity, out string userDefine2, out int labelCount))
                 return null;
 
             var workOrders = new List<WorkOrder>(labelCount);
@@ -86,13 +86,13 @@ namespace Scutum.Hmi
             return report;
         }
 
-        private bool TryGetInput(out string invCode, out string bacthNo, out string userName, out string userDefine1, out int quantity, out string userDefine2, out int labelCount)
+        private bool TryGetInput(out string invCode, out string bacthNo, out string userName, out string userDefine1, out string quantity, out string userDefine2, out int labelCount)
         {
             invCode = txtInvCode.Text.Trim();
             bacthNo = txtBatchNo.Text.Trim();
             userName = txtUserName.Text.Trim();
             userDefine1 = txtUserDefine1.Text.Trim();
-            quantity = 0;
+            quantity = txtQty.Text.Trim();
             userDefine2 = txtUserDefine2.Text.Trim();
             labelCount = 0;
 
@@ -114,13 +114,6 @@ namespace Scutum.Hmi
             {
                 XtraMessageBox.Show(this, "请输入作业员。", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtBatchNo.Focus();
-                return false;
-            }
-
-            if (!int.TryParse(txtQty.Text.Trim(), out quantity) || quantity <= 0)
-            {
-                XtraMessageBox.Show(this, "请输入有效的数量。", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtQty.Focus();
                 return false;
             }
 

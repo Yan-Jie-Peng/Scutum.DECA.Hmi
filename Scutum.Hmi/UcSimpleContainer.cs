@@ -62,7 +62,7 @@ namespace Scutum.Hmi
 
         private RptSimpleContainer BuildReport()
         {
-            if (!TryGetInput(out string invCode, out string bacthNo, out string userName, out string quantity, out int labelCount))
+            if (!TryGetInput(out string invCode, out string bacthNo, out string userName, out string quantity, out string userDefine1, out string userDefine2, out int labelCount))
                 return null;
 
             var workOrders = new List<WorkOrder>(labelCount);
@@ -73,7 +73,9 @@ namespace Scutum.Hmi
                     ProductCode = invCode,
                     OrderProp1 = bacthNo,
                     AuditUserName = userName,
-                    Quantity = Convert.ToInt32(quantity),
+                    UserDefine1 = userDefine1,
+                    Quantity = quantity,
+                    UserDefine2 = userDefine2,
                 });
             }
 
@@ -84,12 +86,14 @@ namespace Scutum.Hmi
             return report;
         }
 
-        private bool TryGetInput(out string invCode, out string bacthNo, out string userName, out string quantity, out int labelCount)
+        private bool TryGetInput(out string invCode, out string bacthNo, out string userName, out string quantity, out string userDefine1, out string userDefine2, out int labelCount)
         {
             invCode = txtInvCode.Text.Trim();
             bacthNo = txtBatchNo.Text.Trim();
             userName = txtUserName.Text.Trim();
+            userDefine1 = txtUserDefine1.Text.Trim();
             quantity = txtQty.Text.Trim();
+            userDefine2 = txtUserDefine2.Text.Trim();
             labelCount = 0;
 
             if (string.IsNullOrEmpty(invCode))

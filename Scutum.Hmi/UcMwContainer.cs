@@ -71,7 +71,7 @@ namespace Scutum.Hmi
                 workOrders.Add(new WorkOrder
                 {
                     UserDefine1 = item,
-                    Quantity = Convert.ToInt32(quantity),
+                    Quantity = quantity,
                     UserDefine2 = remark,
                     OrderDate = rptDate,
                 });

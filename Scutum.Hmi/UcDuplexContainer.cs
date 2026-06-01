@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Drawing.Printing;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
-using DevExpress.XtraReports.UI;
 using Scutum.Hmi.Dtos;
 
 namespace Scutum.Hmi

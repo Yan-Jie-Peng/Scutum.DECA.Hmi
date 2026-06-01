@@ -8,7 +8,6 @@ namespace Scutum.Hmi.Dtos
     /// </summary>
     public class WorkOrder
     {
-
         public int WorkOrderID { get; set; }
         public int WorkCenterID { get; set; }
         public int? ManufacturingOrderID { get; set; }
@@ -17,8 +16,8 @@ namespace Scutum.Hmi.Dtos
         public string OrderStatus { get; set; }
         public bool IsAuto { get; set; }
         public int ProductID { get; set; }
-        public decimal Quantity { get; set; }
-        public decimal CompletionQuantity { get; set; }
+        public string Quantity { get; set; }
+        public string CompletionQuantity { get; set; }
         public DateTime StartDateTime { get; set; }
         public DateTime EndDateTime { get; set; }
         public bool IsMain { get; set; }

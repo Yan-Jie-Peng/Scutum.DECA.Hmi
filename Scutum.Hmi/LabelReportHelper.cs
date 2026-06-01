@@ -47,7 +47,7 @@ namespace Scutum.Hmi
                     ProductCode = "P-SAMPLE",
                     ProductName = "示例产品",
                     ProductSpc = "规格示例",
-                    Quantity = 100,
+                    Quantity = "100",
                     UserDefine1 = "客户示例",
                     UserDefine2 = "品名示例",
                     UserDefine3 = "备注示例",

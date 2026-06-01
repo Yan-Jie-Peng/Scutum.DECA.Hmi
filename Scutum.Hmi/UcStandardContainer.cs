@@ -74,7 +74,7 @@ namespace Scutum.Hmi
                     UserDefine1 = client,
                     UserDefine2 = item,
                     OrderDate = rptDate,
-                    Quantity = Convert.ToInt32(quantity),
+                    Quantity = quantity,
                     UserDefine3 = remark,
                 });
             }
