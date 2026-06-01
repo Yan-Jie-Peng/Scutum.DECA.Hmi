@@ -1,4 +1,4 @@
-# Release 编译后自动打包：client 目录 + hmi/latest.json + hmi/Scutum.Hmi-{版本}.zip
+﻿# Release 编译后自动打包：client 目录 + hmi/latest.json + hmi/Scutum.Hmi-{版本}.zip
 param(
     [string]$Configuration = "Release",
     [string]$ServerBaseUrl = "http://192.168.76.121:10086/",
