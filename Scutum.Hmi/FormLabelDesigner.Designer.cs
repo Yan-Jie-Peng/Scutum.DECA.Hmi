@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            DevExpress.XtraReports.UserDesigner.BarInfo barInfo1 = new DevExpress.XtraReports.UserDesigner.BarInfo();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormLabelDesigner));
             DevExpress.XtraReports.UserDesigner.XRDesignPanelListener xrDesignPanelListener1 = new DevExpress.XtraReports.UserDesigner.XRDesignPanelListener();
             DevExpress.XtraReports.UserDesigner.XRDesignPanelListener xrDesignPanelListener2 = new DevExpress.XtraReports.UserDesigner.XRDesignPanelListener();
             DevExpress.XtraReports.UserDesigner.XRDesignPanelListener xrDesignPanelListener3 = new DevExpress.XtraReports.UserDesigner.XRDesignPanelListener();
@@ -37,67 +39,26 @@
             DevExpress.XtraReports.UserDesigner.XRDesignPanelListener xrDesignPanelListener6 = new DevExpress.XtraReports.UserDesigner.XRDesignPanelListener();
             DevExpress.XtraReports.UserDesigner.XRDesignPanelListener xrDesignPanelListener7 = new DevExpress.XtraReports.UserDesigner.XRDesignPanelListener();
             DevExpress.XtraReports.UserDesigner.XRDesignPanelListener xrDesignPanelListener8 = new DevExpress.XtraReports.UserDesigner.XRDesignPanelListener();
-            DevExpress.XtraReports.UserDesigner.BarInfo barInfo1 = new DevExpress.XtraReports.UserDesigner.BarInfo();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormLabelDesigner));
-            this.standardReportDesigner1 = new DevExpress.XtraReports.UserDesigner.Native.StandardReportDesigner();
-            this.reportDesigner1 = new DevExpress.XtraReports.UserDesigner.XRDesignMdiController(this.components);
-            this.xrDesignBarManager1 = new DevExpress.XtraReports.UserDesigner.XRDesignBarManager(this.components);
-            this.barDockControlTop = new DevExpress.XtraBars.BarDockControl();
-            this.barDockControlBottom = new DevExpress.XtraBars.BarDockControl();
-            this.barDockControlLeft = new DevExpress.XtraBars.BarDockControl();
-            this.barDockControlRight = new DevExpress.XtraBars.BarDockControl();
+            this.bar2 = new DevExpress.XtraBars.Bar();
+            this.barDesigner = new DevExpress.XtraReports.UserDesigner.XRDesignBarManager(this.components);
             this.designBar1 = new DevExpress.XtraReports.UserDesigner.DesignBar();
-            this.designBar2 = new DevExpress.XtraReports.UserDesigner.DesignBar();
-            this.designBar3 = new DevExpress.XtraReports.UserDesigner.DesignBar();
-            this.designBar4 = new DevExpress.XtraReports.UserDesigner.DesignBar();
-            this.designBar5 = new DevExpress.XtraReports.UserDesigner.DesignBar();
-            this.recentlyUsedItemsComboBox1 = new DevExpress.XtraReports.UserDesigner.RecentlyUsedItemsComboBox();
-            this.designRepositoryItemComboBox1 = new DevExpress.XtraReports.UserDesigner.DesignRepositoryItemComboBox();
-            this.beiFontName = new DevExpress.XtraBars.BarEditItem();
-            this.beiFontSize = new DevExpress.XtraBars.BarEditItem();
-            this.bbiFontBold = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiFontItalic = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiFontUnderline = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiForeColor = new DevExpress.XtraReports.UserDesigner.CommandColorBarItem();
-            this.bbiBackColor = new DevExpress.XtraReports.UserDesigner.CommandColorBarItem();
-            this.bbiJustifyLeft = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiJustifyCenter = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiJustifyRight = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiJustifyJustify = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiAlignToGrid = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiAlignLeft = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiAlignVerticalCenters = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiAlignRight = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiAlignTop = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiAlignHorizontalCenters = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiAlignBottom = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiSizeToControlWidth = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiSizeToGrid = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiSizeToControlHeight = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiSizeToControl = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiHorizSpaceMakeEqual = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiHorizSpaceIncrease = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiHorizSpaceDecrease = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiHorizSpaceConcatenate = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiVertSpaceMakeEqual = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiVertSpaceIncrease = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiVertSpaceDecrease = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiVertSpaceConcatenate = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiCenterHorizontally = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiCenterVertically = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiBringToFront = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiSendToBack = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.msiFile = new DevExpress.XtraBars.BarSubItem();
             this.commandBarItem1 = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.commandBarItem2 = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
             this.bbiOpenFile = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
             this.bbiSaveFile = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.commandBarItem3 = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.commandBarItem7 = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.commandBarItem11 = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.commandBarItem4 = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.msiEdit = new DevExpress.XtraBars.BarSubItem();
+            this.bbiUndo = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiRedo = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
             this.bbiCut = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
             this.bbiCopy = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
             this.bbiPaste = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiUndo = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bbiRedo = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bsiHint = new DevExpress.XtraBars.BarStaticItem();
-            this.msiFile = new DevExpress.XtraBars.BarSubItem();
-            this.msiEdit = new DevExpress.XtraBars.BarSubItem();
+            this.commandBarItem5 = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.commandBarItem6 = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
             this.msiTabButtons = new DevExpress.XtraBars.BarSubItem();
             this.barReportTabButtonsListItem1 = new DevExpress.XtraReports.UserDesigner.BarReportTabButtonsListItem();
             this.barSubItem1 = new DevExpress.XtraBars.BarSubItem();
@@ -105,97 +66,123 @@
             this.barSubItem2 = new DevExpress.XtraBars.BarSubItem();
             this.barDockPanelsListItem1 = new DevExpress.XtraReports.UserDesigner.BarDockPanelsListItem();
             this.msiFormat = new DevExpress.XtraBars.BarSubItem();
+            this.bbiForeColor = new DevExpress.XtraReports.UserDesigner.CommandColorBarItem();
+            this.bbiBackColor = new DevExpress.XtraReports.UserDesigner.CommandColorBarItem();
             this.msiFont = new DevExpress.XtraBars.BarSubItem();
+            this.bbiFontBold = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiFontItalic = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiFontUnderline = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
             this.msiJustify = new DevExpress.XtraBars.BarSubItem();
+            this.bbiJustifyLeft = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiJustifyCenter = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiJustifyRight = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiJustifyJustify = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
             this.msiAlign = new DevExpress.XtraBars.BarSubItem();
+            this.bbiAlignLeft = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiAlignVerticalCenters = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiAlignRight = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiAlignTop = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiAlignHorizontalCenters = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiAlignBottom = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiAlignToGrid = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
             this.msiSameSize = new DevExpress.XtraBars.BarSubItem();
+            this.bbiSizeToControlWidth = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiSizeToGrid = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiSizeToControlHeight = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiSizeToControl = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
             this.msiHorizontalSpacing = new DevExpress.XtraBars.BarSubItem();
+            this.bbiHorizSpaceMakeEqual = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiHorizSpaceIncrease = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiHorizSpaceDecrease = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiHorizSpaceConcatenate = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
             this.msiVerticalSpacing = new DevExpress.XtraBars.BarSubItem();
+            this.bbiVertSpaceMakeEqual = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiVertSpaceIncrease = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiVertSpaceDecrease = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiVertSpaceConcatenate = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
             this.bsiCenter = new DevExpress.XtraBars.BarSubItem();
+            this.bbiCenterHorizontally = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiCenterVertically = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
             this.msiOrder = new DevExpress.XtraBars.BarSubItem();
-            this.commandBarItem2 = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.commandBarItem3 = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.commandBarItem4 = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.commandBarItem5 = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.commandBarItem6 = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.commandBarItem7 = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiBringToFront = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.bbiSendToBack = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
             this.msiWindow = new DevExpress.XtraBars.BarSubItem();
             this.msiWindowInterface = new DevExpress.XtraReports.UserDesigner.CommandBarCheckItem();
             this.commandBarItem8 = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
             this.commandBarItem9 = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
             this.commandBarItem10 = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
             this.msiWindows = new DevExpress.XtraBars.BarMdiChildrenListItem();
-            this.commandBarItem11 = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
+            this.designBar2 = new DevExpress.XtraReports.UserDesigner.DesignBar();
+            this.designBar3 = new DevExpress.XtraReports.UserDesigner.DesignBar();
+            this.beiFontName = new DevExpress.XtraBars.BarEditItem();
+            this.recentlyUsedItemsComboBox1 = new DevExpress.XtraReports.UserDesigner.RecentlyUsedItemsComboBox();
+            this.beiFontSize = new DevExpress.XtraBars.BarEditItem();
+            this.designRepositoryItemComboBox1 = new DevExpress.XtraReports.UserDesigner.DesignRepositoryItemComboBox();
+            this.designBar4 = new DevExpress.XtraReports.UserDesigner.DesignBar();
+            this.designBar5 = new DevExpress.XtraReports.UserDesigner.DesignBar();
+            this.bsiHint = new DevExpress.XtraBars.BarStaticItem();
             this.bar1 = new DevExpress.XtraBars.Bar();
             this.bbiZoomOut = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
             this.bbiZoom = new DevExpress.XtraReports.UserDesigner.XRZoomBarEditItem();
             this.designRepositoryItemComboBox2 = new DevExpress.XtraReports.UserDesigner.DesignRepositoryItemComboBox();
             this.bbiZoomIn = new DevExpress.XtraReports.UserDesigner.CommandBarItem();
-            this.bar2 = new DevExpress.XtraBars.Bar();
-            this.xrDesignDockManager1 = new DevExpress.XtraReports.UserDesigner.XRDesignDockManager(this.components);
-            this.fieldListDockPanel1 = new DevExpress.XtraReports.UserDesigner.FieldListDockPanel();
-            this.fieldListDockPanel1_Container = new DevExpress.XtraReports.UserDesigner.DesignControlContainer();
-            this.propertyGridDockPanel1 = new DevExpress.XtraReports.UserDesigner.PropertyGridDockPanel();
-            this.propertyGridDockPanel1_Container = new DevExpress.XtraReports.UserDesigner.DesignControlContainer();
+            this.barDockControlTop = new DevExpress.XtraBars.BarDockControl();
+            this.barDockControlBottom = new DevExpress.XtraBars.BarDockControl();
+            this.barDockControlLeft = new DevExpress.XtraBars.BarDockControl();
+            this.barDockControlRight = new DevExpress.XtraBars.BarDockControl();
+            this.dockDesign = new DevExpress.XtraReports.UserDesigner.XRDesignDockManager(this.components);
+            this.panelContainer1 = new DevExpress.XtraBars.Docking.DockPanel();
+            this.panelContainer2 = new DevExpress.XtraBars.Docking.DockPanel();
             this.reportExplorerDockPanel1 = new DevExpress.XtraReports.UserDesigner.ReportExplorerDockPanel();
             this.reportExplorerDockPanel1_Container = new DevExpress.XtraReports.UserDesigner.DesignControlContainer();
+            this.fieldListDockPanel1 = new DevExpress.XtraReports.UserDesigner.FieldListDockPanel();
+            this.fieldListDockPanel1_Container = new DevExpress.XtraReports.UserDesigner.DesignControlContainer();
+            this.panelContainer3 = new DevExpress.XtraBars.Docking.DockPanel();
+            this.propertyGridDockPanel1 = new DevExpress.XtraReports.UserDesigner.PropertyGridDockPanel();
+            this.propertyGridDockPanel1_Container = new DevExpress.XtraReports.UserDesigner.DesignControlContainer();
             this.reportGalleryDockPanel1 = new DevExpress.XtraReports.UserDesigner.ReportGalleryDockPanel();
             this.reportGalleryDockPanel1_Container = new DevExpress.XtraReports.UserDesigner.DesignControlContainer();
+            this.panelContainer4 = new DevExpress.XtraBars.Docking.DockPanel();
             this.groupAndSortDockPanel1 = new DevExpress.XtraReports.UserDesigner.GroupAndSortDockPanel();
             this.groupAndSortDockPanel1_Container = new DevExpress.XtraReports.UserDesigner.DesignControlContainer();
             this.errorListDockPanel1 = new DevExpress.XtraReports.UserDesigner.ErrorListDockPanel();
             this.errorListDockPanel1_Container = new DevExpress.XtraReports.UserDesigner.DesignControlContainer();
-            this.panelContainer1 = new DevExpress.XtraBars.Docking.DockPanel();
-            this.panelContainer2 = new DevExpress.XtraBars.Docking.DockPanel();
-            this.panelContainer3 = new DevExpress.XtraBars.Docking.DockPanel();
-            this.panelContainer4 = new DevExpress.XtraBars.Docking.DockPanel();
-            ((System.ComponentModel.ISupportInitialize)(this.reportDesigner1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.xrDesignBarManager1)).BeginInit();
+            this.standardReportDesigner1 = new DevExpress.XtraReports.UserDesigner.Native.StandardReportDesigner();
+            this.rptDesigner = new DevExpress.XtraReports.UserDesigner.XRDesignMdiController(this.components);
+            ((System.ComponentModel.ISupportInitialize)(this.barDesigner)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.recentlyUsedItemsComboBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.designRepositoryItemComboBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.designRepositoryItemComboBox2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.xrDesignDockManager1)).BeginInit();
-            this.fieldListDockPanel1.SuspendLayout();
-            this.propertyGridDockPanel1.SuspendLayout();
-            this.reportExplorerDockPanel1.SuspendLayout();
-            this.reportGalleryDockPanel1.SuspendLayout();
-            this.groupAndSortDockPanel1.SuspendLayout();
-            this.errorListDockPanel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dockDesign)).BeginInit();
             this.panelContainer1.SuspendLayout();
             this.panelContainer2.SuspendLayout();
+            this.reportExplorerDockPanel1.SuspendLayout();
+            this.fieldListDockPanel1.SuspendLayout();
             this.panelContainer3.SuspendLayout();
+            this.propertyGridDockPanel1.SuspendLayout();
+            this.reportGalleryDockPanel1.SuspendLayout();
             this.panelContainer4.SuspendLayout();
+            this.groupAndSortDockPanel1.SuspendLayout();
+            this.errorListDockPanel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.rptDesigner)).BeginInit();
             this.SuspendLayout();
             // 
-            // reportDesigner1
+            // bar2
             // 
-            this.reportDesigner1.ContainerControl = this;
-            xrDesignPanelListener1.DesignControl = this.xrDesignBarManager1;
-            xrDesignPanelListener2.DesignControl = this.xrDesignDockManager1;
-            xrDesignPanelListener3.DesignControl = this.fieldListDockPanel1;
-            xrDesignPanelListener4.DesignControl = this.propertyGridDockPanel1;
-            xrDesignPanelListener5.DesignControl = this.reportExplorerDockPanel1;
-            xrDesignPanelListener6.DesignControl = this.reportGalleryDockPanel1;
-            xrDesignPanelListener7.DesignControl = this.groupAndSortDockPanel1;
-            xrDesignPanelListener8.DesignControl = this.errorListDockPanel1;
-            this.reportDesigner1.DesignPanelListeners.AddRange(new DevExpress.XtraReports.UserDesigner.XRDesignPanelListener[] {
-            xrDesignPanelListener1,
-            xrDesignPanelListener2,
-            xrDesignPanelListener3,
-            xrDesignPanelListener4,
-            xrDesignPanelListener5,
-            xrDesignPanelListener6,
-            xrDesignPanelListener7,
-            xrDesignPanelListener8});
-            this.reportDesigner1.Form = this;
+            this.bar2.BarName = "Toolbox";
+            this.bar2.DockCol = 0;
+            this.bar2.DockRow = 0;
+            this.bar2.DockStyle = DevExpress.XtraBars.BarDockStyle.Left;
+            this.bar2.OptionsBar.AllowQuickCustomization = false;
+            this.bar2.Text = "Standard Controls";
             // 
-            // xrDesignBarManager1
+            // barDesigner
             // 
             barInfo1.Bar = this.bar2;
             barInfo1.ToolboxType = DevExpress.XtraReports.UserDesigner.ToolboxType.Standard;
-            this.xrDesignBarManager1.BarInfos.AddRange(new DevExpress.XtraReports.UserDesigner.BarInfo[] {
+            this.barDesigner.BarInfos.AddRange(new DevExpress.XtraReports.UserDesigner.BarInfo[] {
             barInfo1});
-            this.xrDesignBarManager1.Bars.AddRange(new DevExpress.XtraBars.Bar[] {
+            this.barDesigner.Bars.AddRange(new DevExpress.XtraBars.Bar[] {
             this.designBar1,
             this.designBar2,
             this.designBar3,
@@ -203,20 +190,20 @@
             this.designBar5,
             this.bar1,
             this.bar2});
-            this.xrDesignBarManager1.DockControls.Add(this.barDockControlTop);
-            this.xrDesignBarManager1.DockControls.Add(this.barDockControlBottom);
-            this.xrDesignBarManager1.DockControls.Add(this.barDockControlLeft);
-            this.xrDesignBarManager1.DockControls.Add(this.barDockControlRight);
-            this.xrDesignBarManager1.DockManager = this.xrDesignDockManager1;
-            this.xrDesignBarManager1.FontNameBox = this.recentlyUsedItemsComboBox1;
-            this.xrDesignBarManager1.FontNameEdit = this.beiFontName;
-            this.xrDesignBarManager1.FontSizeBox = this.designRepositoryItemComboBox1;
-            this.xrDesignBarManager1.FontSizeEdit = this.beiFontSize;
-            this.xrDesignBarManager1.Form = this;
-            this.xrDesignBarManager1.FormattingToolbar = this.designBar3;
-            this.xrDesignBarManager1.HintStaticItem = this.bsiHint;
-            this.xrDesignBarManager1.ImageStream = ((DevExpress.Utils.ImageCollectionStreamer)(resources.GetObject("xrDesignBarManager1.ImageStream")));
-            this.xrDesignBarManager1.Items.AddRange(new DevExpress.XtraBars.BarItem[] {
+            this.barDesigner.DockControls.Add(this.barDockControlTop);
+            this.barDesigner.DockControls.Add(this.barDockControlBottom);
+            this.barDesigner.DockControls.Add(this.barDockControlLeft);
+            this.barDesigner.DockControls.Add(this.barDockControlRight);
+            this.barDesigner.DockManager = this.dockDesign;
+            this.barDesigner.FontNameBox = this.recentlyUsedItemsComboBox1;
+            this.barDesigner.FontNameEdit = this.beiFontName;
+            this.barDesigner.FontSizeBox = this.designRepositoryItemComboBox1;
+            this.barDesigner.FontSizeEdit = this.beiFontSize;
+            this.barDesigner.Form = this;
+            this.barDesigner.FormattingToolbar = this.designBar3;
+            this.barDesigner.HintStaticItem = this.bsiHint;
+            this.barDesigner.ImageStream = ((DevExpress.Utils.ImageCollectionStreamer)(resources.GetObject("barDesigner.ImageStream")));
+            this.barDesigner.Items.AddRange(new DevExpress.XtraBars.BarItem[] {
             this.beiFontName,
             this.beiFontSize,
             this.bbiFontBold,
@@ -293,51 +280,19 @@
             this.bbiZoomOut,
             this.bbiZoom,
             this.bbiZoomIn});
-            this.xrDesignBarManager1.LayoutToolbar = this.designBar4;
-            this.xrDesignBarManager1.MainMenu = this.designBar1;
-            this.xrDesignBarManager1.MaxItemId = 76;
-            this.xrDesignBarManager1.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
+            this.barDesigner.LayoutToolbar = this.designBar4;
+            this.barDesigner.MainMenu = this.designBar1;
+            this.barDesigner.MaxItemId = 76;
+            this.barDesigner.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
             this.recentlyUsedItemsComboBox1,
             this.designRepositoryItemComboBox1,
             this.designRepositoryItemComboBox2});
-            this.xrDesignBarManager1.StatusBar = this.designBar5;
-            this.xrDesignBarManager1.Toolbar = this.designBar2;
-            this.xrDesignBarManager1.TransparentEditorsMode = DevExpress.Utils.DefaultBoolean.True;
-            this.xrDesignBarManager1.Updates.AddRange(new string[] {
+            this.barDesigner.StatusBar = this.designBar5;
+            this.barDesigner.Toolbar = this.designBar2;
+            this.barDesigner.TransparentEditorsMode = DevExpress.Utils.DefaultBoolean.True;
+            this.barDesigner.Updates.AddRange(new string[] {
             "Toolbox"});
-            this.xrDesignBarManager1.ZoomItem = this.bbiZoom;
-            // 
-            // barDockControlTop
-            // 
-            this.barDockControlTop.CausesValidation = false;
-            this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
-            this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
-            this.barDockControlTop.Manager = this.xrDesignBarManager1;
-            this.barDockControlTop.Size = new System.Drawing.Size(905, 87);
-            // 
-            // barDockControlBottom
-            // 
-            this.barDockControlBottom.CausesValidation = false;
-            this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.barDockControlBottom.Location = new System.Drawing.Point(0, 680);
-            this.barDockControlBottom.Manager = this.xrDesignBarManager1;
-            this.barDockControlBottom.Size = new System.Drawing.Size(905, 30);
-            // 
-            // barDockControlLeft
-            // 
-            this.barDockControlLeft.CausesValidation = false;
-            this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
-            this.barDockControlLeft.Location = new System.Drawing.Point(0, 87);
-            this.barDockControlLeft.Manager = this.xrDesignBarManager1;
-            this.barDockControlLeft.Size = new System.Drawing.Size(21, 593);
-            // 
-            // barDockControlRight
-            // 
-            this.barDockControlRight.CausesValidation = false;
-            this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
-            this.barDockControlRight.Location = new System.Drawing.Point(905, 87);
-            this.barDockControlRight.Manager = this.xrDesignBarManager1;
-            this.barDockControlRight.Size = new System.Drawing.Size(0, 593);
+            this.barDesigner.ZoomItem = this.bbiZoom;
             // 
             // designBar1
             // 
@@ -355,432 +310,46 @@
             this.designBar1.OptionsBar.UseWholeRow = true;
             this.designBar1.Text = "Main Menu";
             // 
-            // designBar2
+            // msiFile
             // 
-            this.designBar2.BarName = "Toolbar";
-            this.designBar2.DockCol = 0;
-            this.designBar2.DockRow = 1;
-            this.designBar2.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
-            this.designBar2.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
+            this.msiFile.Caption = "&File";
+            this.msiFile.Id = 43;
+            this.msiFile.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
             new DevExpress.XtraBars.LinkPersistInfo(this.commandBarItem1),
+            new DevExpress.XtraBars.LinkPersistInfo(this.commandBarItem2),
             new DevExpress.XtraBars.LinkPersistInfo(this.bbiOpenFile),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiSaveFile),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiSaveFile, true),
+            new DevExpress.XtraBars.LinkPersistInfo(this.commandBarItem3),
             new DevExpress.XtraBars.LinkPersistInfo(this.commandBarItem7),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiCut, true),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiCopy),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiPaste),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiUndo, true),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiRedo)});
-            this.designBar2.Text = "Toolbar";
-            // 
-            // designBar3
-            // 
-            this.designBar3.BarName = "Formatting Toolbar";
-            this.designBar3.DockCol = 1;
-            this.designBar3.DockRow = 1;
-            this.designBar3.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
-            this.designBar3.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
-            new DevExpress.XtraBars.LinkPersistInfo(this.beiFontName),
-            new DevExpress.XtraBars.LinkPersistInfo(this.beiFontSize),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiFontBold),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiFontItalic),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiFontUnderline),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiForeColor, true),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiBackColor),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiJustifyLeft, true),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiJustifyCenter),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiJustifyRight),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiJustifyJustify)});
-            this.designBar3.Text = "Formatting Toolbar";
-            // 
-            // designBar4
-            // 
-            this.designBar4.BarName = "Layout Toolbar";
-            this.designBar4.DockCol = 0;
-            this.designBar4.DockRow = 2;
-            this.designBar4.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
-            this.designBar4.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiAlignToGrid),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiAlignLeft, true),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiAlignVerticalCenters),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiAlignRight),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiAlignTop, true),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiAlignHorizontalCenters),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiAlignBottom),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiSizeToControlWidth, true),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiSizeToGrid),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiSizeToControlHeight),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiSizeToControl),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiHorizSpaceMakeEqual, true),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiHorizSpaceIncrease),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiHorizSpaceDecrease),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiHorizSpaceConcatenate),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiVertSpaceMakeEqual, true),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiVertSpaceIncrease),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiVertSpaceDecrease),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiVertSpaceConcatenate),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiCenterHorizontally, true),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiCenterVertically),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiBringToFront, true),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiSendToBack)});
-            this.designBar4.Text = "Layout Toolbar";
-            // 
-            // designBar5
-            // 
-            this.designBar5.BarName = "Status Bar";
-            this.designBar5.CanDockStyle = DevExpress.XtraBars.BarCanDockStyle.Bottom;
-            this.designBar5.DockCol = 0;
-            this.designBar5.DockRow = 0;
-            this.designBar5.DockStyle = DevExpress.XtraBars.BarDockStyle.Bottom;
-            this.designBar5.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
-            new DevExpress.XtraBars.LinkPersistInfo(this.bsiHint)});
-            this.designBar5.OptionsBar.AllowQuickCustomization = false;
-            this.designBar5.OptionsBar.DrawDragBorder = false;
-            this.designBar5.OptionsBar.UseWholeRow = true;
-            this.designBar5.Text = "Status Bar";
-            // 
-            // recentlyUsedItemsComboBox1
-            // 
-            this.recentlyUsedItemsComboBox1.AppearanceDropDown.Font = new System.Drawing.Font("Tahoma", 11.25F);
-            this.recentlyUsedItemsComboBox1.AppearanceDropDown.Options.UseFont = true;
-            this.recentlyUsedItemsComboBox1.AutoHeight = false;
-            this.recentlyUsedItemsComboBox1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.recentlyUsedItemsComboBox1.Name = "recentlyUsedItemsComboBox1";
-            // 
-            // designRepositoryItemComboBox1
-            // 
-            this.designRepositoryItemComboBox1.AutoHeight = false;
-            this.designRepositoryItemComboBox1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.designRepositoryItemComboBox1.Name = "designRepositoryItemComboBox1";
-            // 
-            // beiFontName
-            // 
-            this.beiFontName.Caption = "Font Name";
-            this.beiFontName.Edit = this.recentlyUsedItemsComboBox1;
-            this.beiFontName.EditWidth = 120;
-            this.beiFontName.Hint = "Font Name";
-            this.beiFontName.Id = 0;
-            this.beiFontName.Name = "beiFontName";
-            // 
-            // beiFontSize
-            // 
-            this.beiFontSize.Caption = "Font Size";
-            this.beiFontSize.Edit = this.designRepositoryItemComboBox1;
-            this.beiFontSize.EditWidth = 55;
-            this.beiFontSize.Hint = "Font Size";
-            this.beiFontSize.Id = 1;
-            this.beiFontSize.Name = "beiFontSize";
-            // 
-            // bbiFontBold
-            // 
-            this.bbiFontBold.Caption = "&Bold";
-            this.bbiFontBold.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.FontBold;
-            this.bbiFontBold.Enabled = false;
-            this.bbiFontBold.Hint = "Make the font bold";
-            this.bbiFontBold.Id = 2;
-            this.bbiFontBold.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.B));
-            this.bbiFontBold.Name = "bbiFontBold";
-            // 
-            // bbiFontItalic
-            // 
-            this.bbiFontItalic.Caption = "&Italic";
-            this.bbiFontItalic.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.FontItalic;
-            this.bbiFontItalic.Enabled = false;
-            this.bbiFontItalic.Hint = "Make the font italic";
-            this.bbiFontItalic.Id = 3;
-            this.bbiFontItalic.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.I));
-            this.bbiFontItalic.Name = "bbiFontItalic";
-            // 
-            // bbiFontUnderline
-            // 
-            this.bbiFontUnderline.Caption = "&Underline";
-            this.bbiFontUnderline.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.FontUnderline;
-            this.bbiFontUnderline.Enabled = false;
-            this.bbiFontUnderline.Hint = "Underline the font";
-            this.bbiFontUnderline.Id = 4;
-            this.bbiFontUnderline.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.U));
-            this.bbiFontUnderline.Name = "bbiFontUnderline";
-            // 
-            // bbiForeColor
-            // 
-            this.bbiForeColor.ButtonStyle = DevExpress.XtraBars.BarButtonStyle.DropDown;
-            this.bbiForeColor.Caption = "For&eground Color";
-            this.bbiForeColor.CloseSubMenuOnClickMode = DevExpress.Utils.DefaultBoolean.False;
-            this.bbiForeColor.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.ForeColor;
-            this.bbiForeColor.Enabled = false;
-            this.bbiForeColor.Hint = "Set the foreground color of the control";
-            this.bbiForeColor.Id = 5;
-            this.bbiForeColor.Name = "bbiForeColor";
-            // 
-            // bbiBackColor
-            // 
-            this.bbiBackColor.ButtonStyle = DevExpress.XtraBars.BarButtonStyle.DropDown;
-            this.bbiBackColor.Caption = "Bac&kground Color";
-            this.bbiBackColor.CloseSubMenuOnClickMode = DevExpress.Utils.DefaultBoolean.False;
-            this.bbiBackColor.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.BackColor;
-            this.bbiBackColor.Enabled = false;
-            this.bbiBackColor.Hint = "Set the background color of the control";
-            this.bbiBackColor.Id = 6;
-            this.bbiBackColor.Name = "bbiBackColor";
-            // 
-            // bbiJustifyLeft
-            // 
-            this.bbiJustifyLeft.Caption = "&Left";
-            this.bbiJustifyLeft.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.JustifyLeft;
-            this.bbiJustifyLeft.Enabled = false;
-            this.bbiJustifyLeft.Hint = "Align the control\'s text to the left";
-            this.bbiJustifyLeft.Id = 7;
-            this.bbiJustifyLeft.Name = "bbiJustifyLeft";
-            // 
-            // bbiJustifyCenter
-            // 
-            this.bbiJustifyCenter.Caption = "&Center";
-            this.bbiJustifyCenter.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.JustifyCenter;
-            this.bbiJustifyCenter.Enabled = false;
-            this.bbiJustifyCenter.Hint = "Align the control\'s text to the center";
-            this.bbiJustifyCenter.Id = 8;
-            this.bbiJustifyCenter.Name = "bbiJustifyCenter";
-            // 
-            // bbiJustifyRight
-            // 
-            this.bbiJustifyRight.Caption = "&Rights";
-            this.bbiJustifyRight.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.JustifyRight;
-            this.bbiJustifyRight.Enabled = false;
-            this.bbiJustifyRight.Hint = "Align the control\'s text to the right";
-            this.bbiJustifyRight.Id = 9;
-            this.bbiJustifyRight.Name = "bbiJustifyRight";
-            // 
-            // bbiJustifyJustify
-            // 
-            this.bbiJustifyJustify.Caption = "&Justify";
-            this.bbiJustifyJustify.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.JustifyJustify;
-            this.bbiJustifyJustify.Enabled = false;
-            this.bbiJustifyJustify.Hint = "Justify the control\'s text";
-            this.bbiJustifyJustify.Id = 10;
-            this.bbiJustifyJustify.Name = "bbiJustifyJustify";
-            // 
-            // bbiAlignToGrid
-            // 
-            this.bbiAlignToGrid.Caption = "to &Grid";
-            this.bbiAlignToGrid.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.AlignToGrid;
-            this.bbiAlignToGrid.Enabled = false;
-            this.bbiAlignToGrid.Hint = "Align the positions of the selected controls to the grid";
-            this.bbiAlignToGrid.Id = 11;
-            this.bbiAlignToGrid.Name = "bbiAlignToGrid";
-            // 
-            // bbiAlignLeft
-            // 
-            this.bbiAlignLeft.Caption = "&Lefts";
-            this.bbiAlignLeft.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.AlignLeft;
-            this.bbiAlignLeft.Enabled = false;
-            this.bbiAlignLeft.Hint = "Left align the selected controls";
-            this.bbiAlignLeft.Id = 12;
-            this.bbiAlignLeft.Name = "bbiAlignLeft";
-            // 
-            // bbiAlignVerticalCenters
-            // 
-            this.bbiAlignVerticalCenters.Caption = "&Centers";
-            this.bbiAlignVerticalCenters.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.AlignVerticalCenters;
-            this.bbiAlignVerticalCenters.Enabled = false;
-            this.bbiAlignVerticalCenters.Hint = "Align the centers of the selected controls vertically";
-            this.bbiAlignVerticalCenters.Id = 13;
-            this.bbiAlignVerticalCenters.Name = "bbiAlignVerticalCenters";
-            // 
-            // bbiAlignRight
-            // 
-            this.bbiAlignRight.Caption = "&Rights";
-            this.bbiAlignRight.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.AlignRight;
-            this.bbiAlignRight.Enabled = false;
-            this.bbiAlignRight.Hint = "Right align the selected controls";
-            this.bbiAlignRight.Id = 14;
-            this.bbiAlignRight.Name = "bbiAlignRight";
-            // 
-            // bbiAlignTop
-            // 
-            this.bbiAlignTop.Caption = "&Tops";
-            this.bbiAlignTop.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.AlignTop;
-            this.bbiAlignTop.Enabled = false;
-            this.bbiAlignTop.Hint = "Align the tops of the selected controls";
-            this.bbiAlignTop.Id = 15;
-            this.bbiAlignTop.Name = "bbiAlignTop";
-            // 
-            // bbiAlignHorizontalCenters
-            // 
-            this.bbiAlignHorizontalCenters.Caption = "&Middles";
-            this.bbiAlignHorizontalCenters.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.AlignHorizontalCenters;
-            this.bbiAlignHorizontalCenters.Enabled = false;
-            this.bbiAlignHorizontalCenters.Hint = "Align the centers of the selected controls horizontally";
-            this.bbiAlignHorizontalCenters.Id = 16;
-            this.bbiAlignHorizontalCenters.Name = "bbiAlignHorizontalCenters";
-            // 
-            // bbiAlignBottom
-            // 
-            this.bbiAlignBottom.Caption = "&Bottoms";
-            this.bbiAlignBottom.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.AlignBottom;
-            this.bbiAlignBottom.Enabled = false;
-            this.bbiAlignBottom.Hint = "Align the bottoms of the selected controls";
-            this.bbiAlignBottom.Id = 17;
-            this.bbiAlignBottom.Name = "bbiAlignBottom";
-            // 
-            // bbiSizeToControlWidth
-            // 
-            this.bbiSizeToControlWidth.Caption = "&Width";
-            this.bbiSizeToControlWidth.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.SizeToControlWidth;
-            this.bbiSizeToControlWidth.Enabled = false;
-            this.bbiSizeToControlWidth.Hint = "Make the selected controls have the same width";
-            this.bbiSizeToControlWidth.Id = 18;
-            this.bbiSizeToControlWidth.Name = "bbiSizeToControlWidth";
-            // 
-            // bbiSizeToGrid
-            // 
-            this.bbiSizeToGrid.Caption = "Size to Gri&d";
-            this.bbiSizeToGrid.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.SizeToGrid;
-            this.bbiSizeToGrid.Enabled = false;
-            this.bbiSizeToGrid.Hint = "Size the selected controls to the grid";
-            this.bbiSizeToGrid.Id = 19;
-            this.bbiSizeToGrid.Name = "bbiSizeToGrid";
-            // 
-            // bbiSizeToControlHeight
-            // 
-            this.bbiSizeToControlHeight.Caption = "&Height";
-            this.bbiSizeToControlHeight.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.SizeToControlHeight;
-            this.bbiSizeToControlHeight.Enabled = false;
-            this.bbiSizeToControlHeight.Hint = "Make the selected controls have the same height";
-            this.bbiSizeToControlHeight.Id = 20;
-            this.bbiSizeToControlHeight.Name = "bbiSizeToControlHeight";
-            // 
-            // bbiSizeToControl
-            // 
-            this.bbiSizeToControl.Caption = "&Both";
-            this.bbiSizeToControl.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.SizeToControl;
-            this.bbiSizeToControl.Enabled = false;
-            this.bbiSizeToControl.Hint = "Make the selected controls the same size";
-            this.bbiSizeToControl.Id = 21;
-            this.bbiSizeToControl.Name = "bbiSizeToControl";
-            // 
-            // bbiHorizSpaceMakeEqual
-            // 
-            this.bbiHorizSpaceMakeEqual.Caption = "Make &Equal";
-            this.bbiHorizSpaceMakeEqual.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.HorizSpaceMakeEqual;
-            this.bbiHorizSpaceMakeEqual.Enabled = false;
-            this.bbiHorizSpaceMakeEqual.Hint = "Make the spacing between the selected controls equal";
-            this.bbiHorizSpaceMakeEqual.Id = 22;
-            this.bbiHorizSpaceMakeEqual.Name = "bbiHorizSpaceMakeEqual";
-            // 
-            // bbiHorizSpaceIncrease
-            // 
-            this.bbiHorizSpaceIncrease.Caption = "&Increase";
-            this.bbiHorizSpaceIncrease.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.HorizSpaceIncrease;
-            this.bbiHorizSpaceIncrease.Enabled = false;
-            this.bbiHorizSpaceIncrease.Hint = "Increase the spacing between the selected controls";
-            this.bbiHorizSpaceIncrease.Id = 23;
-            this.bbiHorizSpaceIncrease.Name = "bbiHorizSpaceIncrease";
-            // 
-            // bbiHorizSpaceDecrease
-            // 
-            this.bbiHorizSpaceDecrease.Caption = "&Decrease";
-            this.bbiHorizSpaceDecrease.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.HorizSpaceDecrease;
-            this.bbiHorizSpaceDecrease.Enabled = false;
-            this.bbiHorizSpaceDecrease.Hint = "Decrease the spacing between the selected controls";
-            this.bbiHorizSpaceDecrease.Id = 24;
-            this.bbiHorizSpaceDecrease.Name = "bbiHorizSpaceDecrease";
-            // 
-            // bbiHorizSpaceConcatenate
-            // 
-            this.bbiHorizSpaceConcatenate.Caption = "&Remove";
-            this.bbiHorizSpaceConcatenate.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.HorizSpaceConcatenate;
-            this.bbiHorizSpaceConcatenate.Enabled = false;
-            this.bbiHorizSpaceConcatenate.Hint = "Remove the spacing between the selected controls";
-            this.bbiHorizSpaceConcatenate.Id = 25;
-            this.bbiHorizSpaceConcatenate.Name = "bbiHorizSpaceConcatenate";
-            // 
-            // bbiVertSpaceMakeEqual
-            // 
-            this.bbiVertSpaceMakeEqual.Caption = "Make &Equal";
-            this.bbiVertSpaceMakeEqual.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.VertSpaceMakeEqual;
-            this.bbiVertSpaceMakeEqual.Enabled = false;
-            this.bbiVertSpaceMakeEqual.Hint = "Make the spacing between the selected controls equal";
-            this.bbiVertSpaceMakeEqual.Id = 26;
-            this.bbiVertSpaceMakeEqual.Name = "bbiVertSpaceMakeEqual";
-            // 
-            // bbiVertSpaceIncrease
-            // 
-            this.bbiVertSpaceIncrease.Caption = "&Increase";
-            this.bbiVertSpaceIncrease.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.VertSpaceIncrease;
-            this.bbiVertSpaceIncrease.Enabled = false;
-            this.bbiVertSpaceIncrease.Hint = "Increase the spacing between the selected controls";
-            this.bbiVertSpaceIncrease.Id = 27;
-            this.bbiVertSpaceIncrease.Name = "bbiVertSpaceIncrease";
-            // 
-            // bbiVertSpaceDecrease
-            // 
-            this.bbiVertSpaceDecrease.Caption = "&Decrease";
-            this.bbiVertSpaceDecrease.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.VertSpaceDecrease;
-            this.bbiVertSpaceDecrease.Enabled = false;
-            this.bbiVertSpaceDecrease.Hint = "Decrease the spacing between the selected controls";
-            this.bbiVertSpaceDecrease.Id = 28;
-            this.bbiVertSpaceDecrease.Name = "bbiVertSpaceDecrease";
-            // 
-            // bbiVertSpaceConcatenate
-            // 
-            this.bbiVertSpaceConcatenate.Caption = "&Remove";
-            this.bbiVertSpaceConcatenate.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.VertSpaceConcatenate;
-            this.bbiVertSpaceConcatenate.Enabled = false;
-            this.bbiVertSpaceConcatenate.Hint = "Remove the spacing between the selected controls";
-            this.bbiVertSpaceConcatenate.Id = 29;
-            this.bbiVertSpaceConcatenate.Name = "bbiVertSpaceConcatenate";
-            // 
-            // bbiCenterHorizontally
-            // 
-            this.bbiCenterHorizontally.Caption = "&Horizontally";
-            this.bbiCenterHorizontally.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.CenterHorizontally;
-            this.bbiCenterHorizontally.Enabled = false;
-            this.bbiCenterHorizontally.Hint = "Horizontally center the selected controls within a band";
-            this.bbiCenterHorizontally.Id = 30;
-            this.bbiCenterHorizontally.Name = "bbiCenterHorizontally";
-            // 
-            // bbiCenterVertically
-            // 
-            this.bbiCenterVertically.Caption = "&Vertically";
-            this.bbiCenterVertically.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.CenterVertically;
-            this.bbiCenterVertically.Enabled = false;
-            this.bbiCenterVertically.Hint = "Vertically center the selected controls within a band";
-            this.bbiCenterVertically.Id = 31;
-            this.bbiCenterVertically.Name = "bbiCenterVertically";
-            // 
-            // bbiBringToFront
-            // 
-            this.bbiBringToFront.Caption = "&Bring to Front";
-            this.bbiBringToFront.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.BringToFront;
-            this.bbiBringToFront.Enabled = false;
-            this.bbiBringToFront.Hint = "Bring the selected controls to the front";
-            this.bbiBringToFront.Id = 32;
-            this.bbiBringToFront.Name = "bbiBringToFront";
-            // 
-            // bbiSendToBack
-            // 
-            this.bbiSendToBack.Caption = "&Send to Back";
-            this.bbiSendToBack.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.SendToBack;
-            this.bbiSendToBack.Enabled = false;
-            this.bbiSendToBack.Hint = "Move the selected controls to the back";
-            this.bbiSendToBack.Id = 33;
-            this.bbiSendToBack.Name = "bbiSendToBack";
+            new DevExpress.XtraBars.LinkPersistInfo(this.commandBarItem11),
+            new DevExpress.XtraBars.LinkPersistInfo(this.commandBarItem4, true)});
+            this.msiFile.Name = "msiFile";
             // 
             // commandBarItem1
             // 
             this.commandBarItem1.Caption = "&New";
             this.commandBarItem1.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.NewReport;
+            this.commandBarItem1.Enabled = false;
             this.commandBarItem1.Hint = "Create a new blank report";
             this.commandBarItem1.Id = 34;
             this.commandBarItem1.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.N));
             this.commandBarItem1.Name = "commandBarItem1";
             // 
+            // commandBarItem2
+            // 
+            this.commandBarItem2.Caption = "New via &Wizard...";
+            this.commandBarItem2.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.NewReportWizard;
+            this.commandBarItem2.Enabled = false;
+            this.commandBarItem2.Hint = "Create a new report using the Wizard";
+            this.commandBarItem2.Id = 60;
+            this.commandBarItem2.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.W));
+            this.commandBarItem2.Name = "commandBarItem2";
+            // 
             // bbiOpenFile
             // 
             this.bbiOpenFile.Caption = "&Open...";
             this.bbiOpenFile.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.OpenFile;
+            this.bbiOpenFile.Enabled = false;
             this.bbiOpenFile.Hint = "Open a report";
             this.bbiOpenFile.Id = 35;
             this.bbiOpenFile.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.O));
@@ -795,6 +364,78 @@
             this.bbiSaveFile.Id = 36;
             this.bbiSaveFile.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.S));
             this.bbiSaveFile.Name = "bbiSaveFile";
+            // 
+            // commandBarItem3
+            // 
+            this.commandBarItem3.Caption = "Save &As...";
+            this.commandBarItem3.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.SaveFileAs;
+            this.commandBarItem3.Enabled = false;
+            this.commandBarItem3.Hint = "Save the report with a new name";
+            this.commandBarItem3.Id = 61;
+            this.commandBarItem3.Name = "commandBarItem3";
+            // 
+            // commandBarItem7
+            // 
+            this.commandBarItem7.Caption = "Save A&ll";
+            this.commandBarItem7.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.SaveAll;
+            this.commandBarItem7.Enabled = false;
+            this.commandBarItem7.Hint = "Save all reports";
+            this.commandBarItem7.Id = 65;
+            this.commandBarItem7.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.L));
+            this.commandBarItem7.Name = "commandBarItem7";
+            // 
+            // commandBarItem11
+            // 
+            this.commandBarItem11.Caption = "&Close";
+            this.commandBarItem11.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.Close;
+            this.commandBarItem11.Enabled = false;
+            this.commandBarItem11.Hint = "Close the report";
+            this.commandBarItem11.Id = 72;
+            this.commandBarItem11.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.F4));
+            this.commandBarItem11.Name = "commandBarItem11";
+            // 
+            // commandBarItem4
+            // 
+            this.commandBarItem4.Caption = "E&xit";
+            this.commandBarItem4.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.Exit;
+            this.commandBarItem4.Enabled = false;
+            this.commandBarItem4.Hint = "Close the designer";
+            this.commandBarItem4.Id = 62;
+            this.commandBarItem4.Name = "commandBarItem4";
+            // 
+            // msiEdit
+            // 
+            this.msiEdit.Caption = "&Edit";
+            this.msiEdit.Id = 44;
+            this.msiEdit.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiUndo, true),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiRedo),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiCut, true),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiCopy),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiPaste),
+            new DevExpress.XtraBars.LinkPersistInfo(this.commandBarItem5),
+            new DevExpress.XtraBars.LinkPersistInfo(this.commandBarItem6, true)});
+            this.msiEdit.Name = "msiEdit";
+            // 
+            // bbiUndo
+            // 
+            this.bbiUndo.Caption = "&Undo";
+            this.bbiUndo.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.Undo;
+            this.bbiUndo.Enabled = false;
+            this.bbiUndo.Hint = "Undo the last operation";
+            this.bbiUndo.Id = 40;
+            this.bbiUndo.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Z));
+            this.bbiUndo.Name = "bbiUndo";
+            // 
+            // bbiRedo
+            // 
+            this.bbiRedo.Caption = "&Redo";
+            this.bbiRedo.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.Redo;
+            this.bbiRedo.Enabled = false;
+            this.bbiRedo.Hint = "Redo the last operation";
+            this.bbiRedo.Id = 41;
+            this.bbiRedo.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Y));
+            this.bbiRedo.Name = "bbiRedo";
             // 
             // bbiCut
             // 
@@ -826,61 +467,24 @@
             this.bbiPaste.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.V));
             this.bbiPaste.Name = "bbiPaste";
             // 
-            // bbiUndo
+            // commandBarItem5
             // 
-            this.bbiUndo.Caption = "&Undo";
-            this.bbiUndo.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.Undo;
-            this.bbiUndo.Enabled = false;
-            this.bbiUndo.Hint = "Undo the last operation";
-            this.bbiUndo.Id = 40;
-            this.bbiUndo.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Z));
-            this.bbiUndo.Name = "bbiUndo";
+            this.commandBarItem5.Caption = "&Delete";
+            this.commandBarItem5.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.Delete;
+            this.commandBarItem5.Enabled = false;
+            this.commandBarItem5.Hint = "Delete the control";
+            this.commandBarItem5.Id = 63;
+            this.commandBarItem5.Name = "commandBarItem5";
             // 
-            // bbiRedo
+            // commandBarItem6
             // 
-            this.bbiRedo.Caption = "&Redo";
-            this.bbiRedo.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.Redo;
-            this.bbiRedo.Enabled = false;
-            this.bbiRedo.Hint = "Redo the last operation";
-            this.bbiRedo.Id = 41;
-            this.bbiRedo.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Y));
-            this.bbiRedo.Name = "bbiRedo";
-            // 
-            // bsiHint
-            // 
-            this.bsiHint.AutoSize = DevExpress.XtraBars.BarStaticItemSize.Spring;
-            this.bsiHint.Border = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            this.bsiHint.Id = 42;
-            this.bsiHint.Name = "bsiHint";
-            // 
-            // msiFile
-            // 
-            this.msiFile.Caption = "&File";
-            this.msiFile.Id = 43;
-            this.msiFile.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
-            new DevExpress.XtraBars.LinkPersistInfo(this.commandBarItem1),
-            new DevExpress.XtraBars.LinkPersistInfo(this.commandBarItem2),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiOpenFile),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiSaveFile, true),
-            new DevExpress.XtraBars.LinkPersistInfo(this.commandBarItem3),
-            new DevExpress.XtraBars.LinkPersistInfo(this.commandBarItem7),
-            new DevExpress.XtraBars.LinkPersistInfo(this.commandBarItem11),
-            new DevExpress.XtraBars.LinkPersistInfo(this.commandBarItem4, true)});
-            this.msiFile.Name = "msiFile";
-            // 
-            // msiEdit
-            // 
-            this.msiEdit.Caption = "&Edit";
-            this.msiEdit.Id = 44;
-            this.msiEdit.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiUndo, true),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiRedo),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiCut, true),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiCopy),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bbiPaste),
-            new DevExpress.XtraBars.LinkPersistInfo(this.commandBarItem5),
-            new DevExpress.XtraBars.LinkPersistInfo(this.commandBarItem6, true)});
-            this.msiEdit.Name = "msiEdit";
+            this.commandBarItem6.Caption = "Select &All";
+            this.commandBarItem6.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.SelectAll;
+            this.commandBarItem6.Enabled = false;
+            this.commandBarItem6.Hint = "Select all the controls in the document";
+            this.commandBarItem6.Id = 64;
+            this.commandBarItem6.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.A));
+            this.commandBarItem6.Name = "commandBarItem6";
             // 
             // msiTabButtons
             // 
@@ -947,6 +551,28 @@
             new DevExpress.XtraBars.LinkPersistInfo(this.msiOrder, true)});
             this.msiFormat.Name = "msiFormat";
             // 
+            // bbiForeColor
+            // 
+            this.bbiForeColor.ButtonStyle = DevExpress.XtraBars.BarButtonStyle.DropDown;
+            this.bbiForeColor.Caption = "For&eground Color";
+            this.bbiForeColor.CloseSubMenuOnClickMode = DevExpress.Utils.DefaultBoolean.False;
+            this.bbiForeColor.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.ForeColor;
+            this.bbiForeColor.Enabled = false;
+            this.bbiForeColor.Hint = "Set the foreground color of the control";
+            this.bbiForeColor.Id = 5;
+            this.bbiForeColor.Name = "bbiForeColor";
+            // 
+            // bbiBackColor
+            // 
+            this.bbiBackColor.ButtonStyle = DevExpress.XtraBars.BarButtonStyle.DropDown;
+            this.bbiBackColor.Caption = "Bac&kground Color";
+            this.bbiBackColor.CloseSubMenuOnClickMode = DevExpress.Utils.DefaultBoolean.False;
+            this.bbiBackColor.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.BackColor;
+            this.bbiBackColor.Enabled = false;
+            this.bbiBackColor.Hint = "Set the background color of the control";
+            this.bbiBackColor.Id = 6;
+            this.bbiBackColor.Name = "bbiBackColor";
+            // 
             // msiFont
             // 
             this.msiFont.Caption = "&Font";
@@ -956,6 +582,36 @@
             new DevExpress.XtraBars.LinkPersistInfo(this.bbiFontItalic),
             new DevExpress.XtraBars.LinkPersistInfo(this.bbiFontUnderline)});
             this.msiFont.Name = "msiFont";
+            // 
+            // bbiFontBold
+            // 
+            this.bbiFontBold.Caption = "&Bold";
+            this.bbiFontBold.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.FontBold;
+            this.bbiFontBold.Enabled = false;
+            this.bbiFontBold.Hint = "Make the font bold";
+            this.bbiFontBold.Id = 2;
+            this.bbiFontBold.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.B));
+            this.bbiFontBold.Name = "bbiFontBold";
+            // 
+            // bbiFontItalic
+            // 
+            this.bbiFontItalic.Caption = "&Italic";
+            this.bbiFontItalic.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.FontItalic;
+            this.bbiFontItalic.Enabled = false;
+            this.bbiFontItalic.Hint = "Make the font italic";
+            this.bbiFontItalic.Id = 3;
+            this.bbiFontItalic.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.I));
+            this.bbiFontItalic.Name = "bbiFontItalic";
+            // 
+            // bbiFontUnderline
+            // 
+            this.bbiFontUnderline.Caption = "&Underline";
+            this.bbiFontUnderline.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.FontUnderline;
+            this.bbiFontUnderline.Enabled = false;
+            this.bbiFontUnderline.Hint = "Underline the font";
+            this.bbiFontUnderline.Id = 4;
+            this.bbiFontUnderline.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.U));
+            this.bbiFontUnderline.Name = "bbiFontUnderline";
             // 
             // msiJustify
             // 
@@ -967,6 +623,42 @@
             new DevExpress.XtraBars.LinkPersistInfo(this.bbiJustifyRight),
             new DevExpress.XtraBars.LinkPersistInfo(this.bbiJustifyJustify)});
             this.msiJustify.Name = "msiJustify";
+            // 
+            // bbiJustifyLeft
+            // 
+            this.bbiJustifyLeft.Caption = "&Left";
+            this.bbiJustifyLeft.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.JustifyLeft;
+            this.bbiJustifyLeft.Enabled = false;
+            this.bbiJustifyLeft.Hint = "Align the control\'s text to the left";
+            this.bbiJustifyLeft.Id = 7;
+            this.bbiJustifyLeft.Name = "bbiJustifyLeft";
+            // 
+            // bbiJustifyCenter
+            // 
+            this.bbiJustifyCenter.Caption = "&Center";
+            this.bbiJustifyCenter.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.JustifyCenter;
+            this.bbiJustifyCenter.Enabled = false;
+            this.bbiJustifyCenter.Hint = "Align the control\'s text to the center";
+            this.bbiJustifyCenter.Id = 8;
+            this.bbiJustifyCenter.Name = "bbiJustifyCenter";
+            // 
+            // bbiJustifyRight
+            // 
+            this.bbiJustifyRight.Caption = "&Rights";
+            this.bbiJustifyRight.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.JustifyRight;
+            this.bbiJustifyRight.Enabled = false;
+            this.bbiJustifyRight.Hint = "Align the control\'s text to the right";
+            this.bbiJustifyRight.Id = 9;
+            this.bbiJustifyRight.Name = "bbiJustifyRight";
+            // 
+            // bbiJustifyJustify
+            // 
+            this.bbiJustifyJustify.Caption = "&Justify";
+            this.bbiJustifyJustify.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.JustifyJustify;
+            this.bbiJustifyJustify.Enabled = false;
+            this.bbiJustifyJustify.Hint = "Justify the control\'s text";
+            this.bbiJustifyJustify.Id = 10;
+            this.bbiJustifyJustify.Name = "bbiJustifyJustify";
             // 
             // msiAlign
             // 
@@ -982,6 +674,69 @@
             new DevExpress.XtraBars.LinkPersistInfo(this.bbiAlignToGrid, true)});
             this.msiAlign.Name = "msiAlign";
             // 
+            // bbiAlignLeft
+            // 
+            this.bbiAlignLeft.Caption = "&Lefts";
+            this.bbiAlignLeft.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.AlignLeft;
+            this.bbiAlignLeft.Enabled = false;
+            this.bbiAlignLeft.Hint = "Left align the selected controls";
+            this.bbiAlignLeft.Id = 12;
+            this.bbiAlignLeft.Name = "bbiAlignLeft";
+            // 
+            // bbiAlignVerticalCenters
+            // 
+            this.bbiAlignVerticalCenters.Caption = "&Centers";
+            this.bbiAlignVerticalCenters.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.AlignVerticalCenters;
+            this.bbiAlignVerticalCenters.Enabled = false;
+            this.bbiAlignVerticalCenters.Hint = "Align the centers of the selected controls vertically";
+            this.bbiAlignVerticalCenters.Id = 13;
+            this.bbiAlignVerticalCenters.Name = "bbiAlignVerticalCenters";
+            // 
+            // bbiAlignRight
+            // 
+            this.bbiAlignRight.Caption = "&Rights";
+            this.bbiAlignRight.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.AlignRight;
+            this.bbiAlignRight.Enabled = false;
+            this.bbiAlignRight.Hint = "Right align the selected controls";
+            this.bbiAlignRight.Id = 14;
+            this.bbiAlignRight.Name = "bbiAlignRight";
+            // 
+            // bbiAlignTop
+            // 
+            this.bbiAlignTop.Caption = "&Tops";
+            this.bbiAlignTop.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.AlignTop;
+            this.bbiAlignTop.Enabled = false;
+            this.bbiAlignTop.Hint = "Align the tops of the selected controls";
+            this.bbiAlignTop.Id = 15;
+            this.bbiAlignTop.Name = "bbiAlignTop";
+            // 
+            // bbiAlignHorizontalCenters
+            // 
+            this.bbiAlignHorizontalCenters.Caption = "&Middles";
+            this.bbiAlignHorizontalCenters.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.AlignHorizontalCenters;
+            this.bbiAlignHorizontalCenters.Enabled = false;
+            this.bbiAlignHorizontalCenters.Hint = "Align the centers of the selected controls horizontally";
+            this.bbiAlignHorizontalCenters.Id = 16;
+            this.bbiAlignHorizontalCenters.Name = "bbiAlignHorizontalCenters";
+            // 
+            // bbiAlignBottom
+            // 
+            this.bbiAlignBottom.Caption = "&Bottoms";
+            this.bbiAlignBottom.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.AlignBottom;
+            this.bbiAlignBottom.Enabled = false;
+            this.bbiAlignBottom.Hint = "Align the bottoms of the selected controls";
+            this.bbiAlignBottom.Id = 17;
+            this.bbiAlignBottom.Name = "bbiAlignBottom";
+            // 
+            // bbiAlignToGrid
+            // 
+            this.bbiAlignToGrid.Caption = "to &Grid";
+            this.bbiAlignToGrid.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.AlignToGrid;
+            this.bbiAlignToGrid.Enabled = false;
+            this.bbiAlignToGrid.Hint = "Align the positions of the selected controls to the grid";
+            this.bbiAlignToGrid.Id = 11;
+            this.bbiAlignToGrid.Name = "bbiAlignToGrid";
+            // 
             // msiSameSize
             // 
             this.msiSameSize.Caption = "&Make Same Size";
@@ -992,6 +747,42 @@
             new DevExpress.XtraBars.LinkPersistInfo(this.bbiSizeToControlHeight),
             new DevExpress.XtraBars.LinkPersistInfo(this.bbiSizeToControl)});
             this.msiSameSize.Name = "msiSameSize";
+            // 
+            // bbiSizeToControlWidth
+            // 
+            this.bbiSizeToControlWidth.Caption = "&Width";
+            this.bbiSizeToControlWidth.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.SizeToControlWidth;
+            this.bbiSizeToControlWidth.Enabled = false;
+            this.bbiSizeToControlWidth.Hint = "Make the selected controls have the same width";
+            this.bbiSizeToControlWidth.Id = 18;
+            this.bbiSizeToControlWidth.Name = "bbiSizeToControlWidth";
+            // 
+            // bbiSizeToGrid
+            // 
+            this.bbiSizeToGrid.Caption = "Size to Gri&d";
+            this.bbiSizeToGrid.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.SizeToGrid;
+            this.bbiSizeToGrid.Enabled = false;
+            this.bbiSizeToGrid.Hint = "Size the selected controls to the grid";
+            this.bbiSizeToGrid.Id = 19;
+            this.bbiSizeToGrid.Name = "bbiSizeToGrid";
+            // 
+            // bbiSizeToControlHeight
+            // 
+            this.bbiSizeToControlHeight.Caption = "&Height";
+            this.bbiSizeToControlHeight.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.SizeToControlHeight;
+            this.bbiSizeToControlHeight.Enabled = false;
+            this.bbiSizeToControlHeight.Hint = "Make the selected controls have the same height";
+            this.bbiSizeToControlHeight.Id = 20;
+            this.bbiSizeToControlHeight.Name = "bbiSizeToControlHeight";
+            // 
+            // bbiSizeToControl
+            // 
+            this.bbiSizeToControl.Caption = "&Both";
+            this.bbiSizeToControl.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.SizeToControl;
+            this.bbiSizeToControl.Enabled = false;
+            this.bbiSizeToControl.Hint = "Make the selected controls the same size";
+            this.bbiSizeToControl.Id = 21;
+            this.bbiSizeToControl.Name = "bbiSizeToControl";
             // 
             // msiHorizontalSpacing
             // 
@@ -1004,6 +795,42 @@
             new DevExpress.XtraBars.LinkPersistInfo(this.bbiHorizSpaceConcatenate)});
             this.msiHorizontalSpacing.Name = "msiHorizontalSpacing";
             // 
+            // bbiHorizSpaceMakeEqual
+            // 
+            this.bbiHorizSpaceMakeEqual.Caption = "Make &Equal";
+            this.bbiHorizSpaceMakeEqual.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.HorizSpaceMakeEqual;
+            this.bbiHorizSpaceMakeEqual.Enabled = false;
+            this.bbiHorizSpaceMakeEqual.Hint = "Make the spacing between the selected controls equal";
+            this.bbiHorizSpaceMakeEqual.Id = 22;
+            this.bbiHorizSpaceMakeEqual.Name = "bbiHorizSpaceMakeEqual";
+            // 
+            // bbiHorizSpaceIncrease
+            // 
+            this.bbiHorizSpaceIncrease.Caption = "&Increase";
+            this.bbiHorizSpaceIncrease.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.HorizSpaceIncrease;
+            this.bbiHorizSpaceIncrease.Enabled = false;
+            this.bbiHorizSpaceIncrease.Hint = "Increase the spacing between the selected controls";
+            this.bbiHorizSpaceIncrease.Id = 23;
+            this.bbiHorizSpaceIncrease.Name = "bbiHorizSpaceIncrease";
+            // 
+            // bbiHorizSpaceDecrease
+            // 
+            this.bbiHorizSpaceDecrease.Caption = "&Decrease";
+            this.bbiHorizSpaceDecrease.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.HorizSpaceDecrease;
+            this.bbiHorizSpaceDecrease.Enabled = false;
+            this.bbiHorizSpaceDecrease.Hint = "Decrease the spacing between the selected controls";
+            this.bbiHorizSpaceDecrease.Id = 24;
+            this.bbiHorizSpaceDecrease.Name = "bbiHorizSpaceDecrease";
+            // 
+            // bbiHorizSpaceConcatenate
+            // 
+            this.bbiHorizSpaceConcatenate.Caption = "&Remove";
+            this.bbiHorizSpaceConcatenate.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.HorizSpaceConcatenate;
+            this.bbiHorizSpaceConcatenate.Enabled = false;
+            this.bbiHorizSpaceConcatenate.Hint = "Remove the spacing between the selected controls";
+            this.bbiHorizSpaceConcatenate.Id = 25;
+            this.bbiHorizSpaceConcatenate.Name = "bbiHorizSpaceConcatenate";
+            // 
             // msiVerticalSpacing
             // 
             this.msiVerticalSpacing.Caption = "&Vertical Spacing";
@@ -1015,6 +842,42 @@
             new DevExpress.XtraBars.LinkPersistInfo(this.bbiVertSpaceConcatenate)});
             this.msiVerticalSpacing.Name = "msiVerticalSpacing";
             // 
+            // bbiVertSpaceMakeEqual
+            // 
+            this.bbiVertSpaceMakeEqual.Caption = "Make &Equal";
+            this.bbiVertSpaceMakeEqual.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.VertSpaceMakeEqual;
+            this.bbiVertSpaceMakeEqual.Enabled = false;
+            this.bbiVertSpaceMakeEqual.Hint = "Make the spacing between the selected controls equal";
+            this.bbiVertSpaceMakeEqual.Id = 26;
+            this.bbiVertSpaceMakeEqual.Name = "bbiVertSpaceMakeEqual";
+            // 
+            // bbiVertSpaceIncrease
+            // 
+            this.bbiVertSpaceIncrease.Caption = "&Increase";
+            this.bbiVertSpaceIncrease.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.VertSpaceIncrease;
+            this.bbiVertSpaceIncrease.Enabled = false;
+            this.bbiVertSpaceIncrease.Hint = "Increase the spacing between the selected controls";
+            this.bbiVertSpaceIncrease.Id = 27;
+            this.bbiVertSpaceIncrease.Name = "bbiVertSpaceIncrease";
+            // 
+            // bbiVertSpaceDecrease
+            // 
+            this.bbiVertSpaceDecrease.Caption = "&Decrease";
+            this.bbiVertSpaceDecrease.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.VertSpaceDecrease;
+            this.bbiVertSpaceDecrease.Enabled = false;
+            this.bbiVertSpaceDecrease.Hint = "Decrease the spacing between the selected controls";
+            this.bbiVertSpaceDecrease.Id = 28;
+            this.bbiVertSpaceDecrease.Name = "bbiVertSpaceDecrease";
+            // 
+            // bbiVertSpaceConcatenate
+            // 
+            this.bbiVertSpaceConcatenate.Caption = "&Remove";
+            this.bbiVertSpaceConcatenate.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.VertSpaceConcatenate;
+            this.bbiVertSpaceConcatenate.Enabled = false;
+            this.bbiVertSpaceConcatenate.Hint = "Remove the spacing between the selected controls";
+            this.bbiVertSpaceConcatenate.Id = 29;
+            this.bbiVertSpaceConcatenate.Name = "bbiVertSpaceConcatenate";
+            // 
             // bsiCenter
             // 
             this.bsiCenter.Caption = "&Center in Form";
@@ -1023,6 +886,24 @@
             new DevExpress.XtraBars.LinkPersistInfo(this.bbiCenterHorizontally, true),
             new DevExpress.XtraBars.LinkPersistInfo(this.bbiCenterVertically)});
             this.bsiCenter.Name = "bsiCenter";
+            // 
+            // bbiCenterHorizontally
+            // 
+            this.bbiCenterHorizontally.Caption = "&Horizontally";
+            this.bbiCenterHorizontally.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.CenterHorizontally;
+            this.bbiCenterHorizontally.Enabled = false;
+            this.bbiCenterHorizontally.Hint = "Horizontally center the selected controls within a band";
+            this.bbiCenterHorizontally.Id = 30;
+            this.bbiCenterHorizontally.Name = "bbiCenterHorizontally";
+            // 
+            // bbiCenterVertically
+            // 
+            this.bbiCenterVertically.Caption = "&Vertically";
+            this.bbiCenterVertically.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.CenterVertically;
+            this.bbiCenterVertically.Enabled = false;
+            this.bbiCenterVertically.Hint = "Vertically center the selected controls within a band";
+            this.bbiCenterVertically.Id = 31;
+            this.bbiCenterVertically.Name = "bbiCenterVertically";
             // 
             // msiOrder
             // 
@@ -1033,61 +914,23 @@
             new DevExpress.XtraBars.LinkPersistInfo(this.bbiSendToBack)});
             this.msiOrder.Name = "msiOrder";
             // 
-            // commandBarItem2
+            // bbiBringToFront
             // 
-            this.commandBarItem2.Caption = "New via &Wizard...";
-            this.commandBarItem2.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.NewReportWizard;
-            this.commandBarItem2.Hint = "Create a new report using the Wizard";
-            this.commandBarItem2.Id = 60;
-            this.commandBarItem2.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.W));
-            this.commandBarItem2.Name = "commandBarItem2";
+            this.bbiBringToFront.Caption = "&Bring to Front";
+            this.bbiBringToFront.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.BringToFront;
+            this.bbiBringToFront.Enabled = false;
+            this.bbiBringToFront.Hint = "Bring the selected controls to the front";
+            this.bbiBringToFront.Id = 32;
+            this.bbiBringToFront.Name = "bbiBringToFront";
             // 
-            // commandBarItem3
+            // bbiSendToBack
             // 
-            this.commandBarItem3.Caption = "Save &As...";
-            this.commandBarItem3.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.SaveFileAs;
-            this.commandBarItem3.Enabled = false;
-            this.commandBarItem3.Hint = "Save the report with a new name";
-            this.commandBarItem3.Id = 61;
-            this.commandBarItem3.Name = "commandBarItem3";
-            // 
-            // commandBarItem4
-            // 
-            this.commandBarItem4.Caption = "E&xit";
-            this.commandBarItem4.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.Exit;
-            this.commandBarItem4.Enabled = false;
-            this.commandBarItem4.Hint = "Close the designer";
-            this.commandBarItem4.Id = 62;
-            this.commandBarItem4.Name = "commandBarItem4";
-            // 
-            // commandBarItem5
-            // 
-            this.commandBarItem5.Caption = "&Delete";
-            this.commandBarItem5.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.Delete;
-            this.commandBarItem5.Enabled = false;
-            this.commandBarItem5.Hint = "Delete the control";
-            this.commandBarItem5.Id = 63;
-            this.commandBarItem5.Name = "commandBarItem5";
-            // 
-            // commandBarItem6
-            // 
-            this.commandBarItem6.Caption = "Select &All";
-            this.commandBarItem6.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.SelectAll;
-            this.commandBarItem6.Enabled = false;
-            this.commandBarItem6.Hint = "Select all the controls in the document";
-            this.commandBarItem6.Id = 64;
-            this.commandBarItem6.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.A));
-            this.commandBarItem6.Name = "commandBarItem6";
-            // 
-            // commandBarItem7
-            // 
-            this.commandBarItem7.Caption = "Save A&ll";
-            this.commandBarItem7.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.SaveAll;
-            this.commandBarItem7.Enabled = false;
-            this.commandBarItem7.Hint = "Save all reports";
-            this.commandBarItem7.Id = 65;
-            this.commandBarItem7.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.L));
-            this.commandBarItem7.Name = "commandBarItem7";
+            this.bbiSendToBack.Caption = "&Send to Back";
+            this.bbiSendToBack.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.SendToBack;
+            this.bbiSendToBack.Enabled = false;
+            this.bbiSendToBack.Hint = "Move the selected controls to the back";
+            this.bbiSendToBack.Id = 33;
+            this.bbiSendToBack.Name = "bbiSendToBack";
             // 
             // msiWindow
             // 
@@ -1107,6 +950,7 @@
             this.msiWindowInterface.Caption = "&Tabbed Interface";
             this.msiWindowInterface.Checked = true;
             this.msiWindowInterface.CheckedCommand = DevExpress.XtraReports.UserDesigner.ReportCommand.ShowTabbedInterface;
+            this.msiWindowInterface.Enabled = false;
             this.msiWindowInterface.Hint = "Switch between tabbed and window MDI layout modes";
             this.msiWindowInterface.Id = 67;
             this.msiWindowInterface.Name = "msiWindowInterface";
@@ -1145,15 +989,130 @@
             this.msiWindows.Id = 71;
             this.msiWindows.Name = "msiWindows";
             // 
-            // commandBarItem11
+            // designBar2
             // 
-            this.commandBarItem11.Caption = "&Close";
-            this.commandBarItem11.Command = DevExpress.XtraReports.UserDesigner.ReportCommand.Close;
-            this.commandBarItem11.Enabled = false;
-            this.commandBarItem11.Hint = "Close the report";
-            this.commandBarItem11.Id = 72;
-            this.commandBarItem11.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.F4));
-            this.commandBarItem11.Name = "commandBarItem11";
+            this.designBar2.BarName = "Toolbar";
+            this.designBar2.DockCol = 0;
+            this.designBar2.DockRow = 1;
+            this.designBar2.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
+            this.designBar2.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
+            new DevExpress.XtraBars.LinkPersistInfo(this.commandBarItem1),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiOpenFile),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiSaveFile),
+            new DevExpress.XtraBars.LinkPersistInfo(this.commandBarItem7),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiCut, true),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiCopy),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiPaste),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiUndo, true),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiRedo)});
+            this.designBar2.Text = "Toolbar";
+            // 
+            // designBar3
+            // 
+            this.designBar3.BarName = "Formatting Toolbar";
+            this.designBar3.DockCol = 1;
+            this.designBar3.DockRow = 1;
+            this.designBar3.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
+            this.designBar3.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
+            new DevExpress.XtraBars.LinkPersistInfo(this.beiFontName),
+            new DevExpress.XtraBars.LinkPersistInfo(this.beiFontSize),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiFontBold),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiFontItalic),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiFontUnderline),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiForeColor, true),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiBackColor),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiJustifyLeft, true),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiJustifyCenter),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiJustifyRight),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiJustifyJustify)});
+            this.designBar3.Text = "Formatting Toolbar";
+            // 
+            // beiFontName
+            // 
+            this.beiFontName.Caption = "Font Name";
+            this.beiFontName.Edit = this.recentlyUsedItemsComboBox1;
+            this.beiFontName.EditWidth = 120;
+            this.beiFontName.Hint = "Font Name";
+            this.beiFontName.Id = 0;
+            this.beiFontName.Name = "beiFontName";
+            // 
+            // recentlyUsedItemsComboBox1
+            // 
+            this.recentlyUsedItemsComboBox1.AppearanceDropDown.Font = new System.Drawing.Font("Tahoma", 11.25F);
+            this.recentlyUsedItemsComboBox1.AppearanceDropDown.Options.UseFont = true;
+            this.recentlyUsedItemsComboBox1.AutoHeight = false;
+            this.recentlyUsedItemsComboBox1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.recentlyUsedItemsComboBox1.Name = "recentlyUsedItemsComboBox1";
+            // 
+            // beiFontSize
+            // 
+            this.beiFontSize.Caption = "Font Size";
+            this.beiFontSize.Edit = this.designRepositoryItemComboBox1;
+            this.beiFontSize.EditWidth = 55;
+            this.beiFontSize.Hint = "Font Size";
+            this.beiFontSize.Id = 1;
+            this.beiFontSize.Name = "beiFontSize";
+            // 
+            // designRepositoryItemComboBox1
+            // 
+            this.designRepositoryItemComboBox1.AutoHeight = false;
+            this.designRepositoryItemComboBox1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.designRepositoryItemComboBox1.Name = "designRepositoryItemComboBox1";
+            // 
+            // designBar4
+            // 
+            this.designBar4.BarName = "Layout Toolbar";
+            this.designBar4.DockCol = 0;
+            this.designBar4.DockRow = 2;
+            this.designBar4.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
+            this.designBar4.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiAlignToGrid),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiAlignLeft, true),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiAlignVerticalCenters),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiAlignRight),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiAlignTop, true),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiAlignHorizontalCenters),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiAlignBottom),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiSizeToControlWidth, true),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiSizeToGrid),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiSizeToControlHeight),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiSizeToControl),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiHorizSpaceMakeEqual, true),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiHorizSpaceIncrease),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiHorizSpaceDecrease),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiHorizSpaceConcatenate),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiVertSpaceMakeEqual, true),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiVertSpaceIncrease),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiVertSpaceDecrease),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiVertSpaceConcatenate),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiCenterHorizontally, true),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiCenterVertically),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiBringToFront, true),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bbiSendToBack)});
+            this.designBar4.Text = "Layout Toolbar";
+            // 
+            // designBar5
+            // 
+            this.designBar5.BarName = "Status Bar";
+            this.designBar5.CanDockStyle = DevExpress.XtraBars.BarCanDockStyle.Bottom;
+            this.designBar5.DockCol = 0;
+            this.designBar5.DockRow = 0;
+            this.designBar5.DockStyle = DevExpress.XtraBars.BarDockStyle.Bottom;
+            this.designBar5.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
+            new DevExpress.XtraBars.LinkPersistInfo(this.bsiHint)});
+            this.designBar5.OptionsBar.AllowQuickCustomization = false;
+            this.designBar5.OptionsBar.DrawDragBorder = false;
+            this.designBar5.OptionsBar.UseWholeRow = true;
+            this.designBar5.Text = "Status Bar";
+            // 
+            // bsiHint
+            // 
+            this.bsiHint.AutoSize = DevExpress.XtraBars.BarStaticItemSize.Spring;
+            this.bsiHint.Border = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            this.bsiHint.Id = 42;
+            this.bsiHint.Name = "bsiHint";
             // 
             // bar1
             // 
@@ -1204,24 +1163,47 @@
             this.bbiZoomIn.ItemShortcut = new DevExpress.XtraBars.BarShortcut((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Add));
             this.bbiZoomIn.Name = "bbiZoomIn";
             // 
-            // bar2
+            // barDockControlTop
             // 
-            this.bar2.BarName = "Toolbox";
-            this.bar2.DockCol = 0;
-            this.bar2.DockRow = 0;
-            this.bar2.DockStyle = DevExpress.XtraBars.BarDockStyle.Left;
-            this.bar2.OptionsBar.AllowQuickCustomization = false;
-            this.bar2.Text = "Standard Controls";
+            this.barDockControlTop.CausesValidation = false;
+            this.barDockControlTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.barDockControlTop.Location = new System.Drawing.Point(0, 0);
+            this.barDockControlTop.Manager = this.barDesigner;
+            this.barDockControlTop.Size = new System.Drawing.Size(1155, 87);
             // 
-            // xrDesignDockManager1
+            // barDockControlBottom
             // 
-            this.xrDesignDockManager1.Form = this;
-            this.xrDesignDockManager1.ImageStream = ((DevExpress.Utils.ImageCollectionStreamer)(resources.GetObject("xrDesignDockManager1.ImageStream")));
-            this.xrDesignDockManager1.MenuManager = this.xrDesignBarManager1;
-            this.xrDesignDockManager1.RootPanels.AddRange(new DevExpress.XtraBars.Docking.DockPanel[] {
+            this.barDockControlBottom.CausesValidation = false;
+            this.barDockControlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.barDockControlBottom.Location = new System.Drawing.Point(0, 725);
+            this.barDockControlBottom.Manager = this.barDesigner;
+            this.barDockControlBottom.Size = new System.Drawing.Size(1155, 30);
+            // 
+            // barDockControlLeft
+            // 
+            this.barDockControlLeft.CausesValidation = false;
+            this.barDockControlLeft.Dock = System.Windows.Forms.DockStyle.Left;
+            this.barDockControlLeft.Location = new System.Drawing.Point(0, 87);
+            this.barDockControlLeft.Manager = this.barDesigner;
+            this.barDockControlLeft.Size = new System.Drawing.Size(21, 638);
+            // 
+            // barDockControlRight
+            // 
+            this.barDockControlRight.CausesValidation = false;
+            this.barDockControlRight.Dock = System.Windows.Forms.DockStyle.Right;
+            this.barDockControlRight.Location = new System.Drawing.Point(1155, 87);
+            this.barDockControlRight.Manager = this.barDesigner;
+            this.barDockControlRight.Size = new System.Drawing.Size(0, 638);
+            // 
+            // dockDesign
+            // 
+            this.dockDesign.Form = this;
+            this.dockDesign.ImageStream = ((DevExpress.Utils.ImageCollectionStreamer)(resources.GetObject("dockDesign.ImageStream")));
+            this.dockDesign.MenuManager = this.barDesigner;
+            this.dockDesign.RootPanels.AddRange(new DevExpress.XtraBars.Docking.DockPanel[] {
             this.panelContainer1,
             this.panelContainer4});
-            this.xrDesignDockManager1.TopZIndexControls.AddRange(new string[] {
+            this.dockDesign.TopZIndexControls.AddRange(new string[] {
             "DevExpress.XtraBars.BarDockControl",
             "DevExpress.XtraBars.StandaloneBarDockControl",
             "System.Windows.Forms.MenuStrip",
@@ -1236,124 +1218,16 @@
             "DevExpress.XtraBars.ToolbarForm.ToolbarFormControl",
             "DevExpress.XtraReports.UserDesigner.XRToolBoxPanel"});
             // 
-            // fieldListDockPanel1
-            // 
-            this.fieldListDockPanel1.Controls.Add(this.fieldListDockPanel1_Container);
-            this.fieldListDockPanel1.Dock = DevExpress.XtraBars.Docking.DockingStyle.Fill;
-            this.fieldListDockPanel1.ID = new System.Guid("faf69838-a93f-4114-83e8-d0d09cc5ce95");
-            this.fieldListDockPanel1.Location = new System.Drawing.Point(1, 27);
-            this.fieldListDockPanel1.Name = "fieldListDockPanel1";
-            this.fieldListDockPanel1.OriginalSize = new System.Drawing.Size(200, 200);
-            this.fieldListDockPanel1.Size = new System.Drawing.Size(374, 236);
-            this.fieldListDockPanel1.Text = "Field List";
-            // 
-            // fieldListDockPanel1_Container
-            // 
-            this.fieldListDockPanel1_Container.Location = new System.Drawing.Point(0, 0);
-            this.fieldListDockPanel1_Container.Name = "fieldListDockPanel1_Container";
-            this.fieldListDockPanel1_Container.Size = new System.Drawing.Size(374, 236);
-            this.fieldListDockPanel1_Container.TabIndex = 0;
-            // 
-            // propertyGridDockPanel1
-            // 
-            this.propertyGridDockPanel1.Controls.Add(this.propertyGridDockPanel1_Container);
-            this.propertyGridDockPanel1.Dock = DevExpress.XtraBars.Docking.DockingStyle.Fill;
-            this.propertyGridDockPanel1.ID = new System.Guid("b38d12c3-cd06-4dec-b93d-63a0088e495a");
-            this.propertyGridDockPanel1.Location = new System.Drawing.Point(1, 28);
-            this.propertyGridDockPanel1.Name = "propertyGridDockPanel1";
-            this.propertyGridDockPanel1.OriginalSize = new System.Drawing.Size(200, 200);
-            this.propertyGridDockPanel1.Size = new System.Drawing.Size(374, 234);
-            this.propertyGridDockPanel1.Text = "Properties";
-            // 
-            // propertyGridDockPanel1_Container
-            // 
-            this.propertyGridDockPanel1_Container.Location = new System.Drawing.Point(0, 0);
-            this.propertyGridDockPanel1_Container.Name = "propertyGridDockPanel1_Container";
-            this.propertyGridDockPanel1_Container.Size = new System.Drawing.Size(374, 234);
-            this.propertyGridDockPanel1_Container.TabIndex = 0;
-            // 
-            // reportExplorerDockPanel1
-            // 
-            this.reportExplorerDockPanel1.Controls.Add(this.reportExplorerDockPanel1_Container);
-            this.reportExplorerDockPanel1.Dock = DevExpress.XtraBars.Docking.DockingStyle.Fill;
-            this.reportExplorerDockPanel1.ID = new System.Guid("fb3ec6cc-3b9b-4b9c-91cf-cff78c1edbf1");
-            this.reportExplorerDockPanel1.Location = new System.Drawing.Point(1, 27);
-            this.reportExplorerDockPanel1.Name = "reportExplorerDockPanel1";
-            this.reportExplorerDockPanel1.OriginalSize = new System.Drawing.Size(200, 200);
-            this.reportExplorerDockPanel1.Size = new System.Drawing.Size(374, 236);
-            this.reportExplorerDockPanel1.Text = "Report Explorer";
-            // 
-            // reportExplorerDockPanel1_Container
-            // 
-            this.reportExplorerDockPanel1_Container.Location = new System.Drawing.Point(0, 0);
-            this.reportExplorerDockPanel1_Container.Name = "reportExplorerDockPanel1_Container";
-            this.reportExplorerDockPanel1_Container.Size = new System.Drawing.Size(374, 236);
-            this.reportExplorerDockPanel1_Container.TabIndex = 0;
-            // 
-            // reportGalleryDockPanel1
-            // 
-            this.reportGalleryDockPanel1.Controls.Add(this.reportGalleryDockPanel1_Container);
-            this.reportGalleryDockPanel1.Dock = DevExpress.XtraBars.Docking.DockingStyle.Fill;
-            this.reportGalleryDockPanel1.ID = new System.Guid("7cd5b1e8-63bb-46f7-af65-af61eb851a38");
-            this.reportGalleryDockPanel1.Location = new System.Drawing.Point(1, 28);
-            this.reportGalleryDockPanel1.Name = "reportGalleryDockPanel1";
-            this.reportGalleryDockPanel1.OriginalSize = new System.Drawing.Size(200, 200);
-            this.reportGalleryDockPanel1.Size = new System.Drawing.Size(374, 234);
-            this.reportGalleryDockPanel1.Text = "Report Gallery";
-            // 
-            // reportGalleryDockPanel1_Container
-            // 
-            this.reportGalleryDockPanel1_Container.Location = new System.Drawing.Point(0, 0);
-            this.reportGalleryDockPanel1_Container.Name = "reportGalleryDockPanel1_Container";
-            this.reportGalleryDockPanel1_Container.Size = new System.Drawing.Size(374, 234);
-            this.reportGalleryDockPanel1_Container.TabIndex = 0;
-            // 
-            // groupAndSortDockPanel1
-            // 
-            this.groupAndSortDockPanel1.Controls.Add(this.groupAndSortDockPanel1_Container);
-            this.groupAndSortDockPanel1.Dock = DevExpress.XtraBars.Docking.DockingStyle.Fill;
-            this.groupAndSortDockPanel1.ID = new System.Guid("4bab159e-c495-4d67-87dc-f4e895da443e");
-            this.groupAndSortDockPanel1.Location = new System.Drawing.Point(0, 28);
-            this.groupAndSortDockPanel1.Name = "groupAndSortDockPanel1";
-            this.groupAndSortDockPanel1.OriginalSize = new System.Drawing.Size(200, 200);
-            this.groupAndSortDockPanel1.Size = new System.Drawing.Size(509, 138);
-            this.groupAndSortDockPanel1.Text = "Group and Sort";
-            // 
-            // groupAndSortDockPanel1_Container
-            // 
-            this.groupAndSortDockPanel1_Container.Location = new System.Drawing.Point(0, 0);
-            this.groupAndSortDockPanel1_Container.Name = "groupAndSortDockPanel1_Container";
-            this.groupAndSortDockPanel1_Container.Size = new System.Drawing.Size(509, 138);
-            this.groupAndSortDockPanel1_Container.TabIndex = 0;
-            // 
-            // errorListDockPanel1
-            // 
-            this.errorListDockPanel1.Controls.Add(this.errorListDockPanel1_Container);
-            this.errorListDockPanel1.Dock = DevExpress.XtraBars.Docking.DockingStyle.Fill;
-            this.errorListDockPanel1.ID = new System.Guid("5a9a01fd-6e95-4e81-a8c4-ac63153d7488");
-            this.errorListDockPanel1.Location = new System.Drawing.Point(0, 28);
-            this.errorListDockPanel1.Name = "errorListDockPanel1";
-            this.errorListDockPanel1.OriginalSize = new System.Drawing.Size(200, 200);
-            this.errorListDockPanel1.Size = new System.Drawing.Size(509, 138);
-            this.errorListDockPanel1.Text = "Report Design Analyzer";
-            // 
-            // errorListDockPanel1_Container
-            // 
-            this.errorListDockPanel1_Container.Location = new System.Drawing.Point(0, 0);
-            this.errorListDockPanel1_Container.Name = "errorListDockPanel1_Container";
-            this.errorListDockPanel1_Container.Size = new System.Drawing.Size(509, 138);
-            this.errorListDockPanel1_Container.TabIndex = 0;
-            // 
             // panelContainer1
             // 
             this.panelContainer1.Controls.Add(this.panelContainer2);
             this.panelContainer1.Controls.Add(this.panelContainer3);
             this.panelContainer1.Dock = DevExpress.XtraBars.Docking.DockingStyle.Right;
             this.panelContainer1.ID = new System.Guid("314f0998-16a4-4a3a-a704-2dfabeeec3e1");
-            this.panelContainer1.Location = new System.Drawing.Point(530, 87);
+            this.panelContainer1.Location = new System.Drawing.Point(780, 87);
             this.panelContainer1.Name = "panelContainer1";
             this.panelContainer1.OriginalSize = new System.Drawing.Size(375, 200);
-            this.panelContainer1.Size = new System.Drawing.Size(375, 593);
+            this.panelContainer1.Size = new System.Drawing.Size(375, 638);
             this.panelContainer1.Text = "panelContainer1";
             // 
             // panelContainer2
@@ -1365,10 +1239,46 @@
             this.panelContainer2.ID = new System.Guid("84a61c06-b1d2-4fe9-b934-b480c487929f");
             this.panelContainer2.Location = new System.Drawing.Point(0, 0);
             this.panelContainer2.Name = "panelContainer2";
-            this.panelContainer2.OriginalSize = new System.Drawing.Size(200, 200);
-            this.panelContainer2.Size = new System.Drawing.Size(375, 297);
+            this.panelContainer2.OriginalSize = new System.Drawing.Size(375, 297);
+            this.panelContainer2.Size = new System.Drawing.Size(375, 320);
             this.panelContainer2.Tabbed = true;
             this.panelContainer2.Text = "panelContainer2";
+            // 
+            // reportExplorerDockPanel1
+            // 
+            this.reportExplorerDockPanel1.Controls.Add(this.reportExplorerDockPanel1_Container);
+            this.reportExplorerDockPanel1.Dock = DevExpress.XtraBars.Docking.DockingStyle.Fill;
+            this.reportExplorerDockPanel1.ID = new System.Guid("fb3ec6cc-3b9b-4b9c-91cf-cff78c1edbf1");
+            this.reportExplorerDockPanel1.Location = new System.Drawing.Point(1, 27);
+            this.reportExplorerDockPanel1.Name = "reportExplorerDockPanel1";
+            this.reportExplorerDockPanel1.OriginalSize = new System.Drawing.Size(374, 236);
+            this.reportExplorerDockPanel1.Size = new System.Drawing.Size(374, 259);
+            this.reportExplorerDockPanel1.Text = "Report Explorer";
+            // 
+            // reportExplorerDockPanel1_Container
+            // 
+            this.reportExplorerDockPanel1_Container.Location = new System.Drawing.Point(0, 0);
+            this.reportExplorerDockPanel1_Container.Name = "reportExplorerDockPanel1_Container";
+            this.reportExplorerDockPanel1_Container.Size = new System.Drawing.Size(374, 259);
+            this.reportExplorerDockPanel1_Container.TabIndex = 0;
+            // 
+            // fieldListDockPanel1
+            // 
+            this.fieldListDockPanel1.Controls.Add(this.fieldListDockPanel1_Container);
+            this.fieldListDockPanel1.Dock = DevExpress.XtraBars.Docking.DockingStyle.Fill;
+            this.fieldListDockPanel1.ID = new System.Guid("faf69838-a93f-4114-83e8-d0d09cc5ce95");
+            this.fieldListDockPanel1.Location = new System.Drawing.Point(1, 27);
+            this.fieldListDockPanel1.Name = "fieldListDockPanel1";
+            this.fieldListDockPanel1.OriginalSize = new System.Drawing.Size(374, 236);
+            this.fieldListDockPanel1.Size = new System.Drawing.Size(374, 259);
+            this.fieldListDockPanel1.Text = "Field List";
+            // 
+            // fieldListDockPanel1_Container
+            // 
+            this.fieldListDockPanel1_Container.Location = new System.Drawing.Point(0, 0);
+            this.fieldListDockPanel1_Container.Name = "fieldListDockPanel1_Container";
+            this.fieldListDockPanel1_Container.Size = new System.Drawing.Size(374, 259);
+            this.fieldListDockPanel1_Container.TabIndex = 0;
             // 
             // panelContainer3
             // 
@@ -1377,12 +1287,48 @@
             this.panelContainer3.Controls.Add(this.reportGalleryDockPanel1);
             this.panelContainer3.Dock = DevExpress.XtraBars.Docking.DockingStyle.Fill;
             this.panelContainer3.ID = new System.Guid("c48ce9ae-597d-4701-ac34-38d2abfe1e2f");
-            this.panelContainer3.Location = new System.Drawing.Point(0, 297);
+            this.panelContainer3.Location = new System.Drawing.Point(0, 320);
             this.panelContainer3.Name = "panelContainer3";
-            this.panelContainer3.OriginalSize = new System.Drawing.Size(200, 200);
-            this.panelContainer3.Size = new System.Drawing.Size(375, 296);
+            this.panelContainer3.OriginalSize = new System.Drawing.Size(375, 296);
+            this.panelContainer3.Size = new System.Drawing.Size(375, 318);
             this.panelContainer3.Tabbed = true;
             this.panelContainer3.Text = "panelContainer3";
+            // 
+            // propertyGridDockPanel1
+            // 
+            this.propertyGridDockPanel1.Controls.Add(this.propertyGridDockPanel1_Container);
+            this.propertyGridDockPanel1.Dock = DevExpress.XtraBars.Docking.DockingStyle.Fill;
+            this.propertyGridDockPanel1.ID = new System.Guid("b38d12c3-cd06-4dec-b93d-63a0088e495a");
+            this.propertyGridDockPanel1.Location = new System.Drawing.Point(1, 28);
+            this.propertyGridDockPanel1.Name = "propertyGridDockPanel1";
+            this.propertyGridDockPanel1.OriginalSize = new System.Drawing.Size(374, 234);
+            this.propertyGridDockPanel1.Size = new System.Drawing.Size(374, 256);
+            this.propertyGridDockPanel1.Text = "Properties";
+            // 
+            // propertyGridDockPanel1_Container
+            // 
+            this.propertyGridDockPanel1_Container.Location = new System.Drawing.Point(0, 0);
+            this.propertyGridDockPanel1_Container.Name = "propertyGridDockPanel1_Container";
+            this.propertyGridDockPanel1_Container.Size = new System.Drawing.Size(374, 256);
+            this.propertyGridDockPanel1_Container.TabIndex = 0;
+            // 
+            // reportGalleryDockPanel1
+            // 
+            this.reportGalleryDockPanel1.Controls.Add(this.reportGalleryDockPanel1_Container);
+            this.reportGalleryDockPanel1.Dock = DevExpress.XtraBars.Docking.DockingStyle.Fill;
+            this.reportGalleryDockPanel1.ID = new System.Guid("7cd5b1e8-63bb-46f7-af65-af61eb851a38");
+            this.reportGalleryDockPanel1.Location = new System.Drawing.Point(1, 28);
+            this.reportGalleryDockPanel1.Name = "reportGalleryDockPanel1";
+            this.reportGalleryDockPanel1.OriginalSize = new System.Drawing.Size(374, 234);
+            this.reportGalleryDockPanel1.Size = new System.Drawing.Size(374, 256);
+            this.reportGalleryDockPanel1.Text = "Report Gallery";
+            // 
+            // reportGalleryDockPanel1_Container
+            // 
+            this.reportGalleryDockPanel1_Container.Location = new System.Drawing.Point(0, 0);
+            this.reportGalleryDockPanel1_Container.Name = "reportGalleryDockPanel1_Container";
+            this.reportGalleryDockPanel1_Container.Size = new System.Drawing.Size(374, 256);
+            this.reportGalleryDockPanel1_Container.TabIndex = 0;
             // 
             // panelContainer4
             // 
@@ -1391,12 +1337,70 @@
             this.panelContainer4.Controls.Add(this.errorListDockPanel1);
             this.panelContainer4.Dock = DevExpress.XtraBars.Docking.DockingStyle.Bottom;
             this.panelContainer4.ID = new System.Guid("cda3db2b-cbab-40e4-96e8-e4961a7d7df4");
-            this.panelContainer4.Location = new System.Drawing.Point(21, 480);
+            this.panelContainer4.Location = new System.Drawing.Point(21, 464);
             this.panelContainer4.Name = "panelContainer4";
-            this.panelContainer4.OriginalSize = new System.Drawing.Size(200, 200);
-            this.panelContainer4.Size = new System.Drawing.Size(509, 200);
+            this.panelContainer4.OriginalSize = new System.Drawing.Size(200, 261);
+            this.panelContainer4.Size = new System.Drawing.Size(759, 261);
             this.panelContainer4.Tabbed = true;
             this.panelContainer4.Text = "panelContainer4";
+            // 
+            // groupAndSortDockPanel1
+            // 
+            this.groupAndSortDockPanel1.Controls.Add(this.groupAndSortDockPanel1_Container);
+            this.groupAndSortDockPanel1.Dock = DevExpress.XtraBars.Docking.DockingStyle.Fill;
+            this.groupAndSortDockPanel1.ID = new System.Guid("4bab159e-c495-4d67-87dc-f4e895da443e");
+            this.groupAndSortDockPanel1.Location = new System.Drawing.Point(0, 28);
+            this.groupAndSortDockPanel1.Name = "groupAndSortDockPanel1";
+            this.groupAndSortDockPanel1.OriginalSize = new System.Drawing.Size(759, 138);
+            this.groupAndSortDockPanel1.Size = new System.Drawing.Size(759, 199);
+            this.groupAndSortDockPanel1.Text = "Group and Sort";
+            // 
+            // groupAndSortDockPanel1_Container
+            // 
+            this.groupAndSortDockPanel1_Container.Location = new System.Drawing.Point(0, 0);
+            this.groupAndSortDockPanel1_Container.Name = "groupAndSortDockPanel1_Container";
+            this.groupAndSortDockPanel1_Container.Size = new System.Drawing.Size(759, 199);
+            this.groupAndSortDockPanel1_Container.TabIndex = 0;
+            // 
+            // errorListDockPanel1
+            // 
+            this.errorListDockPanel1.Controls.Add(this.errorListDockPanel1_Container);
+            this.errorListDockPanel1.Dock = DevExpress.XtraBars.Docking.DockingStyle.Fill;
+            this.errorListDockPanel1.ID = new System.Guid("5a9a01fd-6e95-4e81-a8c4-ac63153d7488");
+            this.errorListDockPanel1.Location = new System.Drawing.Point(0, 28);
+            this.errorListDockPanel1.Name = "errorListDockPanel1";
+            this.errorListDockPanel1.OriginalSize = new System.Drawing.Size(759, 138);
+            this.errorListDockPanel1.Size = new System.Drawing.Size(759, 199);
+            this.errorListDockPanel1.Text = "Report Design Analyzer";
+            // 
+            // errorListDockPanel1_Container
+            // 
+            this.errorListDockPanel1_Container.Location = new System.Drawing.Point(0, 0);
+            this.errorListDockPanel1_Container.Name = "errorListDockPanel1_Container";
+            this.errorListDockPanel1_Container.Size = new System.Drawing.Size(759, 199);
+            this.errorListDockPanel1_Container.TabIndex = 0;
+            // 
+            // rptDesigner
+            // 
+            this.rptDesigner.ContainerControl = this;
+            xrDesignPanelListener1.DesignControl = this.barDesigner;
+            xrDesignPanelListener2.DesignControl = this.dockDesign;
+            xrDesignPanelListener3.DesignControl = this.fieldListDockPanel1;
+            xrDesignPanelListener4.DesignControl = this.propertyGridDockPanel1;
+            xrDesignPanelListener5.DesignControl = this.reportExplorerDockPanel1;
+            xrDesignPanelListener6.DesignControl = this.reportGalleryDockPanel1;
+            xrDesignPanelListener7.DesignControl = this.groupAndSortDockPanel1;
+            xrDesignPanelListener8.DesignControl = this.errorListDockPanel1;
+            this.rptDesigner.DesignPanelListeners.AddRange(new DevExpress.XtraReports.UserDesigner.XRDesignPanelListener[] {
+            xrDesignPanelListener1,
+            xrDesignPanelListener2,
+            xrDesignPanelListener3,
+            xrDesignPanelListener4,
+            xrDesignPanelListener5,
+            xrDesignPanelListener6,
+            xrDesignPanelListener7,
+            xrDesignPanelListener8});
+            this.rptDesigner.Form = this;
             // 
             // FormLabelDesigner
             // 
@@ -1414,22 +1418,22 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "标签设计";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
-            ((System.ComponentModel.ISupportInitialize)(this.reportDesigner1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.xrDesignBarManager1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.barDesigner)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.recentlyUsedItemsComboBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.designRepositoryItemComboBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.designRepositoryItemComboBox2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.xrDesignDockManager1)).EndInit();
-            this.fieldListDockPanel1.ResumeLayout(false);
-            this.propertyGridDockPanel1.ResumeLayout(false);
-            this.reportExplorerDockPanel1.ResumeLayout(false);
-            this.reportGalleryDockPanel1.ResumeLayout(false);
-            this.groupAndSortDockPanel1.ResumeLayout(false);
-            this.errorListDockPanel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dockDesign)).EndInit();
             this.panelContainer1.ResumeLayout(false);
             this.panelContainer2.ResumeLayout(false);
+            this.reportExplorerDockPanel1.ResumeLayout(false);
+            this.fieldListDockPanel1.ResumeLayout(false);
             this.panelContainer3.ResumeLayout(false);
+            this.propertyGridDockPanel1.ResumeLayout(false);
+            this.reportGalleryDockPanel1.ResumeLayout(false);
             this.panelContainer4.ResumeLayout(false);
+            this.groupAndSortDockPanel1.ResumeLayout(false);
+            this.errorListDockPanel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.rptDesigner)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1438,7 +1442,7 @@
         #endregion
 
         private DevExpress.XtraReports.UserDesigner.Native.StandardReportDesigner standardReportDesigner1;
-        private DevExpress.XtraReports.UserDesigner.XRDesignMdiController reportDesigner1;
+        private DevExpress.XtraReports.UserDesigner.XRDesignMdiController rptDesigner;
         private DevExpress.XtraBars.Docking.DockPanel panelContainer4;
         private DevExpress.XtraReports.UserDesigner.GroupAndSortDockPanel groupAndSortDockPanel1;
         private DevExpress.XtraReports.UserDesigner.DesignControlContainer groupAndSortDockPanel1_Container;
@@ -1456,7 +1460,7 @@
         private DevExpress.XtraReports.UserDesigner.ReportGalleryDockPanel reportGalleryDockPanel1;
         private DevExpress.XtraReports.UserDesigner.DesignControlContainer reportGalleryDockPanel1_Container;
         private DevExpress.XtraBars.BarDockControl barDockControlLeft;
-        private DevExpress.XtraReports.UserDesigner.XRDesignBarManager xrDesignBarManager1;
+        private DevExpress.XtraReports.UserDesigner.XRDesignBarManager barDesigner;
         private DevExpress.XtraBars.Bar bar2;
         private DevExpress.XtraReports.UserDesigner.DesignBar designBar1;
         private DevExpress.XtraBars.BarSubItem msiFile;
@@ -1546,6 +1550,6 @@
         private DevExpress.XtraBars.BarDockControl barDockControlTop;
         private DevExpress.XtraBars.BarDockControl barDockControlBottom;
         private DevExpress.XtraBars.BarDockControl barDockControlRight;
-        private DevExpress.XtraReports.UserDesigner.XRDesignDockManager xrDesignDockManager1;
+        private DevExpress.XtraReports.UserDesigner.XRDesignDockManager dockDesign;
     }
 }

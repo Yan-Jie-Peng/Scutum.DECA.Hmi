@@ -30,7 +30,7 @@ namespace Scutum.Hmi
             LabelTemplateStorage.EnsureDirectoryExists();
             LabelReportHelper.SeedDefaultTemplatesIfEmpty();
 
-            reportDesigner1.Form = this;
+            rptDesigner.Form = this;
             CreateToolStrip();
             WireFileCommands();
             RefreshTemplateList();
@@ -103,7 +103,7 @@ namespace Scutum.Hmi
 
         private void WireFileCommands()
         {
-            reportDesigner1.DesignPanelLoaded += ReportDesigner1_DesignPanelLoaded;
+            rptDesigner.DesignPanelLoaded += ReportDesigner1_DesignPanelLoaded;
         }
 
         private void ReportDesigner1_DesignPanelLoaded(object sender, EventArgs e)
@@ -149,7 +149,7 @@ namespace Scutum.Hmi
                 _cmbTemplates.SelectedIndex = index;
         }
 
-        private XRDesignPanel ActivePanel => reportDesigner1.ActiveDesignPanel;
+        private XRDesignPanel ActivePanel => rptDesigner.ActiveDesignPanel;
 
         private XtraReport ActiveReport => ActivePanel?.Report;
 
@@ -157,7 +157,7 @@ namespace Scutum.Hmi
         {
             _currentTemplatePath = null;
             _hasUnsavedChanges = false;
-            reportDesigner1.OpenReport(LabelReportHelper.CreateNewReport());
+            rptDesigner.OpenReport(LabelReportHelper.CreateNewReport());
             UpdateCaption();
         }
 
@@ -167,7 +167,7 @@ namespace Scutum.Hmi
             {
                 _currentTemplatePath = filePath;
                 _hasUnsavedChanges = false;
-                reportDesigner1.OpenReport(LabelReportHelper.LoadFromFile(filePath));
+                rptDesigner.OpenReport(LabelReportHelper.LoadFromFile(filePath));
                 SelectTemplateInCombo(filePath);
                 UpdateCaption();
             }
