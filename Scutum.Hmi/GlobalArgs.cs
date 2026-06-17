@@ -11,7 +11,7 @@ namespace Scutum.Hmi
         {
             get
             {
-                return ConfigurationManager.AppSettings["Host"];
+                return AppConfiguration.Get("Host");
             }
             set { SetToCfg("Host", value); }
         }
@@ -20,20 +20,20 @@ namespace Scutum.Hmi
         {
             get
             {
-                return ConfigurationManager.AppSettings["Token"];
+                return AppConfiguration.Get("Token");
             }
             set { SetToCfg("Token", value); }
         }
 
         public static string UserID
         {
-            get { return ConfigurationManager.AppSettings["UserID"]; }
+            get { return AppConfiguration.Get("UserID"); }
             set { SetToCfg("UserID", value); UserId = value; }
         }
 
         public static string UserId
         {
-            get { return ConfigurationManager.AppSettings["UserId"] ?? ConfigurationManager.AppSettings["UserID"]; }
+            get { return AppConfiguration.Get("UserId") ?? AppConfiguration.Get("UserID"); }
             set { SetToCfg("UserId", value); SetToCfg("UserID", value); }
         }
 
@@ -41,7 +41,7 @@ namespace Scutum.Hmi
         {
             get
             {
-                var s = ConfigurationManager.AppSettings["TokenExpireAt"];
+                var s = AppConfiguration.Get("TokenExpireAt");
                 if (DateTime.TryParse(s, out var dt))
                     return dt;
                 return DateTime.MinValue;
@@ -53,7 +53,7 @@ namespace Scutum.Hmi
         {
             get
             {
-                return ConfigurationManager.AppSettings["UserCode"];
+                return AppConfiguration.Get("UserCode");
             }
             set { SetToCfg("UserCode", value); }
         }
@@ -62,7 +62,7 @@ namespace Scutum.Hmi
         {
             get
             {
-                return ConfigurationManager.AppSettings["UserName"];
+                return AppConfiguration.Get("UserName");
             }
             set 
             {
@@ -80,7 +80,7 @@ namespace Scutum.Hmi
         {
             get
             {
-                return ConfigurationManager.AppSettings["WorkCenterID"];
+                return AppConfiguration.Get("WorkCenterID");
             }
             set 
             {
@@ -92,7 +92,7 @@ namespace Scutum.Hmi
         {
             get
             {
-                return ConfigurationManager.AppSettings["WorkCenterName"];
+                return AppConfiguration.Get("WorkCenterName");
             }
             set 
             {

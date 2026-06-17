@@ -9,6 +9,8 @@ namespace Scutum.Hmi
         [STAThread]
         static void Main()
         {
+            AppConfiguration.LoadDevelopmentSettings();
+
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
