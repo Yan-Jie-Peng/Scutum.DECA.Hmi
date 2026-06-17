@@ -1,15 +1,16 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Drawing.Printing;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraReports.UI;
-using Scutum.Hmi.Dtos;
+using Scutum.Hmi.Api;
 
 namespace Scutum.Hmi
 {
-    public partial class UcSimpleContainer : DevExpress.XtraEditors.XtraUserControl
+    public partial class UcSimpleContainer : XtraUserControl
     {
+        private WorkOrderDto _workOrder;
+
         public UcSimpleContainer()
         {
             InitializeComponent();
@@ -18,23 +19,33 @@ namespace Scutum.Hmi
         private void UcSimpleContainer_Load(object sender, EventArgs e)
         {
             txtRptQty.Text = "1";
+            LabelPrintPageHelper.AddPickWorkOrderButton(layoutControl1, btnPickWorkOrder_Click, 800, 12);
         }
 
-        private void btnPreview_Click(object sender, EventArgs e)
+        private void btnPickWorkOrder_Click(object sender, EventArgs e)
         {
-            ShowReportPreview();
+            var wo = LabelPrintPageHelper.PickWorkOrder(FindForm());
+            if (wo != null) ApplyWorkOrder(wo);
         }
 
-        private void btnPrint_Click(object sender, EventArgs e)
+        private void ApplyWorkOrder(WorkOrderDto wo)
         {
-            PrintReport();
+            _workOrder = wo;
+            txtInvCode.Text = wo.ProductCode;
+            txtBatchNo.Text = wo.MfgOrderNo;
+            txtUserName.Text = wo.OpUserName;
+            txtUserDefine1.Text = wo.ProductName;
+            txtQty.Text = wo.Qty.ToString("G29");
+            txtUserDefine2.Text = wo.Memo;
         }
+
+        private void btnPreview_Click(object sender, EventArgs e) => ShowReportPreview();
+        private void btnPrint_Click(object sender, EventArgs e) => PrintReport();
 
         private void ShowReportPreview()
         {
             var report = BuildReport();
-            if (report == null)
-                return;
+            if (report == null) return;
             report.CreateDocument();
             documentViewer1.DocumentSource = report;
         }
@@ -42,89 +53,41 @@ namespace Scutum.Hmi
         private void PrintReport()
         {
             var report = BuildReport();
-            if (report == null)
-                return;
-
+            if (report == null) return;
             report.CreateDocument();
-
             using (var printDialog = new PrintDialog())
             {
                 printDialog.UseEXDialog = true;
-                printDialog.AllowSomePages = false;
-                printDialog.AllowSelection = false;
-                if (printDialog.ShowDialog(FindForm()) != DialogResult.OK)
-                    return;
-
+                if (printDialog.ShowDialog(FindForm()) != DialogResult.OK) return;
                 report.PrintingSystem.PageSettings.PrinterName = printDialog.PrinterSettings.PrinterName;
                 report.Print();
             }
         }
 
-        private RptSimpleContainer BuildReport()
+        private XtraReport BuildReport()
         {
-            if (!TryGetInput(out string invCode, out string bacthNo, out string userName, out string quantity, out string userDefine1, out string userDefine2, out int labelCount))
+            if (_workOrder == null)
+            {
+                XtraMessageBox.Show(this, "请先查询并选择工单。", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return null;
+            }
+            if (!LabelPrintPageHelper.TryGetLabelCount(this, txtRptQty.Text, out int labelCount))
                 return null;
 
-            var workOrders = new List<WorkOrder>(labelCount);
-            for (int i = 0; i < labelCount; i++)
-            {
-                workOrders.Add(new WorkOrder
-                {
-                    ProductCode = invCode,
-                    OrderProp1 = bacthNo,
-                    AuditUserName = userName,
-                    UserDefine1 = userDefine1,
-                    Quantity = quantity,
-                    UserDefine2 = userDefine2,
-                });
-            }
-
-            var report = new RptSimpleContainer();
-            report.RequestParameters = false;
-            report.ShowPrintMarginsWarning = false;
-            report.DataSource = workOrders;
-            return report;
+            return LabelPrintPageHelper.LoadPrintReport(PrintTemplateCatalog.SimpleContainer, CloneCurrent(), labelCount);
         }
 
-        private bool TryGetInput(out string invCode, out string bacthNo, out string userName, out string quantity, out string userDefine1, out string userDefine2, out int labelCount)
+        private WorkOrderDto CloneCurrent()
         {
-            invCode = txtInvCode.Text.Trim();
-            bacthNo = txtBatchNo.Text.Trim();
-            userName = txtUserName.Text.Trim();
-            userDefine1 = txtUserDefine1.Text.Trim();
-            quantity = txtQty.Text.Trim();
-            userDefine2 = txtUserDefine2.Text.Trim();
-            labelCount = 0;
-
-            if (string.IsNullOrEmpty(invCode))
-            {
-                XtraMessageBox.Show(this, "请输入料号。", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtInvCode.Focus();
-                return false;
-            }
-
-            if (string.IsNullOrEmpty(bacthNo))
-            {
-                XtraMessageBox.Show(this, "请输入批号。", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtBatchNo.Focus();
-                return false;
-            }
-
-            if (string.IsNullOrEmpty(userName))
-            {
-                XtraMessageBox.Show(this, "请输入作业员。", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtBatchNo.Focus();
-                return false;
-            }
-
-            if (!int.TryParse(txtRptQty.Text.Trim(), out labelCount) || labelCount <= 0)
-            {
-                XtraMessageBox.Show(this, "请输入有效的标签数量。", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtRptQty.Focus();
-                return false;
-            }
-
-            return true;
+            var dto = _workOrder;
+            dto.ProductCode = txtInvCode.Text.Trim();
+            dto.MfgOrderNo = txtBatchNo.Text.Trim();
+            dto.OpUserName = txtUserName.Text.Trim();
+            dto.ProductName = txtUserDefine1.Text.Trim();
+            dto.Memo = txtUserDefine2.Text.Trim();
+            if (decimal.TryParse(txtQty.Text.Trim(), out var qty))
+                dto.Qty = qty;
+            return dto;
         }
     }
 }

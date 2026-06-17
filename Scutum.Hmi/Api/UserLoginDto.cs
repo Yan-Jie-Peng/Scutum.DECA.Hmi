@@ -1,11 +1,8 @@
-﻿namespace Scutum.Hmi.Dtos
+namespace Scutum.Hmi.Api
 {
-    /// <summary>
-    /// 用户登录
-    /// </summary>
-    public partial class UserLogin
+    public class UserLoginDto
     {
-        public int UserID { get; set; }
+        public int UserId { get; set; }
         public string UserCode { get; set; }
         public string UserName { get; set; }
         public string Password { get; set; }
@@ -13,11 +10,9 @@
         public string MobilePhone { get; set; }
         public string EMail { get; set; }
         public string Memo { get; set; }
-
         public string RoleName { get; set; }
-        public string Authorization { get; set; }
-        public int StaffID { get; set; }
-
         public string token { get; set; }
+        public string Authorization { get; set; }
+        public int StaffId { get; set; }
     }
 }

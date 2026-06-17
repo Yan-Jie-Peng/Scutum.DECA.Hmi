@@ -1,6 +1,6 @@
-﻿using Newtonsoft.Json;
-using Scutum.Hmi.Dtos;
-using System.Windows.Forms;
+﻿using System.Windows.Forms;
+using Scutum.Hmi.Api;
+using Scutum.Hmi.Services;
 
 namespace Scutum.Hmi
 {
@@ -13,49 +13,47 @@ namespace Scutum.Hmi
 
         private void btnLogin_Click(object sender, System.EventArgs e)
         {
-            //获取当前用户、密码
-            string userCode = txtUserCode.Text;
-            string password = txtPassword.Text;
-            password = Md5Helper.GetMD5Hash(password);
+            string userCode = txtUserCode.Text.Trim();
+            string password = Md5Helper.GetMD5Hash(txtPassword.Text);
             try
             {
-                //调用Loin接口
-                var result = HttpHelper.HttpGet(GlobalArgs.Host + @"api/SystemMgmt/Login?userCode=" + userCode + "&password=" + password, null, "application/json");
-                //判断接口返回的值
-                var execResult = JsonConvert.DeserializeObject<ExecResult>(result);
-                //登录成功
-                if (execResult.Status.ToString() == "Success")
+                var url = GlobalArgs.Host.TrimEnd('/') +
+                    "/api/SystemMgmt/Login?userCode=" + System.Uri.EscapeDataString(userCode) +
+                    "&password=" + System.Uri.EscapeDataString(password);
+
+                var json = HttpHelper.HttpGet(url, null, "application/json");
+                var execResult = Newtonsoft.Json.JsonConvert.DeserializeObject<ExecResult<UserLoginDto>>(json);
+
+                if (execResult != null && execResult.IsSuccess && execResult.Data != null)
                 {
-                    //解析用户信息，保存当前用户、密码以及获取的token
-                    var user = JsonConvert.DeserializeObject<UserLogin>(execResult.Data);
+                    var user = execResult.Data;
                     GlobalArgs.Token = user.token;
-                    GlobalArgs.UserID = user.UserID.ToString();
+                    GlobalArgs.UserId = user.UserId.ToString();
                     GlobalArgs.UserCode = user.UserCode;
                     GlobalArgs.UserName = user.UserName;
-                    //关闭当前窗口
+                    GlobalArgs.LoginDateTime = System.DateTime.Now;
+                    TokenValidator.IsTokenValid(user.token);
                     DialogResult = DialogResult.OK;
                 }
                 else
                 {
-                    MessageBox.Show("登录失败：" + execResult.Message.MsgContent, "提醒", MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
-                    return;
+                    MessageBox.Show("登录失败：" + (execResult?.ExMsg ?? "未知错误"), "提醒", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             catch (System.Exception ex)
             {
-                MessageBox.Show("登录异常：" + ex.Message, "提醒", MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
-                return;
+                MessageBox.Show("登录异常：" + ex.Message, "提醒", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void btnQuit_Click(object sender, System.EventArgs e)
         {
-           DialogResult = DialogResult.Cancel;
+            DialogResult = DialogResult.Cancel;
         }
 
         private void FormLogin_Load(object sender, System.EventArgs e)
         {
-            if (string.IsNullOrEmpty(GlobalArgs.UserCode) == false)
+            if (!string.IsNullOrEmpty(GlobalArgs.UserCode))
             {
                 txtUserCode.Text = GlobalArgs.UserCode;
                 txtPassword.Focus();

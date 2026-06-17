@@ -193,7 +193,7 @@
             this.xrTableCell5.CanGrow = false;
             this.xrTableCell5.Dpi = 254F;
             this.xrTableCell5.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[OrderProp1]")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[MfgOrderNo]")});
             this.xrTableCell5.Font = new System.Drawing.Font("黑体", 15F);
             this.xrTableCell5.Multiline = true;
             this.xrTableCell5.Name = "xrTableCell5";
@@ -234,7 +234,7 @@
             this.xrTableCell8.CanGrow = false;
             this.xrTableCell8.Dpi = 254F;
             this.xrTableCell8.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[AuditUserName]")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[OpUserName]")});
             this.xrTableCell8.Font = new System.Drawing.Font("黑体", 13F);
             this.xrTableCell8.Multiline = true;
             this.xrTableCell8.Name = "xrTableCell8";
@@ -250,7 +250,7 @@
             this.xrTableCell9.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
             this.xrTableCell9.Dpi = 254F;
             this.xrTableCell9.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[UserDefine1]")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[ProductName]")});
             this.xrTableCell9.Font = new System.Drawing.Font("黑体", 13F);
             this.xrTableCell9.Multiline = true;
             this.xrTableCell9.Name = "xrTableCell9";
@@ -290,7 +290,7 @@
             this.xrTableCell7.Borders = ((DevExpress.XtraPrinting.BorderSide)((DevExpress.XtraPrinting.BorderSide.Right | DevExpress.XtraPrinting.BorderSide.Bottom)));
             this.xrTableCell7.Dpi = 254F;
             this.xrTableCell7.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Quantity]")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Qty]")});
             this.xrTableCell7.Font = new System.Drawing.Font("黑体", 13F);
             this.xrTableCell7.Multiline = true;
             this.xrTableCell7.Name = "xrTableCell7";
@@ -307,7 +307,7 @@
             this.xrTableCell10.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
             this.xrTableCell10.Dpi = 254F;
             this.xrTableCell10.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[UserDefine2]")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Memo]")});
             this.xrTableCell10.Font = new System.Drawing.Font("黑体", 13F);
             this.xrTableCell10.Multiline = true;
             this.xrTableCell10.Name = "xrTableCell10";
@@ -326,7 +326,7 @@
             this.xrBarCode1.BorderWidth = 1F;
             this.xrBarCode1.Dpi = 254F;
             this.xrBarCode1.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "FormatString(\'{0}/{1}/{2}\',[ProductCode],[OrderNO],[Quantity])")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "FormatString(\'{0}/{1}/{2}\',[ProductCode],[WorkOrderNo],[Qty])")});
             this.xrBarCode1.LocationFloat = new DevExpress.Utils.PointFloat(5F, 130.7916F);
             this.xrBarCode1.Module = 5.08F;
             this.xrBarCode1.Name = "xrBarCode1";
@@ -342,12 +342,12 @@
             // 
             // objectDataSource1
             // 
-            this.objectDataSource1.DataSource = typeof(Scutum.Hmi.Dtos.WorkOrder);
+            this.objectDataSource1.DataSource = typeof(Scutum.Hmi.Api.WorkOrderDto);
             this.objectDataSource1.Name = "objectDataSource1";
             // 
             // objectDataSource2
             // 
-            this.objectDataSource2.DataSource = typeof(Scutum.Hmi.Dtos.WorkOrder);
+            this.objectDataSource2.DataSource = typeof(Scutum.Hmi.Api.WorkOrderDto);
             this.objectDataSource2.Name = "objectDataSource2";
             // 
             // RptSimpleContainer

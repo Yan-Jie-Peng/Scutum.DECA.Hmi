@@ -1,8 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using DevExpress.XtraReports.UI;
-using Scutum.Hmi.Dtos;
+using Newtonsoft.Json;
+using Scutum.Hmi.Api;
+using Scutum.Hmi.Services;
 
 namespace Scutum.Hmi
 {
@@ -11,7 +14,6 @@ namespace Scutum.Hmi
     /// </summary>
     public static class LabelReportHelper
     {
-        /// <summary>默认标签尺寸（0.1mm），与现有 Rpt* 一致：100mm × 60mm。</summary>
         public const int DefaultPageWidthTenthsMm = 1000;
         public const int DefaultPageHeightTenthsMm = 600;
 
@@ -36,23 +38,22 @@ namespace Scutum.Hmi
             report.DataMember = string.Empty;
         }
 
-        public static IList<WorkOrder> CreateDesignSampleData()
+        public static IList<WorkOrderDto> CreateDesignSampleData()
         {
-            return new List<WorkOrder>
+            return new List<WorkOrderDto>
             {
-                new WorkOrder
+                new WorkOrderDto
                 {
-                    OrderDate = DateTime.Today,
-                    OrderNO = "WO-SAMPLE-001",
+                    WorkOrderDate = DateTime.Today,
+                    WorkOrderNo = "WO-SAMPLE-001",
+                    MfgOrderNo = "MO-SAMPLE-001",
                     ProductCode = "P-SAMPLE",
                     ProductName = "示例产品",
-                    ProductSpc = "规格示例",
-                    Quantity = "100",
-                    UserDefine1 = "客户示例",
-                    UserDefine2 = "品名示例",
-                    UserDefine3 = "备注示例",
-                    OrderProp1 = "扩展字段1",
-                    OrderProp2 = "扩展字段2",
+                    ProductModelNo = "MODEL-SAMPLE",
+                    Qty = 100,
+                    CavityQty = 2,
+                    Memo = "备注示例",
+                    OpUserName = "操作员",
                 }
             };
         }
@@ -85,19 +86,18 @@ namespace Scutum.Hmi
             report.SaveLayout(filePath);
         }
 
-        /// <summary>
-        /// 首次运行时从内置报表导出默认 .repx，便于在设计器中修改。
-        /// </summary>
         public static void SeedDefaultTemplatesIfEmpty()
         {
             LabelTemplateStorage.EnsureDirectoryExists();
             if (LabelTemplateStorage.GetTemplateFiles().Count > 0)
                 return;
 
-            ExportTemplate(new RptStandardContainer(), "标准产品包装箱");
-            ExportTemplate(new RptDuplexContainer(), "双联周转箱");
-            ExportTemplate(new RptSimpleContainer(), "单联周转箱");
-            ExportTemplate(new RptMwContainer(), "明纬产品包装箱");
+            ExportTemplate(new RptStandardContainer(), PrintTemplateCatalog.StandardPack);
+            ExportTemplate(new RptDuplexContainer(), PrintTemplateCatalog.DuplexContainer);
+            ExportTemplate(new RptSimpleContainer(), PrintTemplateCatalog.SimpleContainer);
+            ExportTemplate(new RptMwContainer(), PrintTemplateCatalog.MwPack);
+            ExportTemplate(new RptSimpleOldContainer(), PrintTemplateCatalog.SimpleOldContainer);
+            ExportTemplate(new RptSimple2Container(), PrintTemplateCatalog.Simple2Container);
         }
 
         private static void ExportTemplate(XtraReport source, string name)
@@ -110,15 +110,15 @@ namespace Scutum.Hmi
             source.SaveLayout(path);
         }
 
-        /// <summary>
-        /// 运行时打印：从 .repx 加载并绑定实际数据。
-        /// </summary>
-        public static XtraReport LoadForPrint(string templatePath, IList<WorkOrder> data)
+        public static XtraReport LoadForPrint(string templateName, IList<WorkOrderDto> data)
         {
+            var path = PrintTemplateSyncService.GetLocalPath(templateName);
             var report = new XtraReport();
-            report.LoadLayout(templatePath);
-            report.DataSource = data ?? new List<WorkOrder>();
+            report.LoadLayout(path);
+            report.DataSource = data ?? new List<WorkOrderDto>();
             report.DataMember = string.Empty;
+            report.RequestParameters = false;
+            report.ShowPrintMarginsWarning = false;
             return report;
         }
     }

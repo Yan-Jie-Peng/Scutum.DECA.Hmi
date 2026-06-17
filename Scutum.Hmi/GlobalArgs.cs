@@ -27,11 +27,26 @@ namespace Scutum.Hmi
 
         public static string UserID
         {
+            get { return ConfigurationManager.AppSettings["UserID"]; }
+            set { SetToCfg("UserID", value); UserId = value; }
+        }
+
+        public static string UserId
+        {
+            get { return ConfigurationManager.AppSettings["UserId"] ?? ConfigurationManager.AppSettings["UserID"]; }
+            set { SetToCfg("UserId", value); SetToCfg("UserID", value); }
+        }
+
+        public static DateTime TokenExpireAt
+        {
             get
             {
-                return ConfigurationManager.AppSettings["UserID"];
+                var s = ConfigurationManager.AppSettings["TokenExpireAt"];
+                if (DateTime.TryParse(s, out var dt))
+                    return dt;
+                return DateTime.MinValue;
             }
-            set { SetToCfg("UserID", value); }
+            set { SetToCfg("TokenExpireAt", value.ToString("O")); }
         }
 
         public static string UserCode

@@ -5,6 +5,8 @@ using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraReports.UI;
 using DevExpress.XtraReports.UserDesigner;
+using Scutum.Hmi.Api;
+using Scutum.Hmi.Services;
 
 namespace Scutum.Hmi
 {
@@ -57,6 +59,8 @@ namespace Scutum.Hmi
             var btnOpen = CreateToolButton("打开…", BtnOpen_Click);
             var btnSave = CreateToolButton("保存", BtnSave_Click);
             var btnSaveAs = CreateToolButton("另存为…", BtnSaveAs_Click);
+            var btnSync = CreateToolButton("云端同步", BtnSync_Click);
+            var btnUpload = CreateToolButton("上传云端", BtnUpload_Click);
 
             _cmbTemplates = new ComboBoxEdit
             {
@@ -77,6 +81,8 @@ namespace Scutum.Hmi
             _toolPanel.Controls.Add(btnOpen);
             _toolPanel.Controls.Add(btnSave);
             _toolPanel.Controls.Add(btnSaveAs);
+            _toolPanel.Controls.Add(btnSync);
+            _toolPanel.Controls.Add(btnUpload);
             _toolPanel.Controls.Add(lblTemplate);
             _toolPanel.Controls.Add(_cmbTemplates);
 
@@ -254,6 +260,47 @@ namespace Scutum.Hmi
         private void BtnSave_Click(object sender, EventArgs e) => TrySaveCurrent(saveAs: false);
 
         private void BtnSaveAs_Click(object sender, EventArgs e) => TrySaveCurrent(saveAs: true);
+
+        private void BtnSync_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                PrintTemplateSyncService.SyncAll(msg => bsiHint.Caption = msg);
+                RefreshTemplateList();
+                XtraMessageBox.Show(this, "模板已从云端同步。", "标签设计", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                XtraMessageBox.Show(this, ex.Message, "同步失败", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void BtnUpload_Click(object sender, EventArgs e)
+        {
+            if (!TrySaveCurrent(saveAs: false))
+                return;
+
+            var name = Path.GetFileNameWithoutExtension(_currentTemplatePath ?? "");
+            foreach (var tplName in PrintTemplateCatalog.AllTemplateNames)
+            {
+                if (name.Contains(tplName) || string.Equals(name, tplName, StringComparison.OrdinalIgnoreCase))
+                {
+                    try
+                    {
+                        var bytes = File.ReadAllBytes(_currentTemplatePath);
+                        PrintTemplateSyncService.UploadTemplate(tplName, bytes);
+                        XtraMessageBox.Show(this, "已上传到云端：" + tplName, "标签设计", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    catch (Exception ex)
+                    {
+                        XtraMessageBox.Show(this, ex.Message, "上传失败", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                    return;
+                }
+            }
+
+            XtraMessageBox.Show(this, "无法识别模板名称，请使用标准模板文件名。", "标签设计", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
 
         private void CmbTemplates_SelectedIndexChanged(object sender, EventArgs e)
         {

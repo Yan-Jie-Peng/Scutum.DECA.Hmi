@@ -34,6 +34,8 @@
             this.accordionControlElement1 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             this.btnDuplexContainer = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             this.btnSimpleContainer = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            this.btnSimpleOldPack = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            this.btnSimple2Pack = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             this.accordionControlElement5 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             this.btnStandardPack = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             this.btnMwPack = new DevExpress.XtraBars.Navigation.AccordionControlElement();
@@ -75,7 +77,9 @@
             this.accordionControlElement1.Appearance.Default.Options.UseFont = true;
             this.accordionControlElement1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] {
             this.btnDuplexContainer,
-            this.btnSimpleContainer});
+            this.btnSimpleContainer,
+            this.btnSimpleOldPack,
+            this.btnSimple2Pack});
             this.accordionControlElement1.Expanded = true;
             this.accordionControlElement1.HeaderTemplate.AddRange(new DevExpress.XtraBars.Navigation.HeaderElementInfo[] {
             new DevExpress.XtraBars.Navigation.HeaderElementInfo(DevExpress.XtraBars.Navigation.HeaderElementType.Text),
@@ -102,6 +106,24 @@
             this.btnSimpleContainer.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             this.btnSimpleContainer.Text = "单联周转箱";
             this.btnSimpleContainer.Click += new System.EventHandler(this.btnSimpleContainer_Click);
+            // 
+            // btnSimpleOldPack
+            // 
+            this.btnSimpleOldPack.Appearance.Default.Font = new System.Drawing.Font("微软雅黑", 13F);
+            this.btnSimpleOldPack.Appearance.Default.Options.UseFont = true;
+            this.btnSimpleOldPack.Name = "btnSimpleOldPack";
+            this.btnSimpleOldPack.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            this.btnSimpleOldPack.Text = "单联周转箱-旧版";
+            this.btnSimpleOldPack.Click += new System.EventHandler(this.btnSimpleOldPack_Click);
+            // 
+            // btnSimple2Pack
+            // 
+            this.btnSimple2Pack.Appearance.Default.Font = new System.Drawing.Font("微软雅黑", 13F);
+            this.btnSimple2Pack.Appearance.Default.Options.UseFont = true;
+            this.btnSimple2Pack.Name = "btnSimple2Pack";
+            this.btnSimple2Pack.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            this.btnSimple2Pack.Text = "单联周转箱-2";
+            this.btnSimple2Pack.Click += new System.EventHandler(this.btnSimple2Pack_Click);
             // 
             // accordionControlElement5
             // 
@@ -206,6 +228,8 @@
         private DevExpress.XtraBars.BarButtonItem barButtonItem1;
         private DevExpress.XtraBars.Navigation.AccordionControlElement btnDuplexContainer;
         private DevExpress.XtraBars.Navigation.AccordionControlElement btnSimpleContainer;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement btnSimpleOldPack;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement btnSimple2Pack;
         private DevExpress.XtraBars.Navigation.AccordionControlElement accordionControlElement5;
         private DevExpress.XtraBars.Navigation.AccordionControlElement btnStandardPack;
         private DevExpress.XtraBars.Navigation.AccordionControlElement btnMwPack;
