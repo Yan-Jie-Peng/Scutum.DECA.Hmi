@@ -94,12 +94,11 @@ namespace Scutum.Hmi
             _loadingRow = true;
             try
             {
-                var dto = MfgOrderPrintMapper.ToWorkOrderDto(mo);
-                txtWoNo.Text = dto.MfgOrderNo;
-                txtInvCode.Text = dto.ProductModelNo;
-                txtQty1.Text = dto.Qty.ToString("G29");
-                txtQty2.Text = dto.Memo;
-                dtDate.DateTime = dto.WorkOrderDate == default ? DateTime.Now : dto.WorkOrderDate;
+                txtWoNo.Text = mo.MfgOrderNo;
+                txtInvCode.Text = mo.ProductModelNo;
+                txtQty1.Text = mo.Qty.ToString("G29");
+                txtQty2.Text = mo.Memo;
+                dtDate.DateTime = mo.MfgOrderDate == default ? DateTime.Now : mo.MfgOrderDate;
             }
             finally
             {

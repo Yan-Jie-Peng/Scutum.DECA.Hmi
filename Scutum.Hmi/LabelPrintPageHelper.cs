@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraReports.UI;
@@ -78,7 +79,10 @@ namespace Scutum.Hmi
             if (workOrder == null)
                 return null;
 
-            var data = WorkOrderPrintHelper.CloneForPrint(workOrder, labelCount);
+            var data = new List<WorkOrderDto>();
+            for (int i = 0; i < labelCount; i++)
+                data.Add(workOrder);
+
             return LabelReportHelper.LoadForPrint(templateName, data);
         }
     }

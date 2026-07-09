@@ -155,7 +155,6 @@
     <Compile Include="LabelPrintPageHelper.cs" />
     <Compile Include="LabelTemplateStorage.cs" />
     <Compile Include="Md5Helper.cs" />
-    <Compile Include="MfgOrderPrintMapper.cs" />
     <Compile Include="OrderStatusCatalog.cs" />
     <Compile Include="QueryResult.cs" />
     <Compile Include="QueryCondition.cs" />
@@ -186,7 +185,6 @@
     <Compile Include="UcPackage.Designer.cs">
       <DependentUpon>UcPackage.cs</DependentUpon>
     </Compile>
-    <Compile Include="WorkOrderPrintHelper.cs" />
     <Compile Include="RptSimpleContainer.cs">
       <SubType>Component</SubType>
     </Compile>
