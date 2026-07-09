@@ -1,14 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
 using System.Windows.Forms;
 using DevExpress.Utils.Extensions;
 using DevExpress.XtraBars;
-using Scutum.Hmi.Api;
 
 namespace Scutum.Hmi
 {
@@ -19,34 +12,14 @@ namespace Scutum.Hmi
             InitializeComponent();
         }
 
-        private void btnDuplexContainer_Click(object sender, EventArgs e)
+        private void btnContainerPrint_Click(object sender, EventArgs e)
         {
-            ShowUc(new UcDuplexContainer());
+            ShowUc(new UcContainer());
         }
 
-        private void btnSimpleContainer_Click(object sender, EventArgs e)
+        private void btnPackagePrint_Click(object sender, EventArgs e)
         {
-            ShowUc(new UcSimpleContainer());
-        }
-
-        private void btnStandardPack_Click(object sender, EventArgs e)
-        {
-            ShowUc(new UcStandardContainer());
-        }
-
-        private void btnMwPack_Click(object sender, EventArgs e)
-        {
-            ShowUc(new UcMwContainer());
-        }
-
-        private void btnSimpleOldPack_Click(object sender, EventArgs e)
-        {
-            ShowUc(new UcSimple2Container(PrintTemplateCatalog.SimpleOldContainer));
-        }
-
-        private void btnSimple2Pack_Click(object sender, EventArgs e)
-        {
-            ShowUc(new UcSimple2Container(PrintTemplateCatalog.Simple2Container));
+            ShowUc(new UcPackage());
         }
 
         private void ShowUc(Control uc)

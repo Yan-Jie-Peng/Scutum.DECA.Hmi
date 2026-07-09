@@ -16,6 +16,20 @@ namespace Scutum.Hmi.Api
         public const string SimpleOldContainer = "单联周转箱-旧版";
         public const string Simple2Container = "单联周转箱-2";
 
+        public static readonly IReadOnlyList<string> ContainerTemplateNames = new[]
+        {
+            DuplexContainer,
+            SimpleContainer,
+            SimpleOldContainer,
+            Simple2Container,
+        };
+
+        public static readonly IReadOnlyList<string> PackageTemplateNames = new[]
+        {
+            StandardPack,
+            MwPack,
+        };
+
         public static readonly IReadOnlyList<string> AllTemplateNames = new[]
         {
             StandardPack,

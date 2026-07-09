@@ -15,6 +15,7 @@ namespace Scutum.Hmi
         private string _currentTemplatePath;
         private PanelControl _toolPanel;
         private ComboBoxEdit _cmbTemplates;
+        private ComboBoxEdit _cmbTemplateCategory;
         private bool _designerInitialized;
         private bool _hasUnsavedChanges;
 
@@ -70,10 +71,27 @@ namespace Scutum.Hmi
             _cmbTemplates.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
             _cmbTemplates.SelectedIndexChanged += CmbTemplates_SelectedIndexChanged;
 
+            _cmbTemplateCategory = new ComboBoxEdit
+            {
+                Width = 120,
+                Location = new System.Drawing.Point(630, 8),
+            };
+            _cmbTemplateCategory.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            _cmbTemplateCategory.Properties.Items.AddRange(new object[] { "全部模板", "周转箱", "包装箱" });
+            _cmbTemplateCategory.SelectedIndex = 0;
+            _cmbTemplateCategory.SelectedIndexChanged += CmbTemplateCategory_SelectedIndexChanged;
+
             var lblTemplate = new LabelControl
             {
                 Text = "模板：",
                 Location = new System.Drawing.Point(280, 12),
+                AutoSizeMode = LabelAutoSizeMode.Default,
+            };
+
+            var lblCategory = new LabelControl
+            {
+                Text = "分类：",
+                Location = new System.Drawing.Point(580, 12),
                 AutoSizeMode = LabelAutoSizeMode.Default,
             };
 
@@ -85,6 +103,8 @@ namespace Scutum.Hmi
             _toolPanel.Controls.Add(btnUpload);
             _toolPanel.Controls.Add(lblTemplate);
             _toolPanel.Controls.Add(_cmbTemplates);
+            _toolPanel.Controls.Add(lblCategory);
+            _toolPanel.Controls.Add(_cmbTemplateCategory);
 
             btnNew.Location = new System.Drawing.Point(8, 8);
             btnOpen.Location = new System.Drawing.Point(88, 8);
@@ -136,10 +156,33 @@ namespace Scutum.Hmi
 
             _cmbTemplates.Properties.Items.Clear();
             foreach (var path in LabelTemplateStorage.GetTemplateFiles())
+            {
+                if (!MatchesTemplateCategory(path))
+                    continue;
                 _cmbTemplates.Properties.Items.Add(path);
+            }
 
             SelectTemplateInCombo(_currentTemplatePath);
         }
+
+        private bool MatchesTemplateCategory(string path)
+        {
+            if (_cmbTemplateCategory == null || _cmbTemplateCategory.SelectedIndex <= 0)
+                return true;
+
+            var name = Path.GetFileNameWithoutExtension(path) ?? string.Empty;
+            var category = _cmbTemplateCategory.SelectedIndex;
+            if (category == 1)
+                return PrintTemplateCatalog.ContainerTemplateNames
+                    .Any(n => string.Equals(n, name, StringComparison.OrdinalIgnoreCase));
+            if (category == 2)
+                return PrintTemplateCatalog.PackageTemplateNames
+                    .Any(n => string.Equals(n, name, StringComparison.OrdinalIgnoreCase));
+            return true;
+        }
+
+        private void CmbTemplateCategory_SelectedIndexChanged(object sender, EventArgs e) =>
+            RefreshTemplateList();
 
         private void SelectTemplateInCombo(string path)
         {

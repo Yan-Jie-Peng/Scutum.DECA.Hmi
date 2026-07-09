@@ -136,6 +136,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Api\AreaDto.cs" />
+    <Compile Include="Api\MfgOrderDto.cs" />
     <Compile Include="Api\PrintTemplateCatalog.cs" />
     <Compile Include="Api\PrintTemplateDto.cs" />
     <Compile Include="Api\UserLoginDto.cs" />
@@ -143,6 +145,12 @@
     <Compile Include="AppConfiguration.cs" />
     <Compile Include="EnumEntry.cs" />
     <Compile Include="EnumHelper.cs" />
+    <Compile Include="FormLabelPreview.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormLabelPreview.Designer.cs">
+      <DependentUpon>FormLabelPreview.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormMain.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -151,11 +159,13 @@
     </Compile>
     <Compile Include="GlobalArgs.cs" />
     <Compile Include="LabelReportHelper.cs" />
+    <Compile Include="LabelLookupHelper.cs" />
     <Compile Include="LabelPrintPageHelper.cs" />
     <Compile Include="LabelSetting.cs" />
     <Compile Include="LabelTemplateStorage.cs" />
     <Compile Include="Md5Helper.cs" />
-    <Compile Include="HttpHelper.cs" />
+    <Compile Include="MfgOrderPrintMapper.cs" />
+    <Compile Include="OrderStatusCatalog.cs" />
     <Compile Include="QueryResult.cs" />
     <Compile Include="QueryCondition.cs" />
     <Compile Include="ExecResult.cs" />
@@ -167,16 +177,24 @@
     <Compile Include="FormLogin.Designer.cs">
       <DependentUpon>FormLogin.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormWorkOrderPicker.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormWorkOrderPicker.Designer.cs">
-      <DependentUpon>FormWorkOrderPicker.cs</DependentUpon>
-    </Compile>
     <Compile Include="Services\ApiClient.cs" />
+    <Compile Include="Services\FactoryModelService.cs" />
+    <Compile Include="Services\MfgOrderService.cs" />
     <Compile Include="Services\PrintTemplateSyncService.cs" />
     <Compile Include="Services\TokenValidator.cs" />
     <Compile Include="Services\WorkOrderService.cs" />
+    <Compile Include="UcContainer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UcContainer.Designer.cs">
+      <DependentUpon>UcContainer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UcPackage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UcPackage.Designer.cs">
+      <DependentUpon>UcPackage.cs</DependentUpon>
+    </Compile>
     <Compile Include="WorkOrderPrintHelper.cs" />
     <Compile Include="RptSimpleContainer.cs">
       <SubType>Component</SubType>
@@ -220,36 +238,9 @@
     <Compile Include="FormLabelDesigner.Designer.cs">
       <DependentUpon>FormLabelDesigner.cs</DependentUpon>
     </Compile>
-    <Compile Include="UcMwContainer.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UcMwContainer.Designer.cs">
-      <DependentUpon>UcMwContainer.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UcSimple2Container.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UcSimple2Container.Designer.cs">
-      <DependentUpon>UcSimple2Container.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UcStandardContainer.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UcStandardContainer.Designer.cs">
-      <DependentUpon>UcStandardContainer.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UcSimpleContainer.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UcSimpleContainer.Designer.cs">
-      <DependentUpon>UcSimpleContainer.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UcDuplexContainer.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UcDuplexContainer.Designer.cs">
-      <DependentUpon>UcDuplexContainer.cs</DependentUpon>
-    </Compile>
+    <EmbeddedResource Include="FormLabelPreview.resx">
+      <DependentUpon>FormLabelPreview.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FormMain.resx">
       <DependentUpon>FormMain.cs</DependentUpon>
     </EmbeddedResource>
@@ -288,20 +279,11 @@
     <EmbeddedResource Include="FormLabelDesigner.resx">
       <DependentUpon>FormLabelDesigner.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UcMwContainer.resx">
-      <DependentUpon>UcMwContainer.cs</DependentUpon>
+    <EmbeddedResource Include="UcPackage.resx">
+      <DependentUpon>UcPackage.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UcSimple2Container.resx">
-      <DependentUpon>UcSimple2Container.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UcStandardContainer.resx">
-      <DependentUpon>UcStandardContainer.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UcSimpleContainer.resx">
-      <DependentUpon>UcSimpleContainer.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UcDuplexContainer.resx">
-      <DependentUpon>UcDuplexContainer.cs</DependentUpon>
+    <EmbeddedResource Include="UcContainer.resx">
+      <DependentUpon>UcContainer.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="App.config" />
     <None Include="App.Development.config">

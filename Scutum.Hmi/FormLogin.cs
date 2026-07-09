@@ -17,12 +17,9 @@ namespace Scutum.Hmi
             string password = Md5Helper.GetMD5Hash(txtPassword.Text);
             try
             {
-                var url = GlobalArgs.Host.TrimEnd('/') +
-                    "/api/SystemMgmt/Login?userCode=" + System.Uri.EscapeDataString(userCode) +
+                var apiPath = "api/SystemMgmt/Login?userCode=" + System.Uri.EscapeDataString(userCode) +
                     "&password=" + System.Uri.EscapeDataString(password);
-
-                var json = HttpHelper.HttpGet(url, null, "application/json");
-                var execResult = Newtonsoft.Json.JsonConvert.DeserializeObject<ExecResult<UserLoginDto>>(json);
+                var execResult = ApiClient.Get<UserLoginDto>(apiPath);
 
                 if (execResult != null && execResult.IsSuccess && execResult.Data != null)
                 {

@@ -11,11 +11,6 @@
 
         public bool IsSuccess => Status == ExecStatus.Success;
     }
-
-    public class ExecResult : ExecResult<object>
-    {
-    }
-
     public enum ExecStatus
     {
         Success = 200,
