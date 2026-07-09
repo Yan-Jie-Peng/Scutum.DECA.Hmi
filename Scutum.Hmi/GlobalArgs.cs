@@ -1,5 +1,4 @@
-﻿using DevExpress.Utils.Extensions;
-using System;
+﻿using System;
 using System.Configuration;
 using System.Linq;
 
@@ -74,30 +73,6 @@ namespace Scutum.Hmi
         {
             get { return _LoginDateTime; }
             set { _LoginDateTime = value; }
-        }
-
-        public static string WorkCenterID
-        {
-            get
-            {
-                return AppConfiguration.Get("WorkCenterID");
-            }
-            set 
-            {
-                SetToCfg("WorkCenterID", value);
-            }
-        }
-
-        public static string WorkCenterName
-        {
-            get
-            {
-                return AppConfiguration.Get("WorkCenterName");
-            }
-            set 
-            {
-                SetToCfg("WorkCenterName", value);
-            }
         }
 
         private static void SetToCfg(string key,string value)

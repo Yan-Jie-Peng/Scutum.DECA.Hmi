@@ -3,51 +3,11 @@ using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraReports.UI;
 using Scutum.Hmi.Api;
-using Scutum.Hmi.Services;
 
 namespace Scutum.Hmi
 {
     public static class LabelPrintPageHelper
     {
-        public static WorkOrderDto LoadByWorkOrderNo(IWin32Window owner, string workOrderNo)
-        {
-            try
-            {
-                var wo = WorkOrderService.GetByNo(workOrderNo);
-                if (wo == null)
-                {
-                    XtraMessageBox.Show(owner, "未找到工单：" + workOrderNo, "提示",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                return wo;
-            }
-            catch (Exception ex)
-            {
-                XtraMessageBox.Show(owner, ex.Message, "查询工单", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return null;
-            }
-        }
-
-        public static WorkOrderDto LoadByMfgOrderNo(IWin32Window owner, string mfgOrderNo)
-        {
-            try
-            {
-                var mo = MfgOrderService.GetByNo(mfgOrderNo);
-                if (mo == null)
-                {
-                    XtraMessageBox.Show(owner, "未找到制造订单：" + mfgOrderNo, "提示",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    return null;
-                }
-                return MfgOrderPrintMapper.ToWorkOrderDto(mo);
-            }
-            catch (Exception ex)
-            {
-                XtraMessageBox.Show(owner, ex.Message, "查询制造订单", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return null;
-            }
-        }
-
         public static bool TryGetLabelCount(IWin32Window owner, string text, out int labelCount)
         {
             labelCount = 0;

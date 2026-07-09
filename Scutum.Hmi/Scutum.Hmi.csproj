@@ -2,7 +2,7 @@
 <Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProductVersion>8.0.30703</ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>{9C745408-98BD-4DD4-A845-BAE72B25A263}</ProjectGuid>
@@ -143,14 +143,6 @@
     <Compile Include="Api\UserLoginDto.cs" />
     <Compile Include="Api\WorkOrderDto.cs" />
     <Compile Include="AppConfiguration.cs" />
-    <Compile Include="EnumEntry.cs" />
-    <Compile Include="EnumHelper.cs" />
-    <Compile Include="FormLabelPreview.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormLabelPreview.Designer.cs">
-      <DependentUpon>FormLabelPreview.cs</DependentUpon>
-    </Compile>
     <Compile Include="FormMain.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -161,7 +153,6 @@
     <Compile Include="LabelReportHelper.cs" />
     <Compile Include="LabelLookupHelper.cs" />
     <Compile Include="LabelPrintPageHelper.cs" />
-    <Compile Include="LabelSetting.cs" />
     <Compile Include="LabelTemplateStorage.cs" />
     <Compile Include="Md5Helper.cs" />
     <Compile Include="MfgOrderPrintMapper.cs" />
@@ -238,9 +229,6 @@
     <Compile Include="FormLabelDesigner.Designer.cs">
       <DependentUpon>FormLabelDesigner.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="FormLabelPreview.resx">
-      <DependentUpon>FormLabelPreview.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FormMain.resx">
       <DependentUpon>FormMain.cs</DependentUpon>
     </EmbeddedResource>
