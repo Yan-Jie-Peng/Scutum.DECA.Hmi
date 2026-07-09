@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UcContainer));
             this.layoutControl1 = new DevExpress.XtraLayout.LayoutControl();
+            this.cbxLabelTemplate = new DevExpress.XtraEditors.LookUpEdit();
             this.btnSearch = new DevExpress.XtraEditors.SimpleButton();
             this.edtDate = new DevExpress.XtraEditors.DateEdit();
             this.cbxWorkOrderStatus = new DevExpress.XtraEditors.LookUpEdit();
@@ -62,12 +63,10 @@
             this.layoutControlItem11 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem12 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem13 = new DevExpress.XtraLayout.LayoutControlItem();
-            this.cbxLabelTemplate = new DevExpress.XtraEditors.LookUpEdit();
             this.lblLabelTemplate = new DevExpress.XtraLayout.LayoutControlItem();
-            this.documentViewer1 = new DevExpress.XtraPrinting.Preview.DocumentViewer();
-            this.layoutControlItem14 = new DevExpress.XtraLayout.LayoutControlItem();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl1)).BeginInit();
             this.layoutControl1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.cbxLabelTemplate.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.edtDate.Properties.CalendarTimeProperties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.edtDate.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cbxWorkOrderStatus.Properties)).BeginInit();
@@ -99,14 +98,11 @@
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem11)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem12)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem13)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cbxLabelTemplate.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblLabelTemplate)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem14)).BeginInit();
             this.SuspendLayout();
             // 
             // layoutControl1
             // 
-            this.layoutControl1.Controls.Add(this.documentViewer1);
             this.layoutControl1.Controls.Add(this.cbxLabelTemplate);
             this.layoutControl1.Controls.Add(this.btnSearch);
             this.layoutControl1.Controls.Add(this.edtDate);
@@ -128,6 +124,16 @@
             this.layoutControl1.Size = new System.Drawing.Size(1196, 764);
             this.layoutControl1.TabIndex = 0;
             this.layoutControl1.Text = "layoutControl1";
+            // 
+            // cbxLabelTemplate
+            // 
+            this.cbxLabelTemplate.Location = new System.Drawing.Point(981, 172);
+            this.cbxLabelTemplate.Name = "cbxLabelTemplate";
+            this.cbxLabelTemplate.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.cbxLabelTemplate.Size = new System.Drawing.Size(203, 28);
+            this.cbxLabelTemplate.StyleController = this.layoutControl1;
+            this.cbxLabelTemplate.TabIndex = 23;
             // 
             // btnSearch
             // 
@@ -294,8 +300,7 @@
             this.layoutControlItem11,
             this.layoutControlItem12,
             this.layoutControlItem13,
-            this.lblLabelTemplate,
-            this.layoutControlItem14});
+            this.lblLabelTemplate});
             this.layoutControlGroup1.Name = "layoutControlGroup1";
             this.layoutControlGroup1.Size = new System.Drawing.Size(1196, 764);
             this.layoutControlGroup1.TextVisible = false;
@@ -409,9 +414,9 @@
             // emptySpaceItem1
             // 
             this.emptySpaceItem1.AllowHotTrack = false;
-            this.emptySpaceItem1.Location = new System.Drawing.Point(893, 736);
+            this.emptySpaceItem1.Location = new System.Drawing.Point(893, 304);
             this.emptySpaceItem1.Name = "emptySpaceItem1";
-            this.emptySpaceItem1.Size = new System.Drawing.Size(283, 8);
+            this.emptySpaceItem1.Size = new System.Drawing.Size(283, 440);
             this.emptySpaceItem1.TextSize = new System.Drawing.Size(0, 0);
             // 
             // layoutControlItem1
@@ -467,33 +472,6 @@
             this.layoutControlItem13.TextSize = new System.Drawing.Size(0, 0);
             this.layoutControlItem13.TextVisible = false;
             // 
-            // documentViewer1
-            // 
-            this.documentViewer1.IsMetric = true;
-            this.documentViewer1.Location = new System.Drawing.Point(905, 316);
-            this.documentViewer1.Name = "documentViewer1";
-            this.documentViewer1.Size = new System.Drawing.Size(279, 428);
-            this.documentViewer1.TabIndex = 24;
-            // 
-            // layoutControlItem14
-            // 
-            this.layoutControlItem14.Control = this.documentViewer1;
-            this.layoutControlItem14.Location = new System.Drawing.Point(893, 304);
-            this.layoutControlItem14.Name = "layoutControlItem14";
-            this.layoutControlItem14.Size = new System.Drawing.Size(283, 432);
-            this.layoutControlItem14.TextSize = new System.Drawing.Size(0, 0);
-            this.layoutControlItem14.TextVisible = false;
-            // 
-            // cbxLabelTemplate
-            // 
-            this.cbxLabelTemplate.Location = new System.Drawing.Point(981, 172);
-            this.cbxLabelTemplate.Name = "cbxLabelTemplate";
-            this.cbxLabelTemplate.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.cbxLabelTemplate.Size = new System.Drawing.Size(203, 28);
-            this.cbxLabelTemplate.StyleController = this.layoutControl1;
-            this.cbxLabelTemplate.TabIndex = 23;
-            // 
             // lblLabelTemplate
             // 
             this.lblLabelTemplate.Control = this.cbxLabelTemplate;
@@ -513,6 +491,7 @@
             this.Load += new System.EventHandler(this.UcContainer_Load);
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl1)).EndInit();
             this.layoutControl1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.cbxLabelTemplate.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.edtDate.Properties.CalendarTimeProperties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.edtDate.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cbxWorkOrderStatus.Properties)).EndInit();
@@ -544,9 +523,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem11)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem12)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem13)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cbxLabelTemplate.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblLabelTemplate)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem14)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -588,7 +565,5 @@
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItem13;
         private DevExpress.XtraEditors.LookUpEdit cbxLabelTemplate;
         private DevExpress.XtraLayout.LayoutControlItem lblLabelTemplate;
-        private DevExpress.XtraPrinting.Preview.DocumentViewer documentViewer1;
-        private DevExpress.XtraLayout.LayoutControlItem layoutControlItem14;
     }
 }

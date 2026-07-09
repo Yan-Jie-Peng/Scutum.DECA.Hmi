@@ -120,16 +120,12 @@ namespace Scutum.Hmi
                 : DevExpress.XtraLayout.Utils.LayoutVisibility.Always;
         }
 
-        private void btnPreview_Click(object sender, EventArgs e) => ShowReportPreview();
+        private void btnPreview_Click(object sender, EventArgs e)
+        {
+
+        }
         private void btnPrint_Click(object sender, EventArgs e) => PrintReport();
 
-        private void ShowReportPreview()
-        {
-            var report = BuildReport();
-            if (report == null) return;
-            report.CreateDocument();
-            documentViewer1.DocumentSource = report;
-        }
 
         private void PrintReport()
         {
