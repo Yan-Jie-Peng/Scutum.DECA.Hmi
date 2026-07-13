@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Windows.Forms;
 using DevExpress.Utils.Extensions;
-using DevExpress.XtraBars;
 
 namespace Scutum.Hmi
 {
@@ -32,10 +31,7 @@ namespace Scutum.Hmi
 
         private void btnLabelDesigner_Click(object sender, EventArgs e)
         {
-            using (var designer = new FormLabelDesigner())
-            {
-                designer.ShowDialog(this);
-            }
+            ShowUc(new UcPrintTemplate());
         }
     }
 }

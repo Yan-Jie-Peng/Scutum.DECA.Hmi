@@ -173,6 +173,12 @@
     <Compile Include="Services\PrintTemplateSyncService.cs" />
     <Compile Include="Services\TokenValidator.cs" />
     <Compile Include="Services\WorkOrderService.cs" />
+    <Compile Include="UcPrintTemplate.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UcPrintTemplate.Designer.cs">
+      <DependentUpon>UcPrintTemplate.cs</DependentUpon>
+    </Compile>
     <Compile Include="UcContainer.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -264,6 +270,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormLabelDesigner.resx">
       <DependentUpon>FormLabelDesigner.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UcPrintTemplate.resx">
+      <DependentUpon>UcPrintTemplate.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UcPackage.resx">
       <DependentUpon>UcPackage.cs</DependentUpon>
