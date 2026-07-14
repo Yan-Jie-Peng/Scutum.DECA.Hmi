@@ -30,16 +30,15 @@
         {
             this.components = new System.ComponentModel.Container();
             this.ucContainer = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormContainer();
-            this.accordionControl1 = new DevExpress.XtraBars.Navigation.AccordionControl();
-            this.accordionControlElement1 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
-            this.btnContainerPrint = new DevExpress.XtraBars.Navigation.AccordionControlElement();
-            this.accordionControlElement5 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
-            this.btnPackagePrint = new DevExpress.XtraBars.Navigation.AccordionControlElement();
-            this.accordionControlElementDesign = new DevExpress.XtraBars.Navigation.AccordionControlElement();
-            this.btnLabelDesigner = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            this.panelNav = new DevExpress.XtraEditors.PanelControl();
+            this.btnNavDesign = new DevExpress.XtraEditors.SimpleButton();
+            this.btnNavPackage = new DevExpress.XtraEditors.SimpleButton();
+            this.btnNavContainer = new DevExpress.XtraEditors.SimpleButton();
+            this.btnNavHome = new DevExpress.XtraEditors.SimpleButton();
             this.fluentDesignFormControl1 = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl();
             this.fluentFormDefaultManager1 = new DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager(this.components);
-            ((System.ComponentModel.ISupportInitialize)(this.accordionControl1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.panelNav)).BeginInit();
+            this.panelNav.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.fluentDesignFormControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.fluentFormDefaultManager1)).BeginInit();
             this.SuspendLayout();
@@ -47,86 +46,59 @@
             // ucContainer
             // 
             this.ucContainer.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.ucContainer.Location = new System.Drawing.Point(260, 31);
+            this.ucContainer.Location = new System.Drawing.Point(240, 31);
             this.ucContainer.Name = "ucContainer";
-            this.ucContainer.Size = new System.Drawing.Size(895, 724);
+            this.ucContainer.Size = new System.Drawing.Size(915, 724);
             this.ucContainer.TabIndex = 0;
             // 
-            // accordionControl1
+            // panelNav
             // 
-            this.accordionControl1.Dock = System.Windows.Forms.DockStyle.Left;
-            this.accordionControl1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] {
-            this.accordionControlElement1,
-            this.accordionControlElement5,
-            this.accordionControlElementDesign});
-            this.accordionControl1.Location = new System.Drawing.Point(0, 31);
-            this.accordionControl1.Name = "accordionControl1";
-            this.accordionControl1.ScrollBarMode = DevExpress.XtraBars.Navigation.ScrollBarMode.Touch;
-            this.accordionControl1.Size = new System.Drawing.Size(260, 724);
-            this.accordionControl1.TabIndex = 1;
-            this.accordionControl1.ViewType = DevExpress.XtraBars.Navigation.AccordionControlViewType.HamburgerMenu;
+            this.panelNav.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            this.panelNav.Controls.Add(this.btnNavDesign);
+            this.panelNav.Controls.Add(this.btnNavPackage);
+            this.panelNav.Controls.Add(this.btnNavContainer);
+            this.panelNav.Controls.Add(this.btnNavHome);
+            this.panelNav.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panelNav.Location = new System.Drawing.Point(0, 31);
+            this.panelNav.Name = "panelNav";
+            this.panelNav.Size = new System.Drawing.Size(240, 724);
+            this.panelNav.TabIndex = 1;
             // 
-            // accordionControlElement1
+            // btnNavDesign
             // 
-            this.accordionControlElement1.Appearance.Default.Font = new System.Drawing.Font("微软雅黑", 16F, System.Drawing.FontStyle.Bold);
-            this.accordionControlElement1.Appearance.Default.Options.UseFont = true;
-            this.accordionControlElement1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] {
-            this.btnContainerPrint});
-            this.accordionControlElement1.Expanded = true;
-            this.accordionControlElement1.HeaderTemplate.AddRange(new DevExpress.XtraBars.Navigation.HeaderElementInfo[] {
-            new DevExpress.XtraBars.Navigation.HeaderElementInfo(DevExpress.XtraBars.Navigation.HeaderElementType.Text),
-            new DevExpress.XtraBars.Navigation.HeaderElementInfo(DevExpress.XtraBars.Navigation.HeaderElementType.Image),
-            new DevExpress.XtraBars.Navigation.HeaderElementInfo(DevExpress.XtraBars.Navigation.HeaderElementType.HeaderControl),
-            new DevExpress.XtraBars.Navigation.HeaderElementInfo(DevExpress.XtraBars.Navigation.HeaderElementType.ContextButtons)});
-            this.accordionControlElement1.Name = "accordionControlElement1";
-            this.accordionControlElement1.Text = "周转箱";
+            this.btnNavDesign.Location = new System.Drawing.Point(24, 460);
+            this.btnNavDesign.Name = "btnNavDesign";
+            this.btnNavDesign.Size = new System.Drawing.Size(192, 130);
+            this.btnNavDesign.TabIndex = 3;
+            this.btnNavDesign.Text = "标签设计";
+            this.btnNavDesign.Click += new System.EventHandler(this.btnLabelDesigner_Click);
             // 
-            // btnContainerPrint
+            // btnNavPackage
             // 
-            this.btnContainerPrint.Appearance.Default.Font = new System.Drawing.Font("微软雅黑", 13F);
-            this.btnContainerPrint.Appearance.Default.Options.UseFont = true;
-            this.btnContainerPrint.Name = "btnContainerPrint";
-            this.btnContainerPrint.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            this.btnContainerPrint.Text = "周转箱标签打印";
-            this.btnContainerPrint.Click += new System.EventHandler(this.btnContainerPrint_Click);
+            this.btnNavPackage.Location = new System.Drawing.Point(24, 316);
+            this.btnNavPackage.Name = "btnNavPackage";
+            this.btnNavPackage.Size = new System.Drawing.Size(192, 130);
+            this.btnNavPackage.TabIndex = 2;
+            this.btnNavPackage.Text = "包装箱标签";
+            this.btnNavPackage.Click += new System.EventHandler(this.btnPackagePrint_Click);
             // 
-            // accordionControlElement5
+            // btnNavContainer
             // 
-            this.accordionControlElement5.Appearance.Default.Font = new System.Drawing.Font("微软雅黑", 16F, System.Drawing.FontStyle.Bold);
-            this.accordionControlElement5.Appearance.Default.Options.UseFont = true;
-            this.accordionControlElement5.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] {
-            this.btnPackagePrint});
-            this.accordionControlElement5.Expanded = true;
-            this.accordionControlElement5.Name = "accordionControlElement5";
-            this.accordionControlElement5.Text = "包装箱";
+            this.btnNavContainer.Location = new System.Drawing.Point(24, 172);
+            this.btnNavContainer.Name = "btnNavContainer";
+            this.btnNavContainer.Size = new System.Drawing.Size(192, 130);
+            this.btnNavContainer.TabIndex = 1;
+            this.btnNavContainer.Text = "周转箱标签";
+            this.btnNavContainer.Click += new System.EventHandler(this.btnContainerPrint_Click);
             // 
-            // btnPackagePrint
+            // btnNavHome
             // 
-            this.btnPackagePrint.Appearance.Default.Font = new System.Drawing.Font("微软雅黑", 13F);
-            this.btnPackagePrint.Appearance.Default.Options.UseFont = true;
-            this.btnPackagePrint.Name = "btnPackagePrint";
-            this.btnPackagePrint.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            this.btnPackagePrint.Text = "包装箱标签打印";
-            this.btnPackagePrint.Click += new System.EventHandler(this.btnPackagePrint_Click);
-            // 
-            // accordionControlElementDesign
-            // 
-            this.accordionControlElementDesign.Appearance.Default.Font = new System.Drawing.Font("微软雅黑", 16F, System.Drawing.FontStyle.Bold);
-            this.accordionControlElementDesign.Appearance.Default.Options.UseFont = true;
-            this.accordionControlElementDesign.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] {
-            this.btnLabelDesigner});
-            this.accordionControlElementDesign.Expanded = true;
-            this.accordionControlElementDesign.Name = "accordionControlElementDesign";
-            this.accordionControlElementDesign.Text = "标签";
-            // 
-            // btnLabelDesigner
-            // 
-            this.btnLabelDesigner.Appearance.Default.Font = new System.Drawing.Font("微软雅黑", 13F);
-            this.btnLabelDesigner.Appearance.Default.Options.UseFont = true;
-            this.btnLabelDesigner.Name = "btnLabelDesigner";
-            this.btnLabelDesigner.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            this.btnLabelDesigner.Text = "标签设计";
-            this.btnLabelDesigner.Click += new System.EventHandler(this.btnLabelDesigner_Click);
+            this.btnNavHome.Location = new System.Drawing.Point(24, 28);
+            this.btnNavHome.Name = "btnNavHome";
+            this.btnNavHome.Size = new System.Drawing.Size(192, 130);
+            this.btnNavHome.TabIndex = 0;
+            this.btnNavHome.Text = "主页";
+            this.btnNavHome.Click += new System.EventHandler(this.btnNavHome_Click);
             // 
             // fluentDesignFormControl1
             // 
@@ -150,14 +122,15 @@
             this.ClientSize = new System.Drawing.Size(1155, 755);
             this.ControlContainer = this.ucContainer;
             this.Controls.Add(this.ucContainer);
-            this.Controls.Add(this.accordionControl1);
+            this.Controls.Add(this.panelNav);
             this.Controls.Add(this.fluentDesignFormControl1);
             this.FluentDesignFormControl = this.fluentDesignFormControl1;
             this.IconOptions.Image = global::Scutum.Hmi.Properties.Resources.DecaLogo;
             this.Name = "FormMain";
-            this.NavigationControl = this.accordionControl1;
-            this.Text = "进联电子";
-            ((System.ComponentModel.ISupportInitialize)(this.accordionControl1)).EndInit();
+            this.Text = "DECA 标签打印台";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            ((System.ComponentModel.ISupportInitialize)(this.panelNav)).EndInit();
+            this.panelNav.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.fluentDesignFormControl1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.fluentFormDefaultManager1)).EndInit();
             this.ResumeLayout(false);
@@ -166,14 +139,12 @@
 
         #endregion
         private DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormContainer ucContainer;
-        private DevExpress.XtraBars.Navigation.AccordionControl accordionControl1;
+        private DevExpress.XtraEditors.PanelControl panelNav;
+        private DevExpress.XtraEditors.SimpleButton btnNavHome;
+        private DevExpress.XtraEditors.SimpleButton btnNavContainer;
+        private DevExpress.XtraEditors.SimpleButton btnNavPackage;
+        private DevExpress.XtraEditors.SimpleButton btnNavDesign;
         private DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl fluentDesignFormControl1;
-        private DevExpress.XtraBars.Navigation.AccordionControlElement accordionControlElement1;
         private DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager fluentFormDefaultManager1;
-        private DevExpress.XtraBars.Navigation.AccordionControlElement btnContainerPrint;
-        private DevExpress.XtraBars.Navigation.AccordionControlElement accordionControlElement5;
-        private DevExpress.XtraBars.Navigation.AccordionControlElement btnPackagePrint;
-        private DevExpress.XtraBars.Navigation.AccordionControlElement accordionControlElementDesign;
-        private DevExpress.XtraBars.Navigation.AccordionControlElement btnLabelDesigner;
     }
 }

@@ -32,44 +32,53 @@ namespace Scutum.Hmi
         }
 
         public static WorkOrderDto BuildContainerWorkOrder(
+            string mfgOrderNo,
             string workOrderNo,
             string productCode,
+            string productName,
             string qtyText,
-            string cavityQtyText,
-            DateTime? workOrderDate)
-        {
-            var dto = new WorkOrderDto
-            {
-                WorkOrderNo = workOrderNo?.Trim() ?? string.Empty,
-                ProductCode = productCode?.Trim() ?? string.Empty,
-                WorkOrderDate = workOrderDate?.Date ?? DateTime.Today,
-            };
-
-            if (decimal.TryParse(qtyText?.Trim(), out var qty))
-                dto.Qty = qty;
-            if (int.TryParse(cavityQtyText?.Trim(), out var cavity))
-                dto.CavityQty = cavity;
-
-            return dto;
-        }
-
-        public static WorkOrderDto BuildPackageWorkOrder(
-            string mfgOrderNo,
-            string productModelNo,
-            string qtyText,
-            string memo,
+            string cpltQtyText,
             DateTime? workOrderDate)
         {
             var dto = new WorkOrderDto
             {
                 MfgOrderNo = mfgOrderNo?.Trim() ?? string.Empty,
-                ProductModelNo = productModelNo?.Trim() ?? string.Empty,
-                Memo = memo?.Trim() ?? string.Empty,
+                WorkOrderNo = workOrderNo?.Trim() ?? string.Empty,
+                ProductCode = productCode?.Trim() ?? string.Empty,
+                ProductName = productName?.Trim() ?? string.Empty,
                 WorkOrderDate = workOrderDate?.Date ?? DateTime.Today,
             };
 
             if (decimal.TryParse(qtyText?.Trim(), out var qty))
                 dto.Qty = qty;
+            if (decimal.TryParse(cpltQtyText?.Trim(), out var cpltQty))
+                dto.CpltQty = cpltQty;
+
+            return dto;
+        }
+
+        public static WorkOrderDto BuildPackageWorkOrder(
+            string prodOrderNo,
+            string mfgOrderNo,
+            string productCode,
+            string productName,
+            string qtyText,
+            string cpltQtyText,
+            DateTime? workOrderDate)
+        {
+            var dto = new WorkOrderDto
+            {
+                ProdOrderNo = prodOrderNo?.Trim() ?? string.Empty,
+                MfgOrderNo = mfgOrderNo?.Trim() ?? string.Empty,
+                ProductCode = productCode?.Trim() ?? string.Empty,
+                ProductName = productName?.Trim() ?? string.Empty,
+                WorkOrderDate = workOrderDate?.Date ?? DateTime.Today,
+            };
+
+            if (decimal.TryParse(qtyText?.Trim(), out var qty))
+                dto.Qty = qty;
+            if (decimal.TryParse(cpltQtyText?.Trim(), out var cpltQty))
+                dto.CpltQty = cpltQty;
 
             return dto;
         }

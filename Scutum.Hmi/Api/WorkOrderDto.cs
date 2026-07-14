@@ -10,6 +10,7 @@ namespace Scutum.Hmi.Api
         public int WorkOrderId { get; set; }
         public int MfgOrderId { get; set; }
         public string MfgOrderNo { get; set; }
+        public string ProdOrderNo { get; set; }
         public int WorkOrderType { get; set; }
         public int? LinkedWorkOrderId { get; set; }
         public int? OperationId { get; set; }

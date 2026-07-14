@@ -12,19 +12,20 @@ namespace Scutum.Hmi.Services
             if (string.IsNullOrWhiteSpace(workOrderNo))
                 return null;
 
-            var list = Search(workOrderNo.Trim(), null, null, null, 1, 1);
-            return list.FirstOrDefault();
+            var result = Search(workOrderNo: workOrderNo.Trim(), pageIndex: 1, pageSize: 1);
+            return result.Collection?.FirstOrDefault();
         }
 
-        public static List<WorkOrderDto> Search(
-            string workOrderNo = null,
+        public static QueryResult<WorkOrderDto> Search(
             int? areaId = null,
-            int? workOrderStatus = null,
-            DateTime? workOrderDate = null,
+            string workCenterName = null,
+            string mfgOrderNo = null,
+            string workOrderNo = null,
+            string productCode = null,
             int pageIndex = 1,
-            int pageSize = 100)
+            int pageSize = 20)
         {
-            var filters = BuildFilters(workOrderNo, areaId, workOrderStatus, workOrderDate);
+            var filters = BuildFilters(areaId, workCenterName, mfgOrderNo, workOrderNo, productCode);
 
             var result = ApiClient.Post<QueryResult<WorkOrderDto>>(
                 "api/OrderMgmt/GetWorkOrderList",
@@ -39,26 +40,24 @@ namespace Scutum.Hmi.Services
             if (!result.IsSuccess)
                 throw new InvalidOperationException(result.ExMsg ?? "查询工单列表失败");
 
-            return result.Data?.Collection ?? new List<WorkOrderDto>();
+            return result.Data ?? new QueryResult<WorkOrderDto>
+            {
+                Collection = new List<WorkOrderDto>(),
+                TotalCount = 0,
+                PageNumber = pageIndex,
+                PageSize = pageSize,
+                PageCount = 0,
+            };
         }
 
         private static List<QueryFilter> BuildFilters(
-            string workOrderNo,
             int? areaId,
-            int? workOrderStatus,
-            DateTime? workOrderDate)
+            string workCenterName,
+            string mfgOrderNo,
+            string workOrderNo,
+            string productCode)
         {
             var filters = new List<QueryFilter>();
-
-            if (!string.IsNullOrWhiteSpace(workOrderNo))
-            {
-                filters.Add(new QueryFilter
-                {
-                    FieldName = "WorkOrderNo",
-                    FieldValues = new List<string> { workOrderNo.Trim() },
-                    Operator = QueryFilterOperator.Contains,
-                });
-            }
 
             if (areaId.HasValue && areaId.Value > 0)
             {
@@ -70,34 +69,39 @@ namespace Scutum.Hmi.Services
                 });
             }
 
-            if (workOrderStatus.HasValue)
-            {
-                filters.Add(new QueryFilter
-                {
-                    FieldName = "WorkOrderStatus",
-                    FieldValues = new List<string> { workOrderStatus.Value.ToString() },
-                    Operator = QueryFilterOperator.Equals,
-                });
-            }
+            AddContainsFilter(filters, "WorkCenterName", workCenterName);
+            AddContainsFilter(filters, "MfgOrderNo", mfgOrderNo);
+            AddContainsFilter(filters, "WorkOrderNo", workOrderNo);
+            AddContainsFilter(filters, "ProductCode", productCode);
 
-            if (workOrderDate.HasValue)
+            // 排除「创建」(100)、「下达」(200)
+            filters.Add(new QueryFilter
             {
-                var day = workOrderDate.Value.Date;
-                filters.Add(new QueryFilter
-                {
-                    FieldName = "WorkOrderDate",
-                    FieldValues = new List<string> { day.ToString("yyyy-MM-dd") },
-                    Operator = QueryFilterOperator.IsGreaterThanOrEqaulTo,
-                });
-                filters.Add(new QueryFilter
-                {
-                    FieldName = "WorkOrderDate",
-                    FieldValues = new List<string> { day.AddDays(1).ToString("yyyy-MM-dd") },
-                    Operator = QueryFilterOperator.IsLessThan,
-                });
-            }
+                FieldName = "WorkOrderStatus",
+                FieldValues = new List<string> { "100" },
+                Operator = QueryFilterOperator.DoesNotEqual,
+            });
+            filters.Add(new QueryFilter
+            {
+                FieldName = "WorkOrderStatus",
+                FieldValues = new List<string> { "200" },
+                Operator = QueryFilterOperator.DoesNotEqual,
+            });
 
             return filters;
+        }
+
+        private static void AddContainsFilter(List<QueryFilter> filters, string fieldName, string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                return;
+
+            filters.Add(new QueryFilter
+            {
+                FieldName = fieldName,
+                FieldValues = new List<string> { value.Trim() },
+                Operator = QueryFilterOperator.Contains,
+            });
         }
     }
 }

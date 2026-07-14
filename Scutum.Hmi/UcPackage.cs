@@ -1,8 +1,15 @@
 ﻿using System;
+using System.Drawing;
 using System.Drawing.Printing;
+using System.Linq;
 using System.Windows.Forms;
+using DevExpress.LookAndFeel;
+using DevExpress.Utils;
 using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
+using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Base;
+using DevExpress.XtraLayout;
 using DevExpress.XtraReports.UI;
 using Scutum.Hmi.Api;
 using Scutum.Hmi.Services;
@@ -11,20 +18,289 @@ namespace Scutum.Hmi
 {
     public partial class UcPackage : XtraUserControl
     {
+        private const int PageSize = 20;
+
+        private static readonly string[] FullDisplayFields =
+        {
+            nameof(MfgOrderDto.ProdOrderNo),
+            nameof(MfgOrderDto.MfgOrderNo),
+            nameof(MfgOrderDto.MfgOrderStatus),
+            nameof(MfgOrderDto.MfgOrderDate),
+            nameof(MfgOrderDto.ProductCode),
+            nameof(MfgOrderDto.Qty),
+            nameof(MfgOrderDto.CpltQty),
+        };
+
+        // 剩余宽度按 车间:产品名称 = 1:1 分配
+        private static readonly string[] FlexibleWidthFields =
+        {
+            nameof(MfgOrderDto.AreaName),
+            nameof(MfgOrderDto.ProductName),
+        };
+
+        private static readonly int[] FlexibleWidthWeights = { 1, 1 };
+
+        private static readonly Color Accent = Color.FromArgb(236, 42, 58);
+        private static readonly Color AccentHover = Color.FromArgb(255, 68, 84);
+        private static readonly Color AccentPressed = Color.FromArgb(200, 28, 42);
+        private static readonly Color ContentBg = Color.FromArgb(252, 252, 254);
+        private static readonly Color PanelBg = Color.FromArgb(255, 255, 255);
+        private static readonly Color InputBg = Color.FromArgb(241, 243, 248);
+        private static readonly Color InputFocus = Color.FromArgb(255, 236, 238);
+        private static readonly Color TextMain = Color.FromArgb(36, 40, 52);
+        private static readonly Color TextMute = Color.FromArgb(128, 136, 152);
+        private static readonly Color TextLabel = Color.FromArgb(70, 76, 90);
+        private static readonly Color GridAlt = Color.FromArgb(248, 249, 252);
+        private static readonly Color GridHeader = Color.FromArgb(245, 246, 250);
+        private static readonly Color SecondaryBtnBg = Color.FromArgb(241, 243, 248);
+
         private bool _loadingRow;
+        private int _pageIndex = 1;
+        private int _pageCount;
 
         public UcPackage()
         {
             InitializeComponent();
+            ApplyYouthfulStyle();
+        }
+
+        private void ApplyYouthfulStyle()
+        {
+            LookAndFeel.UseDefaultLookAndFeel = false;
+            LookAndFeel.Style = LookAndFeelStyle.Flat;
+            Appearance.BackColor = ContentBg;
+            Appearance.Options.UseBackColor = true;
+            BackColor = ContentBg;
+
+            layoutControl1.LookAndFeel.UseDefaultLookAndFeel = false;
+            layoutControl1.LookAndFeel.Style = LookAndFeelStyle.Flat;
+            layoutControl1.BackColor = ContentBg;
+            layoutControl1.OptionsView.HighlightFocusedItem = false;
+
+            StyleLayoutGroup(layoutGroupFilter);
+            StyleLayoutGroup(layoutGroupGrid);
+            StyleLayoutGroup(layoutGroupPrint);
+            StyleLayoutItemLabels();
+
+            StyleLookUp(cbxArea);
+            StyleLookUp(cbxLabelTemplate);
+            StyleDateEdit(dtDate);
+            StyleTextEdit(txtFilterProdOrderNo);
+            StyleTextEdit(txtFilterMfgOrderNo);
+            StyleTextEdit(txtFilterProductCode);
+            StyleTextEdit(txtPrintProdOrderNo);
+            StyleTextEdit(txtWoNo);
+            StyleTextEdit(txtInvCode);
+            StyleTextEdit(txtProductName);
+            StyleTextEdit(txtQty1);
+            StyleTextEdit(txtCpltQty);
+            StyleTextEdit(txtRptQty);
+
+            StylePrimaryButton(btnSearch);
+            StylePrimaryButton(btnPrint);
+            StyleSecondaryButton(btnPreview);
+            StyleSecondaryButton(btnPrevPage);
+            StyleSecondaryButton(btnNextPage);
+            StylePageInfo();
+            StyleGrid();
+        }
+
+        private void StyleLayoutGroup(LayoutControlGroup group)
+        {
+            group.AppearanceGroup.BackColor = PanelBg;
+            group.AppearanceGroup.Options.UseBackColor = true;
+            group.AppearanceGroup.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
+            group.AppearanceGroup.ForeColor = Accent;
+            group.AppearanceGroup.Options.UseFont = true;
+            group.AppearanceGroup.Options.UseForeColor = true;
+            group.AppearanceGroup.BorderColor = Color.FromArgb(232, 234, 240);
+            group.AppearanceGroup.Options.UseBorderColor = true;
+        }
+
+        private void StyleLayoutItemLabels()
+        {
+            foreach (BaseLayoutItem item in layoutControl1.Items)
+            {
+                if (!(item is LayoutControlItem layoutItem) || layoutItem.TextVisible == false)
+                    continue;
+
+                layoutItem.AppearanceItemCaption.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
+                layoutItem.AppearanceItemCaption.ForeColor = TextLabel;
+                layoutItem.AppearanceItemCaption.Options.UseFont = true;
+                layoutItem.AppearanceItemCaption.Options.UseForeColor = true;
+            }
+        }
+
+        private void StyleTextEdit(TextEdit edit)
+        {
+            edit.Properties.Appearance.BackColor = InputBg;
+            edit.Properties.Appearance.ForeColor = TextMain;
+            edit.Properties.Appearance.Font = new Font("微软雅黑", 10F);
+            edit.Properties.Appearance.Options.UseBackColor = true;
+            edit.Properties.Appearance.Options.UseForeColor = true;
+            edit.Properties.Appearance.Options.UseFont = true;
+
+            edit.Properties.AppearanceFocused.BackColor = InputFocus;
+            edit.Properties.AppearanceFocused.ForeColor = TextMain;
+            edit.Properties.AppearanceFocused.BorderColor = Accent;
+            edit.Properties.AppearanceFocused.Options.UseBackColor = true;
+            edit.Properties.AppearanceFocused.Options.UseForeColor = true;
+            edit.Properties.AppearanceFocused.Options.UseBorderColor = true;
+
+            edit.Properties.BorderStyle = BorderStyles.NoBorder;
+            edit.Properties.Padding = new Padding(10, 0, 10, 0);
+            edit.LookAndFeel.UseDefaultLookAndFeel = false;
+            edit.LookAndFeel.Style = LookAndFeelStyle.Flat;
+        }
+
+        private void StyleDateEdit(DateEdit edit)
+        {
+            StyleTextEdit(edit);
+            var font = new Font("微软雅黑", 10F);
+            edit.Properties.AppearanceDropDown.Font = font;
+            edit.Properties.AppearanceDropDown.ForeColor = TextMain;
+            edit.Properties.AppearanceDropDown.Options.UseFont = true;
+            edit.Properties.AppearanceDropDown.Options.UseForeColor = true;
+
+            var cal = edit.Properties.AppearanceCalendar;
+            StyleCalendarPart(cal.DayCell, font);
+            StyleCalendarPart(cal.DayCellSelected, font);
+            StyleCalendarPart(cal.DayCellToday, font);
+            StyleCalendarPart(cal.DayCellHighlighted, font);
+            StyleCalendarPart(cal.DayCellInactive, font);
+            StyleCalendarPart(cal.CalendarHeader, font);
+            StyleCalendarPart(cal.Header, font);
+            StyleCalendarPart(cal.WeekNumber, font);
+            StyleCalendarPart(cal.Button, font);
+
+            edit.Properties.CalendarTimeProperties.Appearance.Font = font;
+            edit.Properties.CalendarTimeProperties.Appearance.Options.UseFont = true;
+        }
+
+        private void StyleCalendarPart(AppearanceObject appearance, Font font)
+        {
+            appearance.Font = font;
+            appearance.ForeColor = TextMain;
+            appearance.Options.UseFont = true;
+            appearance.Options.UseForeColor = true;
+        }
+
+        private void StyleLookUp(LookUpEdit edit)
+        {
+            StyleTextEdit(edit);
+            var font = new Font("微软雅黑", 10F);
+            edit.Properties.AppearanceDropDown.Font = font;
+            edit.Properties.AppearanceDropDown.ForeColor = TextMain;
+            edit.Properties.AppearanceDropDown.BackColor = PanelBg;
+            edit.Properties.AppearanceDropDown.Options.UseFont = true;
+            edit.Properties.AppearanceDropDown.Options.UseForeColor = true;
+            edit.Properties.AppearanceDropDown.Options.UseBackColor = true;
+            edit.Properties.DropDownItemHeight = 28;
+            edit.Properties.ShowHeader = false;
+            edit.Properties.ShowFooter = false;
+        }
+
+        private void StylePrimaryButton(SimpleButton button)
+        {
+            button.ImageOptions.Image = null;
+            button.LookAndFeel.UseDefaultLookAndFeel = false;
+            button.LookAndFeel.Style = LookAndFeelStyle.Flat;
+            button.ButtonStyle = BorderStyles.NoBorder;
+            button.Appearance.BackColor = Accent;
+            button.Appearance.ForeColor = Color.White;
+            button.Appearance.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
+            button.Appearance.Options.UseBackColor = true;
+            button.Appearance.Options.UseForeColor = true;
+            button.Appearance.Options.UseFont = true;
+            button.AppearanceHovered.BackColor = AccentHover;
+            button.AppearanceHovered.ForeColor = Color.White;
+            button.AppearanceHovered.Options.UseBackColor = true;
+            button.AppearanceHovered.Options.UseForeColor = true;
+            button.AppearancePressed.BackColor = AccentPressed;
+            button.AppearancePressed.ForeColor = Color.White;
+            button.AppearancePressed.Options.UseBackColor = true;
+            button.AppearancePressed.Options.UseForeColor = true;
+            button.Cursor = Cursors.Hand;
+        }
+
+        private void StyleSecondaryButton(SimpleButton button)
+        {
+            button.ImageOptions.Image = null;
+            button.LookAndFeel.UseDefaultLookAndFeel = false;
+            button.LookAndFeel.Style = LookAndFeelStyle.Flat;
+            button.ButtonStyle = BorderStyles.NoBorder;
+            button.Appearance.BackColor = SecondaryBtnBg;
+            button.Appearance.ForeColor = Accent;
+            button.Appearance.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
+            button.Appearance.Options.UseBackColor = true;
+            button.Appearance.Options.UseForeColor = true;
+            button.Appearance.Options.UseFont = true;
+            button.AppearanceHovered.BackColor = InputFocus;
+            button.AppearanceHovered.ForeColor = AccentHover;
+            button.AppearanceHovered.Options.UseBackColor = true;
+            button.AppearanceHovered.Options.UseForeColor = true;
+            button.AppearancePressed.BackColor = Color.FromArgb(255, 220, 224);
+            button.AppearancePressed.ForeColor = AccentPressed;
+            button.AppearancePressed.Options.UseBackColor = true;
+            button.AppearancePressed.Options.UseForeColor = true;
+            button.Cursor = Cursors.Hand;
+        }
+
+        private void StylePageInfo()
+        {
+            lblPageInfo.Appearance.Font = new Font("微软雅黑", 9F);
+            lblPageInfo.Appearance.ForeColor = TextMute;
+            lblPageInfo.Appearance.Options.UseFont = true;
+            lblPageInfo.Appearance.Options.UseForeColor = true;
+            lblPageInfo.Appearance.Options.UseTextOptions = true;
+            lblPageInfo.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
+        }
+
+        private void StyleGrid()
+        {
+            gridControl1.LookAndFeel.UseDefaultLookAndFeel = false;
+            gridControl1.LookAndFeel.Style = LookAndFeelStyle.Flat;
+            gridControl1.BackColor = PanelBg;
+
+            gridView1.OptionsView.ShowGroupPanel = false;
+            gridView1.OptionsView.ColumnAutoWidth = true;
+            gridView1.OptionsView.EnableAppearanceEvenRow = true;
+            gridView1.OptionsView.ShowIndicator = false;
+            gridView1.OptionsSelection.EnableAppearanceFocusedCell = false;
+            gridView1.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.None;
+            gridView1.RowHeight = 36;
+
+            gridView1.Appearance.Row.Font = new Font("微软雅黑", 10F);
+            gridView1.Appearance.Row.ForeColor = TextMain;
+            gridView1.Appearance.Row.Options.UseFont = true;
+            gridView1.Appearance.Row.Options.UseForeColor = true;
+
+            gridView1.Appearance.EvenRow.BackColor = GridAlt;
+            gridView1.Appearance.EvenRow.Options.UseBackColor = true;
+
+            gridView1.Appearance.FocusedRow.BackColor = InputFocus;
+            gridView1.Appearance.FocusedRow.ForeColor = TextMain;
+            gridView1.Appearance.FocusedRow.Options.UseBackColor = true;
+            gridView1.Appearance.FocusedRow.Options.UseForeColor = true;
+
+            gridView1.Appearance.SelectedRow.BackColor = InputFocus;
+            gridView1.Appearance.SelectedRow.ForeColor = TextMain;
+            gridView1.Appearance.SelectedRow.Options.UseBackColor = true;
+            gridView1.Appearance.SelectedRow.Options.UseForeColor = true;
+
+            gridView1.Appearance.HeaderPanel.BackColor = GridHeader;
+            gridView1.Appearance.HeaderPanel.ForeColor = TextLabel;
+            gridView1.Appearance.HeaderPanel.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
+            gridView1.Appearance.HeaderPanel.Options.UseBackColor = true;
+            gridView1.Appearance.HeaderPanel.Options.UseForeColor = true;
+            gridView1.Appearance.HeaderPanel.Options.UseFont = true;
         }
 
         private void UcPackage_Load(object sender, EventArgs e)
         {
             dtDate.DateTime = DateTime.Now;
-            edtDate.DateTime = DateTime.Now;
             txtRptQty.Text = "1";
 
-            LabelLookupHelper.BindStatusLookUp(cbxWorkOrderStatus, OrderStatusCatalog.MfgOrderStatuses);
             LabelLookupHelper.BindTemplateLookUp(cbxLabelTemplate, PrintTemplateCatalog.PackageTemplateNames);
 
             try
@@ -39,45 +315,175 @@ namespace Scutum.Hmi
 
             SetupGridColumns();
             gridView1.FocusedRowChanged += gridView1_FocusedRowChanged;
+            gridView1.CustomColumnDisplayText += gridView1_CustomColumnDisplayText;
             cbxLabelTemplate.EditValueChanged += cbxLabelTemplate_EditValueChanged;
-            SearchMfgOrders();
+            UpdatePagerUi();
+            SearchMfgOrders(resetPage: true);
             UpdateTemplateFieldVisibility();
         }
 
         private void SetupGridColumns()
         {
             gridView1.Columns.Clear();
-            gridView1.Columns.AddVisible(nameof(MfgOrderDto.MfgOrderNo), "制造订单号");
-            gridView1.Columns.AddVisible(nameof(MfgOrderDto.ProductCode), "产品编码");
-            gridView1.Columns.AddVisible(nameof(MfgOrderDto.ProductModelNo), "产品型号");
-            gridView1.Columns.AddVisible(nameof(MfgOrderDto.Qty), "数量");
-            gridView1.Columns.AddVisible(nameof(MfgOrderDto.MfgOrderDate), "订单日期");
             gridView1.Columns.AddVisible(nameof(MfgOrderDto.AreaName), "车间");
-            gridView1.Columns.AddVisible(nameof(MfgOrderDto.MfgOrderStatus), "状态");
+            gridView1.Columns.AddVisible(nameof(MfgOrderDto.ProdOrderNo), "销售订单号");
+            gridView1.Columns.AddVisible(nameof(MfgOrderDto.MfgOrderNo), "ERP工单号");
+            var statusCol = gridView1.Columns.AddVisible(nameof(MfgOrderDto.MfgOrderStatus), "状态");
+            statusCol.AppearanceCell.TextOptions.HAlignment = HorzAlignment.Center;
+            statusCol.AppearanceCell.Options.UseTextOptions = true;
+            statusCol.AppearanceHeader.TextOptions.HAlignment = HorzAlignment.Center;
+            statusCol.AppearanceHeader.Options.UseTextOptions = true;
+            var dateCol = gridView1.Columns.AddVisible(nameof(MfgOrderDto.MfgOrderDate), "订单日期");
+            dateCol.DisplayFormat.FormatType = FormatType.DateTime;
+            dateCol.DisplayFormat.FormatString = "yyyy-MM-dd";
+            gridView1.Columns.AddVisible(nameof(MfgOrderDto.ProductCode), "产品编码");
+            gridView1.Columns.AddVisible(nameof(MfgOrderDto.ProductName), "产品名称");
+            gridView1.Columns.AddVisible(nameof(MfgOrderDto.Qty), "数量");
+            gridView1.Columns.AddVisible(nameof(MfgOrderDto.CpltQty), "完工数量");
+
+            foreach (GridColumn col in gridView1.Columns)
+            {
+                bool fullDisplay = FullDisplayFields.Contains(col.FieldName);
+                col.AppearanceCell.TextOptions.Trimming = fullDisplay ? Trimming.None : Trimming.EllipsisCharacter;
+                col.AppearanceCell.Options.UseTextOptions = true;
+                col.AppearanceHeader.TextOptions.Trimming = fullDisplay ? Trimming.None : Trimming.EllipsisCharacter;
+                col.AppearanceHeader.Options.UseTextOptions = true;
+            }
         }
 
-        private void btnSearch_Click(object sender, EventArgs e) => SearchMfgOrders();
-
-        private void SearchMfgOrders()
+        private void ApplyColumnLayout()
         {
+            foreach (GridColumn col in gridView1.Columns)
+                col.OptionsColumn.FixedWidth = false;
+
+            gridView1.BestFitColumns();
+
+            foreach (var field in FullDisplayFields)
+            {
+                var col = gridView1.Columns[field];
+                if (col == null)
+                    continue;
+
+                col.BestFit();
+                int minWidth = GetFullDisplayMinWidth(field);
+                if (col.Width < minWidth)
+                    col.Width = minWidth;
+                col.OptionsColumn.FixedWidth = true;
+            }
+
+            ApplyFlexibleColumnPriority();
+        }
+
+        private void ApplyFlexibleColumnPriority()
+        {
+            // ColumnAutoWidth 会按当前 Width 比例瓜分剩余空间
+            for (int i = 0; i < FlexibleWidthFields.Length && i < FlexibleWidthWeights.Length; i++)
+            {
+                var col = gridView1.Columns[FlexibleWidthFields[i]];
+                if (col == null || !col.Visible)
+                    continue;
+
+                col.Width = Math.Max(72, FlexibleWidthWeights[i] * 80);
+                col.OptionsColumn.FixedWidth = false;
+            }
+        }
+
+        private static int GetFullDisplayMinWidth(string fieldName)
+        {
+            if (fieldName == nameof(MfgOrderDto.MfgOrderDate)) return 100;
+            if (fieldName == nameof(MfgOrderDto.Qty)) return 64;
+            if (fieldName == nameof(MfgOrderDto.CpltQty)) return 72;
+            if (fieldName == nameof(MfgOrderDto.MfgOrderStatus)) return 52;
+            if (fieldName == nameof(MfgOrderDto.ProdOrderNo)) return 120;
+            if (fieldName == nameof(MfgOrderDto.MfgOrderNo)) return 120;
+            if (fieldName == nameof(MfgOrderDto.ProductCode)) return 110;
+            return 60;
+        }
+
+        private void gridView1_CustomColumnDisplayText(object sender, CustomColumnDisplayTextEventArgs e)
+        {
+            if (e.Value == null)
+                return;
+
+            if (e.Column.FieldName == nameof(MfgOrderDto.Qty)
+                || e.Column.FieldName == nameof(MfgOrderDto.CpltQty))
+            {
+                if (e.Value is decimal dec)
+                    e.DisplayText = dec.ToString("G29");
+                else if (decimal.TryParse(e.Value.ToString(), out var parsed))
+                    e.DisplayText = parsed.ToString("G29");
+                return;
+            }
+
+            if (e.Column.FieldName != nameof(MfgOrderDto.MfgOrderStatus))
+                return;
+
+            int status;
+            if (e.Value is int i)
+                status = i;
+            else if (!int.TryParse(e.Value.ToString(), out status))
+                return;
+
+            var option = OrderStatusCatalog.MfgOrderStatuses.FirstOrDefault(x => x.Value == status);
+            if (option != null)
+                e.DisplayText = option.Name;
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e) => SearchMfgOrders(resetPage: true);
+
+        private void btnPrevPage_Click(object sender, EventArgs e)
+        {
+            if (_pageIndex <= 1)
+                return;
+            _pageIndex--;
+            SearchMfgOrders(resetPage: false);
+        }
+
+        private void btnNextPage_Click(object sender, EventArgs e)
+        {
+            if (_pageCount > 0 && _pageIndex >= _pageCount)
+                return;
+            _pageIndex++;
+            SearchMfgOrders(resetPage: false);
+        }
+
+        private void SearchMfgOrders(bool resetPage)
+        {
+            if (resetPage)
+                _pageIndex = 1;
+
             try
             {
-                int? areaId = GetSelectedAreaId();
-                int? status = GetSelectedStatus(cbxWorkOrderStatus);
-                DateTime? date = edtDate.EditValue is DateTime d ? d : (DateTime?)null;
-                var list = MfgOrderService.Search(
-                    txtWoNo.Text.Trim(),
-                    areaId,
-                    status,
-                    date,
-                    1,
-                    200);
-                gridControl1.DataSource = list;
+                var result = MfgOrderService.Search(
+                    GetSelectedAreaId(),
+                    txtFilterProdOrderNo.Text,
+                    txtFilterMfgOrderNo.Text,
+                    txtFilterProductCode.Text,
+                    _pageIndex,
+                    PageSize);
+
+                _pageIndex = result.PageNumber > 0 ? result.PageNumber : _pageIndex;
+                _pageCount = result.PageCount;
+                if (_pageCount <= 0 && result.TotalCount > 0)
+                    _pageCount = (result.TotalCount + PageSize - 1) / PageSize;
+
+                gridControl1.DataSource = result.Collection ?? new System.Collections.Generic.List<MfgOrderDto>();
+                ApplyColumnLayout();
+                UpdatePagerUi(result.TotalCount);
             }
             catch (Exception ex)
             {
                 XtraMessageBox.Show(this, ex.Message, "查询制造订单", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+        }
+
+        private void UpdatePagerUi(int totalCount = 0)
+        {
+            var page = _pageCount <= 0 ? 0 : _pageIndex;
+            var pages = _pageCount;
+            lblPageInfo.Text = string.Format("第 {0} / {1} 页，共 {2} 条", page, pages, totalCount);
+            btnPrevPage.Enabled = _pageIndex > 1;
+            btnNextPage.Enabled = _pageCount > 0 && _pageIndex < _pageCount;
         }
 
         private void gridView1_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e)
@@ -94,10 +500,12 @@ namespace Scutum.Hmi
             _loadingRow = true;
             try
             {
+                txtPrintProdOrderNo.Text = mo.ProdOrderNo;
                 txtWoNo.Text = mo.MfgOrderNo;
-                txtInvCode.Text = mo.ProductModelNo;
+                txtInvCode.Text = mo.ProductCode;
+                txtProductName.Text = mo.ProductName;
                 txtQty1.Text = mo.Qty.ToString("G29");
-                txtQty2.Text = mo.Memo;
+                txtCpltQty.Text = mo.CpltQty.ToString("G29");
                 dtDate.DateTime = mo.MfgOrderDate == default ? DateTime.Now : mo.MfgOrderDate;
             }
             finally
@@ -124,8 +532,8 @@ namespace Scutum.Hmi
         {
 
         }
-        private void btnPrint_Click(object sender, EventArgs e) => PrintReport();
 
+        private void btnPrint_Click(object sender, EventArgs e) => PrintReport();
 
         private void PrintReport()
         {
@@ -149,10 +557,12 @@ namespace Scutum.Hmi
                 return null;
 
             var dto = LabelPrintPageHelper.BuildPackageWorkOrder(
+                txtPrintProdOrderNo.Text,
                 txtWoNo.Text,
                 txtInvCode.Text,
+                txtProductName.Text,
                 txtQty1.Text,
-                txtQty2.Text,
+                txtCpltQty.Text,
                 dtDate.DateTime);
 
             return LabelPrintPageHelper.LoadPrintReport(templateName, dto, labelCount);
@@ -165,15 +575,6 @@ namespace Scutum.Hmi
             if (int.TryParse(cbxArea.EditValue.ToString(), out var areaId) && areaId > 0)
                 return areaId;
             return null;
-        }
-
-        private int? GetSelectedStatus(LookUpEdit lookUp)
-        {
-            if (lookUp.EditValue == null || lookUp.EditValue == DBNull.Value)
-                return null;
-            if (lookUp.EditValue is int status)
-                return status;
-            return int.TryParse(lookUp.EditValue.ToString(), out var parsed) ? parsed : (int?)null;
         }
     }
 }

@@ -12,19 +12,19 @@ namespace Scutum.Hmi.Services
             if (string.IsNullOrWhiteSpace(mfgOrderNo))
                 return null;
 
-            var list = Search(mfgOrderNo.Trim(), null, null, null, 1, 1);
-            return list.FirstOrDefault();
+            var result = Search(mfgOrderNo: mfgOrderNo.Trim(), pageIndex: 1, pageSize: 1);
+            return result.Collection?.FirstOrDefault();
         }
 
-        public static List<MfgOrderDto> Search(
-            string mfgOrderNo = null,
+        public static QueryResult<MfgOrderDto> Search(
             int? areaId = null,
-            int? mfgOrderStatus = null,
-            DateTime? mfgOrderDate = null,
+            string prodOrderNo = null,
+            string mfgOrderNo = null,
+            string productCode = null,
             int pageIndex = 1,
-            int pageSize = 100)
+            int pageSize = 20)
         {
-            var filters = BuildFilters(mfgOrderNo, areaId, mfgOrderStatus, mfgOrderDate);
+            var filters = BuildFilters(areaId, prodOrderNo, mfgOrderNo, productCode);
 
             var result = ApiClient.Post<QueryResult<MfgOrderDto>>(
                 "api/OrderMgmt/GetMfgOrderList",
@@ -39,26 +39,23 @@ namespace Scutum.Hmi.Services
             if (!result.IsSuccess)
                 throw new InvalidOperationException(result.ExMsg ?? "查询制造订单列表失败");
 
-            return result.Data?.Collection ?? new List<MfgOrderDto>();
+            return result.Data ?? new QueryResult<MfgOrderDto>
+            {
+                Collection = new List<MfgOrderDto>(),
+                TotalCount = 0,
+                PageNumber = pageIndex,
+                PageSize = pageSize,
+                PageCount = 0,
+            };
         }
 
         private static List<QueryFilter> BuildFilters(
-            string mfgOrderNo,
             int? areaId,
-            int? mfgOrderStatus,
-            DateTime? mfgOrderDate)
+            string prodOrderNo,
+            string mfgOrderNo,
+            string productCode)
         {
             var filters = new List<QueryFilter>();
-
-            if (!string.IsNullOrWhiteSpace(mfgOrderNo))
-            {
-                filters.Add(new QueryFilter
-                {
-                    FieldName = "MfgOrderNo",
-                    FieldValues = new List<string> { mfgOrderNo.Trim() },
-                    Operator = QueryFilterOperator.Contains,
-                });
-            }
 
             if (areaId.HasValue && areaId.Value > 0)
             {
@@ -70,34 +67,24 @@ namespace Scutum.Hmi.Services
                 });
             }
 
-            if (mfgOrderStatus.HasValue)
-            {
-                filters.Add(new QueryFilter
-                {
-                    FieldName = "MfgOrderStatus",
-                    FieldValues = new List<string> { mfgOrderStatus.Value.ToString() },
-                    Operator = QueryFilterOperator.Equals,
-                });
-            }
-
-            if (mfgOrderDate.HasValue)
-            {
-                var day = mfgOrderDate.Value.Date;
-                filters.Add(new QueryFilter
-                {
-                    FieldName = "MfgOrderDate",
-                    FieldValues = new List<string> { day.ToString("yyyy-MM-dd") },
-                    Operator = QueryFilterOperator.IsGreaterThanOrEqaulTo,
-                });
-                filters.Add(new QueryFilter
-                {
-                    FieldName = "MfgOrderDate",
-                    FieldValues = new List<string> { day.AddDays(1).ToString("yyyy-MM-dd") },
-                    Operator = QueryFilterOperator.IsLessThan,
-                });
-            }
+            AddContainsFilter(filters, "ProdOrderNo", prodOrderNo);
+            AddContainsFilter(filters, "MfgOrderNo", mfgOrderNo);
+            AddContainsFilter(filters, "ProductCode", productCode);
 
             return filters;
+        }
+
+        private static void AddContainsFilter(List<QueryFilter> filters, string fieldName, string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                return;
+
+            filters.Add(new QueryFilter
+            {
+                FieldName = fieldName,
+                FieldValues = new List<string> { value.Trim() },
+                Operator = QueryFilterOperator.Contains,
+            });
         }
     }
 }
