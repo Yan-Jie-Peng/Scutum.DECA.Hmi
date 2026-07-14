@@ -29,252 +29,212 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormLogin));
-            this.layoutControl1 = new DevExpress.XtraLayout.LayoutControl();
+            this.panelBrand = new DevExpress.XtraEditors.PanelControl();
+            this.lblBrandHint = new DevExpress.XtraEditors.LabelControl();
+            this.imgLogo = new DevExpress.XtraEditors.PictureEdit();
+            this.panelForm = new DevExpress.XtraEditors.PanelControl();
             this.btnQuit = new DevExpress.XtraEditors.SimpleButton();
             this.btnLogin = new DevExpress.XtraEditors.SimpleButton();
-            this.Root = new DevExpress.XtraLayout.LayoutControlGroup();
-            this.layoutControlItem4 = new DevExpress.XtraLayout.LayoutControlItem();
-            this.layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
-            this.emptySpaceItem1 = new DevExpress.XtraLayout.EmptySpaceItem();
-            this.emptySpaceItem2 = new DevExpress.XtraLayout.EmptySpaceItem();
-            this.imgLogo = new DevExpress.XtraEditors.PictureEdit();
             this.txtPassword = new DevExpress.XtraEditors.TextEdit();
             this.txtUserCode = new DevExpress.XtraEditors.TextEdit();
-            this.layoutUserCode = new DevExpress.XtraLayout.LayoutControlItem();
-            this.layoutControlItem2 = new DevExpress.XtraLayout.LayoutControlItem();
-            this.layoutPassword = new DevExpress.XtraLayout.LayoutControlItem();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControl1)).BeginInit();
-            this.layoutControl1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.Root)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem4)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItem1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItem2)).BeginInit();
+            this.lblFieldPassword = new DevExpress.XtraEditors.LabelControl();
+            this.lblFieldUser = new DevExpress.XtraEditors.LabelControl();
+            this.lblSubtitle = new DevExpress.XtraEditors.LabelControl();
+            this.lblTitle = new DevExpress.XtraEditors.LabelControl();
+            this.lblGreeting = new DevExpress.XtraEditors.LabelControl();
+            ((System.ComponentModel.ISupportInitialize)(this.panelBrand)).BeginInit();
+            this.panelBrand.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.imgLogo.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.panelForm)).BeginInit();
+            this.panelForm.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.txtPassword.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtUserCode.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutUserCode)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutPassword)).BeginInit();
             this.SuspendLayout();
             // 
-            // layoutControl1
+            // panelBrand
             // 
-            this.layoutControl1.Controls.Add(this.btnQuit);
-            this.layoutControl1.Controls.Add(this.btnLogin);
-            this.layoutControl1.Controls.Add(this.imgLogo);
-            this.layoutControl1.Controls.Add(this.txtPassword);
-            this.layoutControl1.Controls.Add(this.txtUserCode);
-            this.layoutControl1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.layoutControl1.Location = new System.Drawing.Point(0, 0);
-            this.layoutControl1.Margin = new System.Windows.Forms.Padding(6);
-            this.layoutControl1.Name = "layoutControl1";
-            this.layoutControl1.OptionsCustomizationForm.DesignTimeCustomizationFormPositionAndSize = new System.Drawing.Rectangle(709, 0, 650, 400);
-            this.layoutControl1.Root = this.Root;
-            this.layoutControl1.Size = new System.Drawing.Size(403, 264);
-            this.layoutControl1.TabIndex = 0;
-            this.layoutControl1.Text = "layoutControl1";
+            this.panelBrand.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            this.panelBrand.Controls.Add(this.lblBrandHint);
+            this.panelBrand.Controls.Add(this.imgLogo);
+            this.panelBrand.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panelBrand.Location = new System.Drawing.Point(0, 0);
+            this.panelBrand.Name = "panelBrand";
+            this.panelBrand.Size = new System.Drawing.Size(300, 460);
+            this.panelBrand.TabIndex = 0;
             // 
-            // btnQuit
+            // lblBrandHint
             // 
-            this.btnQuit.ImageOptions.ImageToTextAlignment = DevExpress.XtraEditors.ImageAlignToText.LeftCenter;
-            this.btnQuit.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("btnQuit.ImageOptions.SvgImage")));
-            this.btnQuit.Location = new System.Drawing.Point(284, 214);
-            this.btnQuit.Margin = new System.Windows.Forms.Padding(4);
-            this.btnQuit.Name = "btnQuit";
-            this.btnQuit.Size = new System.Drawing.Size(107, 38);
-            this.btnQuit.StyleController = this.layoutControl1;
-            this.btnQuit.TabIndex = 17;
-            this.btnQuit.Text = "退出";
-            this.btnQuit.Click += new System.EventHandler(this.btnQuit_Click);
-            // 
-            // btnLogin
-            // 
-            this.btnLogin.ImageOptions.ImageToTextAlignment = DevExpress.XtraEditors.ImageAlignToText.LeftCenter;
-            this.btnLogin.ImageOptions.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("btnLogin.ImageOptions.SvgImage")));
-            this.btnLogin.Location = new System.Drawing.Point(175, 214);
-            this.btnLogin.Margin = new System.Windows.Forms.Padding(4);
-            this.btnLogin.Name = "btnLogin";
-            this.btnLogin.Size = new System.Drawing.Size(105, 38);
-            this.btnLogin.StyleController = this.layoutControl1;
-            this.btnLogin.TabIndex = 16;
-            this.btnLogin.Text = "登录";
-            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
-            // 
-            // Root
-            // 
-            this.Root.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.True;
-            this.Root.GroupBordersVisible = false;
-            this.Root.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] {
-            this.layoutUserCode,
-            this.layoutControlItem2,
-            this.layoutControlItem4,
-            this.layoutControlItem1,
-            this.layoutPassword,
-            this.emptySpaceItem1,
-            this.emptySpaceItem2});
-            this.Root.Name = "Root";
-            this.Root.Size = new System.Drawing.Size(403, 264);
-            this.Root.TextVisible = false;
-            // 
-            // layoutControlItem4
-            // 
-            this.layoutControlItem4.Control = this.btnLogin;
-            this.layoutControlItem4.Location = new System.Drawing.Point(163, 202);
-            this.layoutControlItem4.MaxSize = new System.Drawing.Size(109, 42);
-            this.layoutControlItem4.MinSize = new System.Drawing.Size(109, 42);
-            this.layoutControlItem4.Name = "layoutControlItem4";
-            this.layoutControlItem4.Size = new System.Drawing.Size(109, 42);
-            this.layoutControlItem4.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
-            this.layoutControlItem4.TextSize = new System.Drawing.Size(0, 0);
-            this.layoutControlItem4.TextVisible = false;
-            // 
-            // layoutControlItem1
-            // 
-            this.layoutControlItem1.Control = this.btnQuit;
-            this.layoutControlItem1.Location = new System.Drawing.Point(272, 202);
-            this.layoutControlItem1.MaxSize = new System.Drawing.Size(111, 42);
-            this.layoutControlItem1.MinSize = new System.Drawing.Size(111, 42);
-            this.layoutControlItem1.Name = "layoutControlItem1";
-            this.layoutControlItem1.Size = new System.Drawing.Size(111, 42);
-            this.layoutControlItem1.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
-            this.layoutControlItem1.TextSize = new System.Drawing.Size(0, 0);
-            this.layoutControlItem1.TextVisible = false;
-            // 
-            // emptySpaceItem1
-            // 
-            this.emptySpaceItem1.AllowHotTrack = false;
-            this.emptySpaceItem1.Location = new System.Drawing.Point(0, 202);
-            this.emptySpaceItem1.Name = "emptySpaceItem1";
-            this.emptySpaceItem1.Size = new System.Drawing.Size(163, 42);
-            this.emptySpaceItem1.TextSize = new System.Drawing.Size(0, 0);
-            // 
-            // emptySpaceItem2
-            // 
-            this.emptySpaceItem2.AllowHotTrack = false;
-            this.emptySpaceItem2.Location = new System.Drawing.Point(0, 188);
-            this.emptySpaceItem2.Name = "emptySpaceItem2";
-            this.emptySpaceItem2.Size = new System.Drawing.Size(383, 14);
-            this.emptySpaceItem2.TextSize = new System.Drawing.Size(0, 0);
+            this.lblBrandHint.Appearance.Options.UseTextOptions = true;
+            this.lblBrandHint.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.lblBrandHint.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            this.lblBrandHint.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            this.lblBrandHint.Location = new System.Drawing.Point(28, 230);
+            this.lblBrandHint.Name = "lblBrandHint";
+            this.lblBrandHint.Size = new System.Drawing.Size(244, 48);
+            this.lblBrandHint.TabIndex = 1;
+            this.lblBrandHint.Text = "周转箱 · 包装箱 · 即扫即打";
             // 
             // imgLogo
             // 
             this.imgLogo.EditValue = global::Scutum.Hmi.Properties.Resources.DecaLogo;
-            this.imgLogo.Location = new System.Drawing.Point(12, 12);
-            this.imgLogo.Margin = new System.Windows.Forms.Padding(4);
+            this.imgLogo.Location = new System.Drawing.Point(36, 120);
             this.imgLogo.Name = "imgLogo";
-            this.imgLogo.Properties.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(230)))), ((int)(((byte)(230)))));
-            this.imgLogo.Properties.Appearance.Options.UseBackColor = true;
+            this.imgLogo.Properties.AllowFocused = false;
             this.imgLogo.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            this.imgLogo.Properties.ReadOnly = true;
             this.imgLogo.Properties.ShowCameraMenuItem = DevExpress.XtraEditors.Controls.CameraMenuItemVisibility.Auto;
-            this.imgLogo.Size = new System.Drawing.Size(370, 98);
-            this.imgLogo.StyleController = this.layoutControl1;
-            this.imgLogo.TabIndex = 13;
+            this.imgLogo.Properties.ShowMenu = false;
+            this.imgLogo.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom;
+            this.imgLogo.Size = new System.Drawing.Size(228, 90);
+            this.imgLogo.TabIndex = 0;
+            this.imgLogo.TabStop = false;
+            // 
+            // panelForm
+            // 
+            this.panelForm.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            this.panelForm.Controls.Add(this.btnQuit);
+            this.panelForm.Controls.Add(this.btnLogin);
+            this.panelForm.Controls.Add(this.txtPassword);
+            this.panelForm.Controls.Add(this.txtUserCode);
+            this.panelForm.Controls.Add(this.lblFieldPassword);
+            this.panelForm.Controls.Add(this.lblFieldUser);
+            this.panelForm.Controls.Add(this.lblSubtitle);
+            this.panelForm.Controls.Add(this.lblTitle);
+            this.panelForm.Controls.Add(this.lblGreeting);
+            this.panelForm.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelForm.Location = new System.Drawing.Point(300, 0);
+            this.panelForm.Name = "panelForm";
+            this.panelForm.Size = new System.Drawing.Size(440, 460);
+            this.panelForm.TabIndex = 1;
+            // 
+            // btnQuit
+            // 
+            this.btnQuit.Location = new System.Drawing.Point(48, 392);
+            this.btnQuit.Name = "btnQuit";
+            this.btnQuit.Size = new System.Drawing.Size(344, 36);
+            this.btnQuit.TabIndex = 4;
+            this.btnQuit.Text = "暂时离开";
+            this.btnQuit.Click += new System.EventHandler(this.btnQuit_Click);
+            // 
+            // btnLogin
+            // 
+            this.btnLogin.Location = new System.Drawing.Point(48, 336);
+            this.btnLogin.Name = "btnLogin";
+            this.btnLogin.Size = new System.Drawing.Size(344, 48);
+            this.btnLogin.TabIndex = 3;
+            this.btnLogin.Text = "进入打印台  →";
+            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
             // 
             // txtPassword
             // 
             this.txtPassword.EnterMoveNextControl = true;
-            this.txtPassword.Location = new System.Drawing.Point(126, 157);
-            this.txtPassword.Margin = new System.Windows.Forms.Padding(6);
+            this.txtPassword.Location = new System.Drawing.Point(48, 272);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Properties.AutoHeight = false;
+            this.txtPassword.Properties.NullValuePrompt = "输入密码";
+            this.txtPassword.Properties.NullValuePromptShowForEmptyValue = true;
             this.txtPassword.Properties.UseSystemPasswordChar = true;
-            this.txtPassword.Size = new System.Drawing.Size(265, 39);
-            this.txtPassword.StyleController = this.layoutControl1;
-            this.txtPassword.TabIndex = 12;
+            this.txtPassword.Size = new System.Drawing.Size(344, 44);
+            this.txtPassword.TabIndex = 2;
             // 
             // txtUserCode
             // 
             this.txtUserCode.EnterMoveNextControl = true;
-            this.txtUserCode.Location = new System.Drawing.Point(126, 114);
-            this.txtUserCode.Margin = new System.Windows.Forms.Padding(6);
+            this.txtUserCode.Location = new System.Drawing.Point(48, 192);
             this.txtUserCode.Name = "txtUserCode";
             this.txtUserCode.Properties.AutoHeight = false;
-            this.txtUserCode.Size = new System.Drawing.Size(265, 39);
-            this.txtUserCode.StyleController = this.layoutControl1;
-            this.txtUserCode.TabIndex = 11;
+            this.txtUserCode.Properties.NullValuePrompt = "输入用户名";
+            this.txtUserCode.Properties.NullValuePromptShowForEmptyValue = true;
+            this.txtUserCode.Size = new System.Drawing.Size(344, 44);
+            this.txtUserCode.TabIndex = 1;
             // 
-            // layoutUserCode
+            // lblFieldPassword
             // 
-            this.layoutUserCode.Control = this.txtUserCode;
-            this.layoutUserCode.Location = new System.Drawing.Point(0, 102);
-            this.layoutUserCode.Name = "layoutUserCode";
-            this.layoutUserCode.Size = new System.Drawing.Size(383, 43);
-            this.layoutUserCode.Text = "用户名：";
-            this.layoutUserCode.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize;
-            this.layoutUserCode.TextSize = new System.Drawing.Size(109, 39);
-            this.layoutUserCode.TextToControlDistance = 5;
+            this.lblFieldPassword.Location = new System.Drawing.Point(48, 250);
+            this.lblFieldPassword.Name = "lblFieldPassword";
+            this.lblFieldPassword.Size = new System.Drawing.Size(24, 14);
+            this.lblFieldPassword.TabIndex = 8;
+            this.lblFieldPassword.Text = "密码";
             // 
-            // layoutControlItem2
+            // lblFieldUser
             // 
-            this.layoutControlItem2.Control = this.imgLogo;
-            this.layoutControlItem2.Location = new System.Drawing.Point(0, 0);
-            this.layoutControlItem2.MaxSize = new System.Drawing.Size(374, 102);
-            this.layoutControlItem2.MinSize = new System.Drawing.Size(374, 102);
-            this.layoutControlItem2.Name = "layoutControlItem2";
-            this.layoutControlItem2.Size = new System.Drawing.Size(383, 102);
-            this.layoutControlItem2.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
-            this.layoutControlItem2.TextSize = new System.Drawing.Size(0, 0);
-            this.layoutControlItem2.TextVisible = false;
+            this.lblFieldUser.Location = new System.Drawing.Point(48, 170);
+            this.lblFieldUser.Name = "lblFieldUser";
+            this.lblFieldUser.Size = new System.Drawing.Size(36, 14);
+            this.lblFieldUser.TabIndex = 7;
+            this.lblFieldUser.Text = "用户名";
             // 
-            // layoutPassword
+            // lblSubtitle
             // 
-            this.layoutPassword.Control = this.txtPassword;
-            this.layoutPassword.Location = new System.Drawing.Point(0, 145);
-            this.layoutPassword.Name = "layoutPassword";
-            this.layoutPassword.Size = new System.Drawing.Size(383, 43);
-            this.layoutPassword.Text = "密码：";
-            this.layoutPassword.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize;
-            this.layoutPassword.TextSize = new System.Drawing.Size(109, 39);
-            this.layoutPassword.TextToControlDistance = 5;
+            this.lblSubtitle.Appearance.Options.UseTextOptions = true;
+            this.lblSubtitle.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            this.lblSubtitle.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            this.lblSubtitle.Location = new System.Drawing.Point(48, 118);
+            this.lblSubtitle.Name = "lblSubtitle";
+            this.lblSubtitle.Size = new System.Drawing.Size(344, 36);
+            this.lblSubtitle.TabIndex = 6;
+            this.lblSubtitle.Text = "登录后即可设计模板、打印周转箱与包装箱标签";
+            // 
+            // lblTitle
+            // 
+            this.lblTitle.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            this.lblTitle.Location = new System.Drawing.Point(48, 72);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(344, 40);
+            this.lblTitle.TabIndex = 5;
+            this.lblTitle.Text = "欢迎回来";
+            // 
+            // lblGreeting
+            // 
+            this.lblGreeting.Location = new System.Drawing.Point(48, 48);
+            this.lblGreeting.Name = "lblGreeting";
+            this.lblGreeting.Size = new System.Drawing.Size(40, 14);
+            this.lblGreeting.TabIndex = 4;
+            this.lblGreeting.Text = "Label Print Station";
             // 
             // FormLogin
             // 
+            this.AcceptButton = this.btnLogin;
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(403, 264);
-            this.Controls.Add(this.layoutControl1);
+            this.ClientSize = new System.Drawing.Size(740, 460);
+            this.Controls.Add(this.panelForm);
+            this.Controls.Add(this.panelBrand);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.IconOptions.Image = ((System.Drawing.Image)(resources.GetObject("FormLogin.IconOptions.Image")));
-            this.Margin = new System.Windows.Forms.Padding(6);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "FormLogin";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "登录";
             this.Load += new System.EventHandler(this.FormLogin_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControl1)).EndInit();
-            this.layoutControl1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.Root)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem4)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItem1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItem2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.panelBrand)).EndInit();
+            this.panelBrand.ResumeLayout(false);
+            this.panelBrand.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.imgLogo.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.panelForm)).EndInit();
+            this.panelForm.ResumeLayout(false);
+            this.panelForm.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.txtPassword.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtUserCode.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutUserCode)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutPassword)).EndInit();
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private DevExpress.XtraLayout.LayoutControl layoutControl1;
-        private DevExpress.XtraLayout.LayoutControlGroup Root;
-        private DevExpress.XtraEditors.TextEdit txtPassword;
-        private DevExpress.XtraEditors.TextEdit txtUserCode;
-        private DevExpress.XtraLayout.LayoutControlItem layoutUserCode;
-        private DevExpress.XtraLayout.LayoutControlItem layoutPassword;
+        private DevExpress.XtraEditors.PanelControl panelBrand;
+        private DevExpress.XtraEditors.PanelControl panelForm;
         private DevExpress.XtraEditors.PictureEdit imgLogo;
-        private DevExpress.XtraLayout.LayoutControlItem layoutControlItem2;
-        private DevExpress.XtraEditors.SimpleButton btnQuit;
+        private DevExpress.XtraEditors.LabelControl lblBrandHint;
+        private DevExpress.XtraEditors.LabelControl lblGreeting;
+        private DevExpress.XtraEditors.LabelControl lblTitle;
+        private DevExpress.XtraEditors.LabelControl lblSubtitle;
+        private DevExpress.XtraEditors.LabelControl lblFieldUser;
+        private DevExpress.XtraEditors.LabelControl lblFieldPassword;
+        private DevExpress.XtraEditors.TextEdit txtUserCode;
+        private DevExpress.XtraEditors.TextEdit txtPassword;
         private DevExpress.XtraEditors.SimpleButton btnLogin;
-        private DevExpress.XtraLayout.LayoutControlItem layoutControlItem4;
-        private DevExpress.XtraLayout.LayoutControlItem layoutControlItem1;
-        private DevExpress.XtraLayout.EmptySpaceItem emptySpaceItem1;
-        private DevExpress.XtraLayout.EmptySpaceItem emptySpaceItem2;
+        private DevExpress.XtraEditors.SimpleButton btnQuit;
     }
 }
