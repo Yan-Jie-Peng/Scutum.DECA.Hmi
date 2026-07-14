@@ -31,7 +31,7 @@ namespace Scutum.Hmi.Api
         public string ProductCode { get; set; }
         public string ProductName { get; set; }
         public string ProductModelNo { get; set; }
-        public int CavityQty { get; set; }
+        public decimal CavityQty { get; set; }
         public string UnitName { get; set; }
         public decimal Qty { get; set; }
         public decimal CpltQty { get; set; }
