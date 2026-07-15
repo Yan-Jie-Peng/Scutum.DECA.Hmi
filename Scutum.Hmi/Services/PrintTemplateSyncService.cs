@@ -122,58 +122,6 @@ namespace Scutum.Hmi.Services
                 throw new InvalidOperationException(result.ExMsg ?? "上传模板失败");
         }
 
-        public static void EnsureCloudTemplatesSeeded()
-        {
-            var listResult = ApiClient.Post<QueryResult<PrintTemplateDto>>(
-                "api/Reporting/GetPrintTemplateList",
-                new QueryCondition(null, null, new QueryPager { PageIndex = 1, PageSize = 100 }));
-
-            if (!listResult.IsSuccess)
-                return;
-
-            var existing = listResult.Data?.Collection ?? new List<PrintTemplateDto>();
-            LabelReportHelper.SeedDefaultTemplatesIfEmpty();
-
-            foreach (var name in PrintTemplateCatalog.AllTemplateNames)
-            {
-                if (existing.Any(t => string.Equals(t.PrintTemplateName, name, StringComparison.OrdinalIgnoreCase)))
-                    continue;
-
-                var localPath = LabelTemplateStorage.GetTemplatePath(name);
-                if (!File.Exists(localPath))
-                    continue;
-
-                ApiClient.Post("api/Reporting/CreatePrintTemplate", new PrintTemplateDto
-                {
-                    PrintTemplateName = name,
-                    DataSourceName = PrintTemplateCatalog.DataSourceWorkOrder,
-                    Memo = "HMI seed",
-                });
-
-                listResult = ApiClient.Post<QueryResult<PrintTemplateDto>>(
-                    "api/Reporting/GetPrintTemplateList",
-                    new QueryCondition(
-                        new List<QueryFilter>
-                        {
-                            new QueryFilter
-                            {
-                                FieldName = "PrintTemplateName",
-                                FieldValues = new List<string> { name },
-                                Operator = QueryFilterOperator.Equals,
-                            },
-                        },
-                        null,
-                        new QueryPager { PageIndex = 1, PageSize = 1 }));
-
-                var created = listResult.Data?.Collection?.FirstOrDefault();
-                if (created == null)
-                    continue;
-
-                var bytes = File.ReadAllBytes(localPath);
-                ApiClient.PostBytes("api/Reporting/UpdateReportTemplateFile?id=" + created.PrintTemplateId, bytes);
-            }
-        }
-
         private static string ComputeMd5(byte[] data)
         {
             using (var md5 = MD5.Create())

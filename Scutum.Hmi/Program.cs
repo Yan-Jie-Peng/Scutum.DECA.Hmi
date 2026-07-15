@@ -19,7 +19,6 @@ namespace Scutum.Hmi
 
             try
             {
-                PrintTemplateSyncService.EnsureCloudTemplatesSeeded();
                 PrintTemplateSyncService.SyncAll();
             }
             catch (Exception ex)

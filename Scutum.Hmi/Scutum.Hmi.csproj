@@ -170,6 +170,7 @@
     <Compile Include="Services\ApiClient.cs" />
     <Compile Include="Services\FactoryModelService.cs" />
     <Compile Include="Services\MfgOrderService.cs" />
+    <Compile Include="Services\PrintTemplateService.cs" />
     <Compile Include="Services\PrintTemplateSyncService.cs" />
     <Compile Include="Services\TokenValidator.cs" />
     <Compile Include="Services\WorkOrderService.cs" />
