@@ -302,6 +302,18 @@ namespace Scutum.Hmi
                     GlobalArgs.UserName = user.UserName;
                     GlobalArgs.LoginDateTime = System.DateTime.Now;
                     TokenValidator.IsTokenValid(user.token);
+                    try
+                    {
+                        DataPermissionService.LoadForCurrentUser(user.UserId);
+                    }
+                    catch (System.Exception ex)
+                    {
+                        GlobalArgs.Token = "";
+                        DataPermissionService.Clear();
+                        MessageBox.Show("登录成功，但加载车间权限失败：" + ex.Message, "提醒",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
                     DialogResult = DialogResult.OK;
                 }
                 else

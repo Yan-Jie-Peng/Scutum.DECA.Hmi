@@ -7,6 +7,7 @@ using DevExpress.Utils;
 using DevExpress.Utils.Extensions;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
+using Scutum.Hmi.Services;
 
 namespace Scutum.Hmi
 {
@@ -29,6 +30,7 @@ namespace Scutum.Hmi
             InitializeComponent();
             ApplyShellBasics();
             Load += FormMain_Load;
+            FormClosed += FormMain_FormClosed;
         }
 
         private void FormMain_Load(object sender, EventArgs e)
@@ -36,6 +38,12 @@ namespace Scutum.Hmi
             RefreshWindowTitle();
             LayoutNavButtons();
             ShowHome();
+        }
+
+        private void FormMain_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            GlobalArgs.ClearSession();
+            DataPermissionService.Clear();
         }
 
         private void ApplyShellBasics()

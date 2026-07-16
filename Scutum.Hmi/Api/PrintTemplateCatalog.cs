@@ -3,11 +3,13 @@ using System.Collections.Generic;
 namespace Scutum.Hmi.Api
 {
     /// <summary>
-    /// HMI 六种标签模板名称（与云端 PrintTemplateName 一致）
+    /// 打印模板约定：数据源取值、常见模板名称（仅作兼容提示，列表改为动态加载）
     /// </summary>
     public static class PrintTemplateCatalog
     {
         public const string DataSourceWorkOrder = "WorkOrder";
+        public const string DataSourceMfgOrder = "MfgOrder";
+        public const string AttachmentSourceType = "PrintTemplate";
 
         public const string StandardPack = "标准产品包装箱";
         public const string DuplexContainer = "双联周转箱";

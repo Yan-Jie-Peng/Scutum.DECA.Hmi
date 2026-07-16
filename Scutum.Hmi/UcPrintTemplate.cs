@@ -1,11 +1,15 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
 using DevExpress.LookAndFeel;
 using DevExpress.Utils;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
+using DevExpress.XtraEditors.Repository;
+using DevExpress.XtraGrid.Columns;
+using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraLayout;
 using Scutum.Hmi.Api;
 using Scutum.Hmi.Services;
@@ -25,6 +29,23 @@ namespace Scutum.Hmi
         private static readonly Color TextLabel = Color.FromArgb(70, 76, 90);
         private static readonly Color GridAlt = Color.FromArgb(248, 249, 252);
         private static readonly Color GridHeader = Color.FromArgb(245, 246, 250);
+        private static readonly Color SecondaryBtnBg = Color.FromArgb(241, 243, 248);
+        private static readonly Color ActionEditBg = Color.FromArgb(236, 240, 247);
+        private static readonly Color ActionEditFg = Color.FromArgb(58, 76, 110);
+        private static readonly Color ActionEditHover = Color.FromArgb(214, 224, 240);
+        private static readonly Color ActionDesignBg = Color.FromArgb(255, 232, 236);
+        private static readonly Color ActionDesignHover = Color.FromArgb(255, 68, 84);
+        private static readonly Color ActionDeleteBg = Color.FromArgb(255, 240, 240);
+        private static readonly Color ActionDeleteFg = Color.FromArgb(214, 69, 69);
+        private static readonly Color ActionDeleteHover = Color.FromArgb(255, 214, 214);
+        private static readonly Color ActionExportBg = Color.FromArgb(232, 245, 240);
+        private static readonly Color ActionExportFg = Color.FromArgb(34, 140, 100);
+        private static readonly Color ActionExportHover = Color.FromArgb(200, 232, 218);
+        private static readonly Color ActionImportBg = Color.FromArgb(236, 242, 250);
+        private static readonly Color ActionImportFg = Color.FromArgb(48, 96, 160);
+        private static readonly Color ActionImportHover = Color.FromArgb(210, 224, 242);
+
+        private RepositoryItemButtonEdit _actionButtons;
 
         public UcPrintTemplate()
         {
@@ -51,6 +72,7 @@ namespace Scutum.Hmi
 
             StyleTextEdit(txtPrintTemplateName);
             StylePrimaryButton(btnSearch);
+            StyleSecondaryButton(btnAdd);
             StyleGrid();
         }
 
@@ -125,6 +147,29 @@ namespace Scutum.Hmi
             button.Cursor = Cursors.Hand;
         }
 
+        private void StyleSecondaryButton(SimpleButton button)
+        {
+            button.ImageOptions.Image = null;
+            button.LookAndFeel.UseDefaultLookAndFeel = false;
+            button.LookAndFeel.Style = LookAndFeelStyle.Flat;
+            button.ButtonStyle = BorderStyles.NoBorder;
+            button.Appearance.BackColor = SecondaryBtnBg;
+            button.Appearance.ForeColor = Accent;
+            button.Appearance.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
+            button.Appearance.Options.UseBackColor = true;
+            button.Appearance.Options.UseForeColor = true;
+            button.Appearance.Options.UseFont = true;
+            button.AppearanceHovered.BackColor = InputFocus;
+            button.AppearanceHovered.ForeColor = AccentHover;
+            button.AppearanceHovered.Options.UseBackColor = true;
+            button.AppearanceHovered.Options.UseForeColor = true;
+            button.AppearancePressed.BackColor = Color.FromArgb(255, 220, 224);
+            button.AppearancePressed.ForeColor = AccentPressed;
+            button.AppearancePressed.Options.UseBackColor = true;
+            button.AppearancePressed.Options.UseForeColor = true;
+            button.Cursor = Cursors.Hand;
+        }
+
         private void StyleGrid()
         {
             gridControl1.LookAndFeel.UseDefaultLookAndFeel = false;
@@ -136,8 +181,8 @@ namespace Scutum.Hmi
             gridView1.OptionsView.EnableAppearanceEvenRow = true;
             gridView1.OptionsView.ShowIndicator = false;
             gridView1.OptionsSelection.EnableAppearanceFocusedCell = false;
-            gridView1.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.None;
-            gridView1.RowHeight = 36;
+            gridView1.FocusRectStyle = DrawFocusRectStyle.None;
+            gridView1.RowHeight = 40;
 
             gridView1.Appearance.Row.Font = new Font("微软雅黑", 10F);
             gridView1.Appearance.Row.ForeColor = TextMain;
@@ -163,6 +208,24 @@ namespace Scutum.Hmi
             gridView1.Appearance.HeaderPanel.Options.UseBackColor = true;
             gridView1.Appearance.HeaderPanel.Options.UseForeColor = true;
             gridView1.Appearance.HeaderPanel.Options.UseFont = true;
+
+            gridView1.MouseMove -= GridView1_MouseMove;
+            gridView1.MouseMove += GridView1_MouseMove;
+            gridView1.MouseLeave -= GridView1_MouseLeave;
+            gridView1.MouseLeave += GridView1_MouseLeave;
+        }
+
+        private void GridView1_MouseMove(object sender, MouseEventArgs e)
+        {
+            var hit = gridView1.CalcHitInfo(e.Location);
+            gridControl1.Cursor = hit.InRowCell && hit.Column?.FieldName == "Actions"
+                ? Cursors.Hand
+                : Cursors.Default;
+        }
+
+        private void GridView1_MouseLeave(object sender, EventArgs e)
+        {
+            gridControl1.Cursor = Cursors.Default;
         }
 
         private void UcPrintTemplate_Load(object sender, EventArgs e)
@@ -171,25 +234,241 @@ namespace Scutum.Hmi
             SearchTemplates();
         }
 
-        private void btnSearch_Click(object sender, EventArgs e)
+        private void btnSearch_Click(object sender, EventArgs e) => SearchTemplates();
+
+        private void btnAdd_Click(object sender, EventArgs e)
         {
-            SearchTemplates();
+            using (var form = new FormPrintTemplateEdit())
+            {
+                if (form.ShowDialog(FindForm()) == DialogResult.OK)
+                    SearchTemplates();
+            }
         }
 
         private void SetupGridColumns()
         {
             gridView1.Columns.Clear();
-            gridView1.OptionsBehavior.Editable = false;
+            gridView1.OptionsBehavior.Editable = true;
+            gridView1.OptionsBehavior.ReadOnly = false;
 
             gridView1.Columns.AddVisible(nameof(PrintTemplateDto.PrintTemplateName), "模板名称");
             gridView1.Columns.AddVisible(nameof(PrintTemplateDto.DataSourceName), "数据源");
             gridView1.Columns.AddVisible(nameof(PrintTemplateDto.FileName), "模板路径");
             gridView1.Columns.AddVisible(nameof(PrintTemplateDto.Memo), "备注");
 
-            foreach (DevExpress.XtraGrid.Columns.GridColumn col in gridView1.Columns)
+            _actionButtons = new RepositoryItemButtonEdit();
+            _actionButtons.TextEditStyle = TextEditStyles.HideTextEditor;
+            _actionButtons.ButtonsStyle = BorderStyles.NoBorder;
+            _actionButtons.LookAndFeel.UseDefaultLookAndFeel = false;
+            _actionButtons.LookAndFeel.Style = LookAndFeelStyle.Flat;
+            _actionButtons.Buttons.Clear();
+            _actionButtons.Buttons.Add(CreateActionButton("编辑", "Edit", ActionEditBg, ActionEditFg, ActionEditHover, ActionEditFg));
+            _actionButtons.Buttons.Add(CreateActionButton("设计", "Design", ActionDesignBg, Accent, ActionDesignHover, Color.White));
+            _actionButtons.Buttons.Add(CreateActionButton("导出", "Export", ActionExportBg, ActionExportFg, ActionExportHover, ActionExportFg));
+            _actionButtons.Buttons.Add(CreateActionButton("导入", "Import", ActionImportBg, ActionImportFg, ActionImportHover, ActionImportFg));
+            _actionButtons.Buttons.Add(CreateActionButton("删除", "Delete", ActionDeleteBg, ActionDeleteFg, ActionDeleteHover, ActionDeleteFg));
+            _actionButtons.ButtonClick += ActionButtons_ButtonClick;
+            gridControl1.RepositoryItems.Add(_actionButtons);
+
+            var actionCol = gridView1.Columns.AddVisible("Actions", "操作");
+            actionCol.UnboundType = DevExpress.Data.UnboundColumnType.Object;
+            actionCol.ColumnEdit = _actionButtons;
+            actionCol.Width = 340;
+            actionCol.MinWidth = 340;
+            actionCol.OptionsColumn.FixedWidth = true;
+            actionCol.OptionsColumn.AllowEdit = true;
+            actionCol.OptionsColumn.AllowFocus = true;
+            actionCol.AppearanceCell.TextOptions.HAlignment = HorzAlignment.Center;
+            actionCol.AppearanceCell.Options.UseTextOptions = true;
+
+            foreach (GridColumn col in gridView1.Columns)
             {
                 col.AppearanceHeader.TextOptions.HAlignment = HorzAlignment.Center;
                 col.AppearanceHeader.Options.UseTextOptions = true;
+                if (col.FieldName != "Actions")
+                    col.OptionsColumn.AllowEdit = false;
+            }
+        }
+
+        private static EditorButton CreateActionButton(
+            string caption,
+            string tag,
+            Color backColor,
+            Color foreColor,
+            Color hoverBackColor,
+            Color hoverForeColor)
+        {
+            var button = new EditorButton(ButtonPredefines.Glyph)
+            {
+                Caption = caption,
+                Tag = tag,
+                Width = 56,
+                Enabled = true,
+            };
+
+            button.Appearance.BackColor = backColor;
+            button.Appearance.ForeColor = foreColor;
+            button.Appearance.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
+            button.Appearance.Options.UseBackColor = true;
+            button.Appearance.Options.UseForeColor = true;
+            button.Appearance.Options.UseFont = true;
+
+            button.AppearanceHovered.BackColor = hoverBackColor;
+            button.AppearanceHovered.ForeColor = hoverForeColor;
+            button.AppearanceHovered.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
+            button.AppearanceHovered.Options.UseBackColor = true;
+            button.AppearanceHovered.Options.UseForeColor = true;
+            button.AppearanceHovered.Options.UseFont = true;
+
+            button.AppearancePressed.BackColor = hoverBackColor;
+            button.AppearancePressed.ForeColor = hoverForeColor;
+            button.AppearancePressed.Options.UseBackColor = true;
+            button.AppearancePressed.Options.UseForeColor = true;
+
+            return button;
+        }
+
+        private void ActionButtons_ButtonClick(object sender, ButtonPressedEventArgs e)
+        {
+            var row = gridView1.GetFocusedRow() as PrintTemplateDto;
+            if (row == null)
+                return;
+
+            var tag = e.Button.Tag as string;
+            if (tag == "Edit")
+                EditTemplate(row);
+            else if (tag == "Delete")
+                DeleteTemplate(row);
+            else if (tag == "Design")
+                DesignTemplate(row);
+            else if (tag == "Export")
+                ExportTemplate(row);
+            else if (tag == "Import")
+                ImportTemplate(row);
+        }
+
+        private void EditTemplate(PrintTemplateDto row)
+        {
+            using (var form = new FormPrintTemplateEdit(row))
+            {
+                if (form.ShowDialog(FindForm()) == DialogResult.OK)
+                    SearchTemplates();
+            }
+        }
+
+        private void DeleteTemplate(PrintTemplateDto row)
+        {
+            var confirm = FormYouthfulMsg.Confirm(
+                this,
+                "确定删除打印模板「" + row.PrintTemplateName + "」吗？\n删了之后就找不回来啦。",
+                "删除模板",
+                "删除",
+                "再想想");
+            if (confirm != DialogResult.Yes)
+                return;
+
+            try
+            {
+                PrintTemplateService.Delete(row.PrintTemplateId);
+                SearchTemplates();
+            }
+            catch (Exception ex)
+            {
+                FormYouthfulMsg.Warn(this, ex.Message, "删除失败");
+            }
+        }
+
+        private void DesignTemplate(PrintTemplateDto row)
+        {
+            using (var form = new FormPrintTemplateDesigner(row))
+            {
+                form.ShowDialog(FindForm());
+                SearchTemplates();
+            }
+        }
+
+        private void ExportTemplate(PrintTemplateDto row)
+        {
+            try
+            {
+                var detail = PrintTemplateService.GetById(row.PrintTemplateId);
+                if (detail?.TemplateFile == null || detail.TemplateFile.Length == 0)
+                {
+                    FormYouthfulMsg.Warn(this, "模板「" + row.PrintTemplateName + "」尚未设计保存，无法导出。", "导出失败");
+                    return;
+                }
+
+                var safeName = string.Join("_", (row.PrintTemplateName ?? "模板").Split(Path.GetInvalidFileNameChars()));
+                using (var dialog = new SaveFileDialog())
+                {
+                    dialog.Title = "导出标签设计文件";
+                    dialog.Filter = "DevExpress 报表 (*.repx)|*.repx";
+                    dialog.FileName = safeName + LabelTemplateStorage.TemplateExtension;
+                    dialog.InitialDirectory = LabelTemplateStorage.TemplatesDirectory;
+                    if (dialog.ShowDialog(FindForm()) != DialogResult.OK)
+                        return;
+
+                    File.WriteAllBytes(dialog.FileName, detail.TemplateFile);
+                    FormYouthfulMsg.Success(this, "已导出到：\n" + dialog.FileName, "导出完成");
+                }
+            }
+            catch (Exception ex)
+            {
+                FormYouthfulMsg.Warn(this, ex.Message, "导出失败");
+            }
+        }
+
+        private void ImportTemplate(PrintTemplateDto row)
+        {
+            using (var dialog = new OpenFileDialog())
+            {
+                dialog.Title = "导入标签设计文件";
+                dialog.Filter = "DevExpress 报表 (*.repx)|*.repx";
+                dialog.InitialDirectory = LabelTemplateStorage.TemplatesDirectory;
+                if (dialog.ShowDialog(FindForm()) != DialogResult.OK)
+                    return;
+
+                var confirm = FormYouthfulMsg.Confirm(
+                    this,
+                    "确定将「" + Path.GetFileName(dialog.FileName) + "」导入到模板「"
+                    + row.PrintTemplateName + "」吗？\n导入后会覆盖该模板当前的设计文件。",
+                    "导入模板",
+                    "导入",
+                    "再想想");
+                if (confirm != DialogResult.Yes)
+                    return;
+
+                try
+                {
+                    var bytes = File.ReadAllBytes(dialog.FileName);
+                    if (bytes.Length == 0)
+                    {
+                        FormYouthfulMsg.Warn(this, "所选文件为空，无法导入。", "导入失败");
+                        return;
+                    }
+
+                    PrintTemplateService.SaveTemplateFile(row.PrintTemplateId, bytes);
+
+                    // 同步覆盖本地云端缓存，避免打印仍用旧文件
+                    try
+                    {
+                        var localPath = LabelTemplateStorage.GetCloudTemplatePath(
+                            row.PrintTemplateId,
+                            row.PrintTemplateName);
+                        File.WriteAllBytes(localPath, bytes);
+                    }
+                    catch
+                    {
+                        // 本地缓存失败不影响云端导入结果
+                    }
+
+                    SearchTemplates();
+                    FormYouthfulMsg.Success(this, "标签文件已导入到「" + row.PrintTemplateName + "」。", "导入完成");
+                }
+                catch (Exception ex)
+                {
+                    FormYouthfulMsg.Warn(this, ex.Message, "导入失败");
+                }
             }
         }
 

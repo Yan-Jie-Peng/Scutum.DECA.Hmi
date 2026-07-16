@@ -68,6 +68,10 @@ namespace Scutum.Hmi.Services
                     Operator = QueryFilterOperator.Equals,
                 });
             }
+            else
+            {
+                AddAllowedAreaFilter(filters);
+            }
 
             AddContainsFilter(filters, "WorkCenterName", workCenterName);
             AddContainsFilter(filters, "MfgOrderNo", mfgOrderNo);
@@ -101,6 +105,40 @@ namespace Scutum.Hmi.Services
                 FieldName = fieldName,
                 FieldValues = new List<string> { value.Trim() },
                 Operator = QueryFilterOperator.Contains,
+            });
+        }
+
+        private static void AddAllowedAreaFilter(List<QueryFilter> filters)
+        {
+            if (!DataPermissionService.IsLoaded)
+            {
+                // 权限未加载时不放开全部数据
+                filters.Add(new QueryFilter
+                {
+                    FieldName = "AreaId",
+                    FieldValues = new List<string> { "0" },
+                    Operator = QueryFilterOperator.Equals,
+                });
+                return;
+            }
+
+            var allowed = DataPermissionService.AllowedAreaIds;
+            if (allowed == null || allowed.Count == 0)
+            {
+                filters.Add(new QueryFilter
+                {
+                    FieldName = "AreaId",
+                    FieldValues = new List<string> { "0" },
+                    Operator = QueryFilterOperator.Equals,
+                });
+                return;
+            }
+
+            filters.Add(new QueryFilter
+            {
+                FieldName = "AreaId",
+                FieldValues = allowed.Select(id => id.ToString()).ToList(),
+                Operator = QueryFilterOperator.Or,
             });
         }
     }

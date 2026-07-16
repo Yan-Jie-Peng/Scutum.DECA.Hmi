@@ -6,6 +6,12 @@ namespace Scutum.Hmi
 {
     internal class GlobalArgs
     {
+        // Debug 下 App.Development.config 会覆盖 App.config；会话字段以内存为准，避免空值盖住登录结果
+        private static string _token;
+        private static string _userId;
+        private static string _userCode;
+        private static string _userName;
+
         public static string Host
         {
             get
@@ -19,21 +25,35 @@ namespace Scutum.Hmi
         {
             get
             {
-                return AppConfiguration.Get("Token");
+                return !string.IsNullOrEmpty(_token) ? _token : AppConfiguration.Get("Token");
             }
-            set { SetToCfg("Token", value); }
+            set
+            {
+                _token = value ?? "";
+                SetToCfg("Token", _token);
+            }
         }
 
         public static string UserID
         {
-            get { return AppConfiguration.Get("UserID"); }
-            set { SetToCfg("UserID", value); UserId = value; }
+            get { return UserId; }
+            set { UserId = value; }
         }
 
         public static string UserId
         {
-            get { return AppConfiguration.Get("UserId") ?? AppConfiguration.Get("UserID"); }
-            set { SetToCfg("UserId", value); SetToCfg("UserID", value); }
+            get
+            {
+                if (!string.IsNullOrEmpty(_userId))
+                    return _userId;
+                return FirstNonEmpty(AppConfiguration.Get("UserId"), AppConfiguration.Get("UserID"));
+            }
+            set
+            {
+                _userId = value ?? "";
+                SetToCfg("UserId", _userId);
+                SetToCfg("UserID", _userId);
+            }
         }
 
         public static DateTime TokenExpireAt
@@ -52,22 +72,28 @@ namespace Scutum.Hmi
         {
             get
             {
-                return AppConfiguration.Get("UserCode");
+                return !string.IsNullOrEmpty(_userCode) ? _userCode : AppConfiguration.Get("UserCode");
             }
-            set { SetToCfg("UserCode", value); }
+            set
+            {
+                _userCode = value ?? "";
+                SetToCfg("UserCode", _userCode);
+            }
         }
 
         public static string UserName
         {
             get
             {
-                return AppConfiguration.Get("UserName");
+                return !string.IsNullOrEmpty(_userName) ? _userName : AppConfiguration.Get("UserName");
             }
-            set 
+            set
             {
-                SetToCfg("UserName", value);
+                _userName = value ?? "";
+                SetToCfg("UserName", _userName);
             }
         }
+
         private static DateTime _LoginDateTime = DateTime.Now;
         public static DateTime LoginDateTime
         {
@@ -75,7 +101,32 @@ namespace Scutum.Hmi
             set { _LoginDateTime = value; }
         }
 
-        private static void SetToCfg(string key,string value)
+        /// <summary>退出程序时清除登录会话，下次需重新输入账号密码。</summary>
+        public static void ClearSession()
+        {
+            _token = "";
+            _userId = "";
+            _userCode = "";
+            _userName = "";
+            SetToCfg("Token", "");
+            SetToCfg("UserId", "");
+            SetToCfg("UserID", "");
+            SetToCfg("UserCode", "");
+            SetToCfg("UserName", "");
+            SetToCfg("TokenExpireAt", "");
+        }
+
+        private static string FirstNonEmpty(params string[] values)
+        {
+            foreach (var v in values)
+            {
+                if (!string.IsNullOrWhiteSpace(v))
+                    return v;
+            }
+            return "";
+        }
+
+        private static void SetToCfg(string key, string value)
         {
             var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
             var settings = config.AppSettings.Settings;
@@ -86,6 +137,5 @@ namespace Scutum.Hmi
             config.Save(ConfigurationSaveMode.Modified);
             ConfigurationManager.RefreshSection("appSettings");
         }
-
     }
 }

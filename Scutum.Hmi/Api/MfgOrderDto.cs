@@ -24,6 +24,16 @@ namespace Scutum.Hmi.Api
         public string MfgOrderNo { get; set; }
         public int MfgOrderStatus { get; set; }
         public DateTime MfgOrderDate { get; set; }
+
+        /// <summary>
+        /// 兼容旧包装箱模板表达式 [WorkOrderDate]（与 MfgOrderDate 同步）。
+        /// </summary>
+        public DateTime WorkOrderDate
+        {
+            get => MfgOrderDate;
+            set => MfgOrderDate = value;
+        }
+
         public int ProductId { get; set; }
         public string ProductCode { get; set; }
         public string ProductName { get; set; }
@@ -31,6 +41,11 @@ namespace Scutum.Hmi.Api
         public string ProductUnitName { get; set; }
         public decimal Qty { get; set; }
         public decimal CpltQty { get; set; }
+
+        /// <summary>
+        /// 每箱数量（打印参数，供标签模板绑定）。
+        /// </summary>
+        public decimal QtyPerBox { get; set; }
         public DateTime PlanStartAt { get; set; }
         public DateTime PlanEndAt { get; set; }
         public string Memo { get; set; }

@@ -19,24 +19,33 @@ namespace Scutum.Hmi
 
             try
             {
-                PrintTemplateSyncService.SyncAll();
+                Application.Run(new FormMain());
             }
-            catch (Exception ex)
+            finally
             {
-                MessageBox.Show(
-                    "模板同步失败，将尝试使用本地缓存。\n" + ex.Message,
-                    "Scutum HMI",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
+                // 异常退出等路径也清掉会话，避免下次自动登录
+                GlobalArgs.ClearSession();
+                DataPermissionService.Clear();
             }
-
-            Application.Run(new FormMain());
         }
 
         private static bool EnsureAuthenticated()
         {
             if (TokenValidator.IsTokenValid(GlobalArgs.Token))
-                return true;
+            {
+                try
+                {
+                    DataPermissionService.LoadForCurrentUser();
+                    return true;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("加载用户车间权限失败：" + ex.Message + "\n请重新登录。", "提醒",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    GlobalArgs.Token = "";
+                    DataPermissionService.Clear();
+                }
+            }
 
             using (var login = new FormLogin())
             {

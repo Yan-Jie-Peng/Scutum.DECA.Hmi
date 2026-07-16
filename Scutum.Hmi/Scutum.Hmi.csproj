@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -140,6 +140,7 @@
     <Compile Include="Api\MfgOrderDto.cs" />
     <Compile Include="Api\PrintTemplateCatalog.cs" />
     <Compile Include="Api\PrintTemplateDto.cs" />
+    <Compile Include="Api\RoleDataRightDto.cs" />
     <Compile Include="Api\UserLoginDto.cs" />
     <Compile Include="Api\WorkOrderDto.cs" />
     <Compile Include="AppConfiguration.cs" />
@@ -154,6 +155,8 @@
     <Compile Include="LabelLookupHelper.cs" />
     <Compile Include="LabelPrintPageHelper.cs" />
     <Compile Include="LabelTemplateStorage.cs" />
+    <Compile Include="LabelTemplatePreferenceStore.cs" />
+    <Compile Include="QtyPerBoxPreferenceStore.cs" />
     <Compile Include="Md5Helper.cs" />
     <Compile Include="OrderStatusCatalog.cs" />
     <Compile Include="QueryResult.cs" />
@@ -167,7 +170,17 @@
     <Compile Include="FormLogin.Designer.cs">
       <DependentUpon>FormLogin.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormPrintTemplateEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormPrintTemplateDesigner.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormYouthfulMsg.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Services\ApiClient.cs" />
+    <Compile Include="Services\DataPermissionService.cs" />
     <Compile Include="Services\FactoryModelService.cs" />
     <Compile Include="Services\MfgOrderService.cs" />
     <Compile Include="Services\PrintTemplateService.cs" />

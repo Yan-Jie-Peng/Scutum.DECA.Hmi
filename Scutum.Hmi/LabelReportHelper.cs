@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using DevExpress.XtraReports.UI;
-using Newtonsoft.Json;
 using Scutum.Hmi.Api;
 using Scutum.Hmi.Services;
 
@@ -17,7 +15,7 @@ namespace Scutum.Hmi
         public const int DefaultPageWidthTenthsMm = 1000;
         public const int DefaultPageHeightTenthsMm = 600;
 
-        public static XtraReport CreateNewReport()
+        public static XtraReport CreateNewReport(string dataSourceName = null)
         {
             var report = new XtraReport
             {
@@ -26,19 +24,30 @@ namespace Scutum.Hmi
                 PageHeight = DefaultPageHeightTenthsMm,
                 Margins = new System.Drawing.Printing.Margins(0, 0, 0, 0),
             };
-            BindDesignTimeDataSource(report);
+            BindDesignTimeDataSource(report, dataSourceName);
             return report;
         }
 
-        public static void BindDesignTimeDataSource(XtraReport report)
+        public static void BindDesignTimeDataSource(XtraReport report, string dataSourceName = null)
         {
             if (report == null)
                 throw new ArgumentNullException(nameof(report));
-            report.DataSource = CreateDesignSampleData();
+
+            if (IsMfgOrderDataSource(dataSourceName))
+                report.DataSource = CreateMfgOrderSampleData();
+            else
+                report.DataSource = CreateWorkOrderSampleData();
+
             report.DataMember = string.Empty;
         }
 
-        public static IList<WorkOrderDto> CreateDesignSampleData()
+        public static bool IsMfgOrderDataSource(string dataSourceName)
+        {
+            return string.Equals(dataSourceName, PrintTemplateCatalog.DataSourceMfgOrder, StringComparison.OrdinalIgnoreCase)
+                   || string.Equals(dataSourceName, nameof(MfgOrderDto), StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static IList<WorkOrderDto> CreateWorkOrderSampleData()
         {
             return new List<WorkOrderDto>
             {
@@ -51,12 +60,40 @@ namespace Scutum.Hmi
                     ProductName = "示例产品",
                     ProductModelNo = "MODEL-SAMPLE",
                     Qty = 100,
+                    CpltQty = 0,
+                    QtyPerBox = 50,
                     CavityQty = 2,
                     Memo = "备注示例",
                     OpUserName = "操作员",
                 }
             };
         }
+
+        public static IList<MfgOrderDto> CreateMfgOrderSampleData()
+        {
+            return new List<MfgOrderDto>
+            {
+                new MfgOrderDto
+                {
+                    MfgOrderDate = DateTime.Today,
+                    ProdOrderNo = "SO-SAMPLE-001",
+                    MfgOrderNo = "MO-SAMPLE-001",
+                    ProductCode = "P-SAMPLE",
+                    ProductName = "示例产品",
+                    ProductModelNo = "MODEL-SAMPLE",
+                    Qty = 100,
+                    CpltQty = 0,
+                    QtyPerBox = 50,
+                    Memo = "备注示例",
+                }
+            };
+        }
+
+        /// <summary>兼容旧调用，默认 WorkOrder 示例数据。</summary>
+        public static IList<WorkOrderDto> CreateDesignSampleData() => CreateWorkOrderSampleData();
+
+        public static void BindDesignTimeDataSource(XtraReport report) =>
+            BindDesignTimeDataSource(report, PrintTemplateCatalog.DataSourceWorkOrder);
 
         public static XtraReport LoadFromFile(string filePath)
         {
@@ -92,30 +129,52 @@ namespace Scutum.Hmi
             if (LabelTemplateStorage.GetTemplateFiles().Count > 0)
                 return;
 
-            ExportTemplate(new RptStandardContainer(), PrintTemplateCatalog.StandardPack);
-            ExportTemplate(new RptDuplexContainer(), PrintTemplateCatalog.DuplexContainer);
-            ExportTemplate(new RptSimpleContainer(), PrintTemplateCatalog.SimpleContainer);
-            ExportTemplate(new RptMwContainer(), PrintTemplateCatalog.MwPack);
-            ExportTemplate(new RptSimpleOldContainer(), PrintTemplateCatalog.SimpleOldContainer);
-            ExportTemplate(new RptSimple2Container(), PrintTemplateCatalog.Simple2Container);
+            ExportTemplate(new RptStandardContainer(), PrintTemplateCatalog.StandardPack, PrintTemplateCatalog.DataSourceMfgOrder);
+            ExportTemplate(new RptDuplexContainer(), PrintTemplateCatalog.DuplexContainer, PrintTemplateCatalog.DataSourceWorkOrder);
+            ExportTemplate(new RptSimpleContainer(), PrintTemplateCatalog.SimpleContainer, PrintTemplateCatalog.DataSourceWorkOrder);
+            ExportTemplate(new RptMwContainer(), PrintTemplateCatalog.MwPack, PrintTemplateCatalog.DataSourceMfgOrder);
+            ExportTemplate(new RptSimpleOldContainer(), PrintTemplateCatalog.SimpleOldContainer, PrintTemplateCatalog.DataSourceWorkOrder);
+            ExportTemplate(new RptSimple2Container(), PrintTemplateCatalog.Simple2Container, PrintTemplateCatalog.DataSourceWorkOrder);
         }
 
-        private static void ExportTemplate(XtraReport source, string name)
+        private static void ExportTemplate(XtraReport source, string name, string dataSourceName = null)
         {
             var path = LabelTemplateStorage.GetTemplatePath(name);
             if (File.Exists(path))
                 return;
 
-            BindDesignTimeDataSource(source);
+            BindDesignTimeDataSource(source, dataSourceName);
             source.SaveLayout(path);
         }
 
-        public static XtraReport LoadForPrint(string templateName, IList<WorkOrderDto> data)
+        public static XtraReport LoadForPrint(int printTemplateId, IList<WorkOrderDto> data)
         {
-            var path = PrintTemplateSyncService.GetLocalPath(templateName);
+            return LoadForPrintInternal(printTemplateId, data ?? new List<WorkOrderDto>());
+        }
+
+        public static XtraReport LoadForPrint(int printTemplateId, IList<MfgOrderDto> data)
+        {
+            return LoadForPrintInternal(printTemplateId, data ?? new List<MfgOrderDto>());
+        }
+
+        /// <summary>
+        /// 打印前仅通过接口获取模板设计文件（Attachment），不读本地缓存。
+        /// </summary>
+        private static XtraReport LoadForPrintInternal(int printTemplateId, object data)
+        {
+            if (printTemplateId <= 0)
+                throw new ArgumentException("无效的打印模板。", nameof(printTemplateId));
+
+            var detail = PrintTemplateService.GetById(printTemplateId);
+            if (detail?.TemplateFile == null || detail.TemplateFile.Length == 0)
+                throw new InvalidOperationException(
+                    "模板「" + (detail?.PrintTemplateName ?? printTemplateId.ToString()) + "」尚未设计保存，请先在打印模板中设计。");
+
             var report = new XtraReport();
-            report.LoadLayout(path);
-            report.DataSource = data ?? new List<WorkOrderDto>();
+            using (var ms = new MemoryStream(detail.TemplateFile))
+                report.LoadLayout(ms);
+
+            report.DataSource = data;
             report.DataMember = string.Empty;
             report.RequestParameters = false;
             report.ShowPrintMarginsWarning = false;

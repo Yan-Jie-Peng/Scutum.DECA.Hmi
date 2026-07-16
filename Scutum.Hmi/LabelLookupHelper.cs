@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using DevExpress.XtraEditors;
 using Scutum.Hmi.Api;
 
@@ -37,9 +38,44 @@ namespace Scutum.Hmi
         public static void BindTemplateLookUp(LookUpEdit lookUp, IReadOnlyList<string> templateNames)
         {
             lookUp.Properties.DataSource = templateNames;
+            lookUp.Properties.DisplayMember = string.Empty;
+            lookUp.Properties.ValueMember = string.Empty;
             lookUp.Properties.NullText = string.Empty;
-            if (templateNames.Count > 0)
+            lookUp.Properties.Columns.Clear();
+            if (templateNames != null && templateNames.Count > 0)
                 lookUp.EditValue = templateNames[0];
+            else
+                lookUp.EditValue = null;
+        }
+
+        public static void BindTemplateLookUp(
+            LookUpEdit lookUp,
+            IList<PrintTemplateDto> templates,
+            int? preferredTemplateId = null)
+        {
+            var list = templates ?? new List<PrintTemplateDto>();
+            lookUp.Properties.DataSource = list;
+            lookUp.Properties.DisplayMember = nameof(PrintTemplateDto.PrintTemplateName);
+            lookUp.Properties.ValueMember = nameof(PrintTemplateDto.PrintTemplateId);
+            lookUp.Properties.NullText = string.Empty;
+            lookUp.Properties.Columns.Clear();
+            lookUp.Properties.Columns.Add(new DevExpress.XtraEditors.Controls.LookUpColumnInfo(
+                nameof(PrintTemplateDto.PrintTemplateName), "模板"));
+
+            if (list.Count == 0)
+            {
+                lookUp.EditValue = null;
+                return;
+            }
+
+            if (preferredTemplateId.HasValue
+                && list.Any(t => t.PrintTemplateId == preferredTemplateId.Value))
+            {
+                lookUp.EditValue = preferredTemplateId.Value;
+                return;
+            }
+
+            lookUp.EditValue = list[0].PrintTemplateId;
         }
     }
 }

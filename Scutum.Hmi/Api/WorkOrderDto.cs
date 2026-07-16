@@ -36,6 +36,11 @@ namespace Scutum.Hmi.Api
         public string UnitName { get; set; }
         public decimal Qty { get; set; }
         public decimal CpltQty { get; set; }
+
+        /// <summary>
+        /// 每箱数量（打印参数，供标签模板绑定）。
+        /// </summary>
+        public decimal QtyPerBox { get; set; }
         public decimal UnReviewedCpltQty { get; set; }
         public decimal ReviewedCpltQty { get; set; }
         public decimal CpltBadQty { get; set; }

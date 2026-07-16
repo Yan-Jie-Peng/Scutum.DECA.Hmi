@@ -56,15 +56,12 @@ namespace Scutum.Hmi.Services
             return Post<object>(apiPath, body);
         }
 
+        /// <summary>
+        /// 按 JSON Base64 发送 byte[]，对应后端 [FromBody] byte[]（Newtonsoft）。
+        /// </summary>
         public static ExecResult<object> PostBytes(string apiPath, byte[] data)
         {
-            return Send<object>(() =>
-            {
-                var request = CreateRequest(HttpMethod.Post, apiPath);
-                request.Content = new ByteArrayContent(data ?? new byte[0]);
-                request.Content.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
-                return Client.SendAsync(request).Result;
-            });
+            return Post(apiPath, data ?? new byte[0]);
         }
 
         private static HttpRequestMessage CreateRequest(HttpMethod method, string apiPath)
@@ -75,6 +72,12 @@ namespace Scutum.Hmi.Services
             var request = new HttpRequestMessage(method, url);
             if (!string.IsNullOrEmpty(GlobalArgs.Token))
                 request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", GlobalArgs.Token);
+
+            // 与 Web 端一致：带上当前用户可访问的 Area，后端列表接口会据此过滤
+            var areaHeader = DataPermissionService.AreaHeaderValue;
+            if (!string.IsNullOrEmpty(areaHeader))
+                request.Headers.TryAddWithoutValidation("Area", areaHeader);
+
             return request;
         }
 
@@ -123,6 +126,7 @@ namespace Scutum.Hmi.Services
             try
             {
                 GlobalArgs.Token = "";
+                DataPermissionService.Clear();
                 using (var login = new FormLogin())
                 {
                     if (login.ShowDialog() != System.Windows.Forms.DialogResult.OK)

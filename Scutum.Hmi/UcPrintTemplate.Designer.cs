@@ -1,4 +1,4 @@
-﻿namespace Scutum.Hmi
+namespace Scutum.Hmi
 {
     partial class UcPrintTemplate
     {
@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.layoutControl1 = new DevExpress.XtraLayout.LayoutControl();
+            this.btnAdd = new DevExpress.XtraEditors.SimpleButton();
             this.btnSearch = new DevExpress.XtraEditors.SimpleButton();
             this.txtPrintTemplateName = new DevExpress.XtraEditors.TextEdit();
             this.gridControl1 = new DevExpress.XtraGrid.GridControl();
@@ -37,6 +38,7 @@
             this.layoutGroupFilter = new DevExpress.XtraLayout.LayoutControlGroup();
             this.itemFilterName = new DevExpress.XtraLayout.LayoutControlItem();
             this.emptySpaceItemFilter = new DevExpress.XtraLayout.EmptySpaceItem();
+            this.itemFilterAdd = new DevExpress.XtraLayout.LayoutControlItem();
             this.itemFilterSearch = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutGroupGrid = new DevExpress.XtraLayout.LayoutControlGroup();
             this.itemGrid = new DevExpress.XtraLayout.LayoutControlItem();
@@ -49,6 +51,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.layoutGroupFilter)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemFilterName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItemFilter)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.itemFilterAdd)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemFilterSearch)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutGroupGrid)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemGrid)).BeginInit();
@@ -56,6 +59,7 @@
             // 
             // layoutControl1
             // 
+            this.layoutControl1.Controls.Add(this.btnAdd);
             this.layoutControl1.Controls.Add(this.btnSearch);
             this.layoutControl1.Controls.Add(this.txtPrintTemplateName);
             this.layoutControl1.Controls.Add(this.gridControl1);
@@ -66,6 +70,16 @@
             this.layoutControl1.Size = new System.Drawing.Size(1196, 764);
             this.layoutControl1.TabIndex = 0;
             this.layoutControl1.Text = "layoutControl1";
+            // 
+            // btnAdd
+            // 
+            this.btnAdd.Location = new System.Drawing.Point(972, 45);
+            this.btnAdd.Name = "btnAdd";
+            this.btnAdd.Size = new System.Drawing.Size(92, 28);
+            this.btnAdd.StyleController = this.layoutControl1;
+            this.btnAdd.TabIndex = 23;
+            this.btnAdd.Text = "添加";
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // btnSearch
             // 
@@ -119,6 +133,7 @@
             this.layoutGroupFilter.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] {
             this.itemFilterName,
             this.emptySpaceItemFilter,
+            this.itemFilterAdd,
             this.itemFilterSearch});
             this.layoutGroupFilter.Location = new System.Drawing.Point(0, 0);
             this.layoutGroupFilter.Name = "layoutGroupFilter";
@@ -142,13 +157,25 @@
             this.emptySpaceItemFilter.AllowHotTrack = false;
             this.emptySpaceItemFilter.Location = new System.Drawing.Point(340, 0);
             this.emptySpaceItemFilter.Name = "emptySpaceItemFilter";
-            this.emptySpaceItemFilter.Size = new System.Drawing.Size(704, 32);
+            this.emptySpaceItemFilter.Size = new System.Drawing.Size(608, 32);
             this.emptySpaceItemFilter.TextSize = new System.Drawing.Size(0, 0);
+            // 
+            // itemFilterAdd
+            // 
+            this.itemFilterAdd.Control = this.btnAdd;
+            this.itemFilterAdd.Location = new System.Drawing.Point(948, 0);
+            this.itemFilterAdd.MaxSize = new System.Drawing.Size(92, 32);
+            this.itemFilterAdd.MinSize = new System.Drawing.Size(92, 32);
+            this.itemFilterAdd.Name = "itemFilterAdd";
+            this.itemFilterAdd.Size = new System.Drawing.Size(92, 32);
+            this.itemFilterAdd.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
+            this.itemFilterAdd.TextSize = new System.Drawing.Size(0, 0);
+            this.itemFilterAdd.TextVisible = false;
             // 
             // itemFilterSearch
             // 
             this.itemFilterSearch.Control = this.btnSearch;
-            this.itemFilterSearch.Location = new System.Drawing.Point(1044, 0);
+            this.itemFilterSearch.Location = new System.Drawing.Point(1040, 0);
             this.itemFilterSearch.MaxSize = new System.Drawing.Size(92, 32);
             this.itemFilterSearch.MinSize = new System.Drawing.Size(92, 32);
             this.itemFilterSearch.Name = "itemFilterSearch";
@@ -193,6 +220,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.layoutGroupFilter)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemFilterName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItemFilter)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.itemFilterAdd)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemFilterSearch)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutGroupGrid)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemGrid)).EndInit();
@@ -214,5 +242,7 @@
         private DevExpress.XtraLayout.LayoutControlItem itemFilterName;
         private DevExpress.XtraEditors.SimpleButton btnSearch;
         private DevExpress.XtraLayout.LayoutControlItem itemFilterSearch;
+        private DevExpress.XtraEditors.SimpleButton btnAdd;
+        private DevExpress.XtraLayout.LayoutControlItem itemFilterAdd;
     }
 }

@@ -44,6 +44,7 @@
             this.btnPrint = new DevExpress.XtraEditors.SimpleButton();
             this.btnPreview = new DevExpress.XtraEditors.SimpleButton();
             this.txtRptQty = new DevExpress.XtraEditors.TextEdit();
+            this.txtQtyPerBox = new DevExpress.XtraEditors.TextEdit();
             this.txtQty1 = new DevExpress.XtraEditors.TextEdit();
             this.txtCpltQty = new DevExpress.XtraEditors.TextEdit();
             this.txtWoNo = new DevExpress.XtraEditors.TextEdit();
@@ -73,6 +74,7 @@
             this.layoutControlItem5 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem9 = new DevExpress.XtraLayout.LayoutControlItem();
             this.lblLabelTemplate = new DevExpress.XtraLayout.LayoutControlItem();
+            this.itemQtyPerBox = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem6 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem7 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem8 = new DevExpress.XtraLayout.LayoutControlItem();
@@ -89,11 +91,12 @@
             ((System.ComponentModel.ISupportInitialize)(this.dtDate.Properties.CalendarTimeProperties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtDate.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtRptQty.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtQtyPerBox.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtQty1.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCpltQty.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtWoNo.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtInvCode.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtProductName.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtInvCode.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtPrintProdOrderNo.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlGroup1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutGroupFilter)).BeginInit();
@@ -118,6 +121,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem5)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem9)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblLabelTemplate)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.itemQtyPerBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem6)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem7)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem8)).BeginInit();
@@ -140,6 +144,7 @@
             this.layoutControl1.Controls.Add(this.btnPrint);
             this.layoutControl1.Controls.Add(this.btnPreview);
             this.layoutControl1.Controls.Add(this.txtRptQty);
+            this.layoutControl1.Controls.Add(this.txtQtyPerBox);
             this.layoutControl1.Controls.Add(this.txtQty1);
             this.layoutControl1.Controls.Add(this.txtCpltQty);
             this.layoutControl1.Controls.Add(this.txtWoNo);
@@ -295,12 +300,21 @@
             // 
             // txtRptQty
             // 
-            this.txtRptQty.Location = new System.Drawing.Point(927, 386);
+            this.txtRptQty.Location = new System.Drawing.Point(927, 422);
             this.txtRptQty.Name = "txtRptQty";
             this.txtRptQty.Properties.EditFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             this.txtRptQty.Size = new System.Drawing.Size(233, 28);
             this.txtRptQty.StyleController = this.layoutControl1;
             this.txtRptQty.TabIndex = 9;
+            // 
+            // txtQtyPerBox
+            // 
+            this.txtQtyPerBox.Location = new System.Drawing.Point(927, 386);
+            this.txtQtyPerBox.Name = "txtQtyPerBox";
+            this.txtQtyPerBox.Properties.EditFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            this.txtQtyPerBox.Size = new System.Drawing.Size(233, 28);
+            this.txtQtyPerBox.StyleController = this.layoutControl1;
+            this.txtQtyPerBox.TabIndex = 24;
             // 
             // txtQty1
             // 
@@ -521,6 +535,7 @@
             this.itemPrintCpltQty,
             this.layoutControlItem9,
             this.lblLabelTemplate,
+            this.itemQtyPerBox,
             this.layoutControlItem6,
             this.layoutControlItem7,
             this.layoutControlItem8,
@@ -645,10 +660,24 @@
             this.lblLabelTemplate.TextSize = new System.Drawing.Size(72, 21);
             this.lblLabelTemplate.TextToControlDistance = 4;
             // 
+            // itemQtyPerBox
+            // 
+            this.itemQtyPerBox.Control = this.txtQtyPerBox;
+            this.itemQtyPerBox.Location = new System.Drawing.Point(0, 288);
+            this.itemQtyPerBox.MaxSize = new System.Drawing.Size(0, 36);
+            this.itemQtyPerBox.MinSize = new System.Drawing.Size(120, 36);
+            this.itemQtyPerBox.Name = "itemQtyPerBox";
+            this.itemQtyPerBox.Size = new System.Drawing.Size(236, 36);
+            this.itemQtyPerBox.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
+            this.itemQtyPerBox.Text = "每箱数量";
+            this.itemQtyPerBox.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize;
+            this.itemQtyPerBox.TextSize = new System.Drawing.Size(72, 21);
+            this.itemQtyPerBox.TextToControlDistance = 4;
+            // 
             // layoutControlItem6
             // 
             this.layoutControlItem6.Control = this.txtRptQty;
-            this.layoutControlItem6.Location = new System.Drawing.Point(0, 288);
+            this.layoutControlItem6.Location = new System.Drawing.Point(0, 324);
             this.layoutControlItem6.MaxSize = new System.Drawing.Size(0, 36);
             this.layoutControlItem6.MinSize = new System.Drawing.Size(120, 36);
             this.layoutControlItem6.Name = "layoutControlItem6";
@@ -662,7 +691,7 @@
             // layoutControlItem7
             // 
             this.layoutControlItem7.Control = this.btnPreview;
-            this.layoutControlItem7.Location = new System.Drawing.Point(0, 324);
+            this.layoutControlItem7.Location = new System.Drawing.Point(0, 360);
             this.layoutControlItem7.MaxSize = new System.Drawing.Size(0, 44);
             this.layoutControlItem7.MinSize = new System.Drawing.Size(100, 44);
             this.layoutControlItem7.Name = "layoutControlItem7";
@@ -674,7 +703,7 @@
             // layoutControlItem8
             // 
             this.layoutControlItem8.Control = this.btnPrint;
-            this.layoutControlItem8.Location = new System.Drawing.Point(118, 324);
+            this.layoutControlItem8.Location = new System.Drawing.Point(118, 360);
             this.layoutControlItem8.MaxSize = new System.Drawing.Size(0, 44);
             this.layoutControlItem8.MinSize = new System.Drawing.Size(100, 44);
             this.layoutControlItem8.Name = "layoutControlItem8";
@@ -686,9 +715,9 @@
             // emptySpaceItemPrint
             // 
             this.emptySpaceItemPrint.AllowHotTrack = false;
-            this.emptySpaceItemPrint.Location = new System.Drawing.Point(0, 368);
+            this.emptySpaceItemPrint.Location = new System.Drawing.Point(0, 404);
             this.emptySpaceItemPrint.Name = "emptySpaceItemPrint";
-            this.emptySpaceItemPrint.Size = new System.Drawing.Size(236, 243);
+            this.emptySpaceItemPrint.Size = new System.Drawing.Size(236, 207);
             this.emptySpaceItemPrint.TextSize = new System.Drawing.Size(0, 0);
             // 
             // UcPackage
@@ -711,6 +740,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dtDate.Properties.CalendarTimeProperties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtDate.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtRptQty.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtQtyPerBox.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtQty1.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCpltQty.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtWoNo.Properties)).EndInit();
@@ -740,6 +770,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem5)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem9)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblLabelTemplate)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.itemQtyPerBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem6)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem7)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem8)).EndInit();
@@ -768,6 +799,8 @@
         private DevExpress.XtraEditors.SimpleButton btnPrint;
         private DevExpress.XtraEditors.SimpleButton btnPreview;
         private DevExpress.XtraEditors.TextEdit txtRptQty;
+        private DevExpress.XtraEditors.TextEdit txtQtyPerBox;
+        private DevExpress.XtraLayout.LayoutControlItem itemQtyPerBox;
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItem6;
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItem7;
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItem8;

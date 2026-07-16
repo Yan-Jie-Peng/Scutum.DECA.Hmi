@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Drawing.Printing;
 using System.Linq;
@@ -94,6 +94,7 @@ namespace Scutum.Hmi
             StyleTextEdit(txtProductName);
             StyleTextEdit(txtQty1);
             StyleTextEdit(txtCpltQty);
+            StyleTextEdit(txtQtyPerBox);
             StyleTextEdit(txtRptQty);
 
             StylePrimaryButton(btnSearch);
@@ -301,7 +302,19 @@ namespace Scutum.Hmi
             dtDate.DateTime = DateTime.Now;
             txtRptQty.Text = "1";
 
-            LabelLookupHelper.BindTemplateLookUp(cbxLabelTemplate, PrintTemplateCatalog.PackageTemplateNames);
+            try
+            {
+                var templates = PrintTemplateService.GetByDataSource(PrintTemplateCatalog.DataSourceMfgOrder);
+                LabelLookupHelper.BindTemplateLookUp(
+                    cbxLabelTemplate,
+                    templates,
+                    LabelTemplatePreferenceStore.GetLastPackageTemplateId());
+            }
+            catch (Exception ex)
+            {
+                XtraMessageBox.Show(this, ex.Message, "加载打印模板", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                LabelLookupHelper.BindTemplateLookUp(cbxLabelTemplate, new System.Collections.Generic.List<PrintTemplateDto>());
+            }
 
             try
             {
@@ -317,6 +330,8 @@ namespace Scutum.Hmi
             gridView1.FocusedRowChanged += gridView1_FocusedRowChanged;
             gridView1.CustomColumnDisplayText += gridView1_CustomColumnDisplayText;
             cbxLabelTemplate.EditValueChanged += cbxLabelTemplate_EditValueChanged;
+            txtQtyPerBox.Leave += txtQtyPerBox_Leave;
+            txtInvCode.Leave += txtInvCode_Leave;
             UpdatePagerUi();
             SearchMfgOrders(resetPage: true);
             UpdateTemplateFieldVisibility();
@@ -491,6 +506,7 @@ namespace Scutum.Hmi
             if (_loadingRow)
                 return;
 
+            SaveQtyPerBoxToCache();
             if (gridView1.GetFocusedRow() is MfgOrderDto mo)
                 ApplyMfgOrder(mo);
         }
@@ -507,6 +523,7 @@ namespace Scutum.Hmi
                 txtQty1.Text = mo.Qty.ToString("G29");
                 txtCpltQty.Text = mo.CpltQty.ToString("G29");
                 dtDate.DateTime = mo.MfgOrderDate == default ? DateTime.Now : mo.MfgOrderDate;
+                ApplyQtyPerBoxFromCache(mo.ProductCode);
             }
             finally
             {
@@ -514,13 +531,51 @@ namespace Scutum.Hmi
             }
         }
 
-        private void cbxLabelTemplate_EditValueChanged(object sender, EventArgs e) =>
+        private void ApplyQtyPerBoxFromCache(string productCode)
+        {
+            if (QtyPerBoxPreferenceStore.TryGet(productCode, out var qtyPerBox))
+                txtQtyPerBox.Text = qtyPerBox.ToString("G29");
+            else
+                txtQtyPerBox.Text = string.Empty;
+        }
+
+        private void SaveQtyPerBoxToCache()
+        {
+            QtyPerBoxPreferenceStore.SetFromText(txtInvCode.Text, txtQtyPerBox.Text);
+        }
+
+        private void txtQtyPerBox_Leave(object sender, EventArgs e) => SaveQtyPerBoxToCache();
+
+        private void txtInvCode_Leave(object sender, EventArgs e) =>
+            ApplyQtyPerBoxFromCache(txtInvCode.Text);
+
+        private void cbxLabelTemplate_EditValueChanged(object sender, EventArgs e)
+        {
+            if (TryGetSelectedTemplateId(out int templateId))
+                LabelTemplatePreferenceStore.SetLastPackageTemplateId(templateId);
             UpdateTemplateFieldVisibility();
+        }
+
+        private bool TryGetSelectedTemplateId(out int templateId)
+        {
+            templateId = 0;
+            if (cbxLabelTemplate.EditValue == null)
+                return false;
+            try
+            {
+                templateId = Convert.ToInt32(cbxLabelTemplate.EditValue);
+                return templateId > 0;
+            }
+            catch
+            {
+                return false;
+            }
+        }
 
         private void UpdateTemplateFieldVisibility()
         {
             var isMwPack = string.Equals(
-                cbxLabelTemplate.EditValue as string,
+                cbxLabelTemplate.Text,
                 PrintTemplateCatalog.MwPack,
                 StringComparison.OrdinalIgnoreCase);
             layoutControlItem3.Visibility = isMwPack
@@ -528,44 +583,72 @@ namespace Scutum.Hmi
                 : DevExpress.XtraLayout.Utils.LayoutVisibility.Always;
         }
 
-        private void btnPreview_Click(object sender, EventArgs e)
-        {
-
-        }
+        private void btnPreview_Click(object sender, EventArgs e) => PreviewReport();
 
         private void btnPrint_Click(object sender, EventArgs e) => PrintReport();
 
+        private void PreviewReport()
+        {
+            try
+            {
+                var report = BuildReport();
+                if (report == null) return;
+                report.CreateDocument();
+                using (var tool = new ReportPrintTool(report))
+                    tool.ShowRibbonPreviewDialog();
+            }
+            catch (Exception ex)
+            {
+                FormYouthfulMsg.Warn(this, ex.Message, "预览失败");
+            }
+        }
+
         private void PrintReport()
         {
-            var report = BuildReport();
-            if (report == null) return;
-            report.CreateDocument();
-            using (var printDialog = new PrintDialog())
+            try
             {
-                printDialog.UseEXDialog = true;
-                if (printDialog.ShowDialog(FindForm()) != DialogResult.OK) return;
-                report.PrintingSystem.PageSettings.PrinterName = printDialog.PrinterSettings.PrinterName;
-                report.Print();
+                var report = BuildReport();
+                if (report == null) return;
+                report.CreateDocument();
+                using (var printDialog = new PrintDialog())
+                {
+                    printDialog.UseEXDialog = true;
+                    if (printDialog.ShowDialog(FindForm()) != DialogResult.OK) return;
+                    report.PrintingSystem.PageSettings.PrinterName = printDialog.PrinterSettings.PrinterName;
+                    report.Print();
+                }
+            }
+            catch (Exception ex)
+            {
+                FormYouthfulMsg.Warn(this, ex.Message, "打印失败");
             }
         }
 
         private XtraReport BuildReport()
         {
-            if (!LabelPrintPageHelper.TryGetSelectedTemplate(this, cbxLabelTemplate.EditValue, out string templateName))
+            if (!LabelPrintPageHelper.TryGetSelectedTemplate(this, cbxLabelTemplate.EditValue, out int printTemplateId))
                 return null;
             if (!LabelPrintPageHelper.TryGetLabelCount(this, txtRptQty.Text, out int labelCount))
                 return null;
 
-            var dto = LabelPrintPageHelper.BuildPackageWorkOrder(
+            var dto = LabelPrintPageHelper.BuildPackageMfgOrder(
                 txtPrintProdOrderNo.Text,
                 txtWoNo.Text,
                 txtInvCode.Text,
                 txtProductName.Text,
                 txtQty1.Text,
                 txtCpltQty.Text,
+                txtQtyPerBox.Text,
                 dtDate.DateTime);
 
-            return LabelPrintPageHelper.LoadPrintReport(templateName, dto, labelCount);
+            if (gridView1.GetFocusedRow() is MfgOrderDto selected)
+            {
+                dto.ProductModelNo = selected.ProductModelNo;
+                dto.Memo = selected.Memo;
+            }
+
+            SaveQtyPerBoxToCache();
+            return LabelPrintPageHelper.LoadPrintReport(printTemplateId, dto, labelCount);
         }
 
         private int? GetSelectedAreaId()
