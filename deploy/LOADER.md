@@ -17,7 +17,7 @@ D:\ScutumHmi\
 
 用户数据（标签模板等）仍在 `%LocalAppData%\Scutum.Hmi\`，更新不会覆盖。
 
-## 更新服务器（192.168.76.121:10086）
+## 更新服务器（192.168.76.113:10086）
 
 IIS / Nginx 静态站点，目录示例：
 
@@ -55,4 +55,4 @@ Release 编译完成后会自动：
 
 ## 配置
 
-修改 `Scutum.Hmi.Loader.exe.config` 中的 `UpdateServerBaseUrl` 可更换服务器地址。
+修改 `Scutum.Hmi.Loader.exe.config` 中的 `UpdateServerBaseUrl` 可更换服务器地址，默认已改为 `http://192.168.76.113:10086/`。
