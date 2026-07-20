@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Scutum.Hmi.Api
 {
@@ -15,5 +16,10 @@ namespace Scutum.Hmi.Api
         public byte[] TemplateFile { get; set; }
         public DateTime? UploadDateTime { get; set; }
         public string Memo { get; set; }
+
+        /// <summary>
+        /// 模板自定义字段
+        /// </summary>
+        public List<TemplateCustomFieldDto> TemplateCustomField { get; set; } = new List<TemplateCustomFieldDto>();
     }
 }

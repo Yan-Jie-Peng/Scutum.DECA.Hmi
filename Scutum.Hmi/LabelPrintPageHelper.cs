@@ -43,7 +43,6 @@ namespace Scutum.Hmi
             string productName,
             string qtyText,
             string cpltQtyText,
-            string qtyPerBoxText,
             DateTime? workOrderDate)
         {
             var dto = new WorkOrderDto
@@ -53,14 +52,13 @@ namespace Scutum.Hmi
                 ProductCode = productCode?.Trim() ?? string.Empty,
                 ProductName = productName?.Trim() ?? string.Empty,
                 WorkOrderDate = workOrderDate?.Date ?? DateTime.Today,
+                CurrentUserName = GlobalArgs.UserName ?? string.Empty,
             };
 
             if (decimal.TryParse(qtyText?.Trim(), out var qty))
                 dto.Qty = qty;
             if (decimal.TryParse(cpltQtyText?.Trim(), out var cpltQty))
                 dto.CpltQty = cpltQty;
-            if (decimal.TryParse(qtyPerBoxText?.Trim(), out var qtyPerBox))
-                dto.QtyPerBox = qtyPerBox;
 
             return dto;
         }
@@ -72,7 +70,6 @@ namespace Scutum.Hmi
             string productName,
             string qtyText,
             string cpltQtyText,
-            string qtyPerBoxText,
             DateTime? mfgOrderDate)
         {
             var dto = new MfgOrderDto
@@ -82,14 +79,13 @@ namespace Scutum.Hmi
                 ProductCode = productCode?.Trim() ?? string.Empty,
                 ProductName = productName?.Trim() ?? string.Empty,
                 MfgOrderDate = mfgOrderDate?.Date ?? DateTime.Today,
+                CurrentUserName = GlobalArgs.UserName ?? string.Empty,
             };
 
             if (decimal.TryParse(qtyText?.Trim(), out var qty))
                 dto.Qty = qty;
             if (decimal.TryParse(cpltQtyText?.Trim(), out var cpltQty))
                 dto.CpltQty = cpltQty;
-            if (decimal.TryParse(qtyPerBoxText?.Trim(), out var qtyPerBox))
-                dto.QtyPerBox = qtyPerBox;
 
             return dto;
         }
@@ -121,28 +117,30 @@ namespace Scutum.Hmi
             return dto;
         }
 
-        public static XtraReport LoadPrintReport(int printTemplateId, WorkOrderDto workOrder, int labelCount)
+        public static XtraReport LoadPrintReport(
+            int printTemplateId,
+            WorkOrderDto workOrder,
+            int labelCount,
+            IList<LabelCustomFieldPrintValue> customFields = null)
         {
             if (workOrder == null)
                 return null;
 
-            var data = new List<WorkOrderDto>();
-            for (int i = 0; i < labelCount; i++)
-                data.Add(workOrder);
-
-            return LabelReportHelper.LoadForPrint(printTemplateId, data);
+            var table = LabelCustomFieldPrintHelper.BuildPrintTable(workOrder, customFields, labelCount);
+            return LabelReportHelper.LoadForPrint(printTemplateId, table);
         }
 
-        public static XtraReport LoadPrintReport(int printTemplateId, MfgOrderDto mfgOrder, int labelCount)
+        public static XtraReport LoadPrintReport(
+            int printTemplateId,
+            MfgOrderDto mfgOrder,
+            int labelCount,
+            IList<LabelCustomFieldPrintValue> customFields = null)
         {
             if (mfgOrder == null)
                 return null;
 
-            var data = new List<MfgOrderDto>();
-            for (int i = 0; i < labelCount; i++)
-                data.Add(mfgOrder);
-
-            return LabelReportHelper.LoadForPrint(printTemplateId, data);
+            var table = LabelCustomFieldPrintHelper.BuildPrintTable(mfgOrder, customFields, labelCount);
+            return LabelReportHelper.LoadForPrint(printTemplateId, table);
         }
     }
 }

@@ -180,6 +180,7 @@ namespace Scutum.Hmi
             gridView1.OptionsView.ColumnAutoWidth = true;
             gridView1.OptionsView.EnableAppearanceEvenRow = true;
             gridView1.OptionsView.ShowIndicator = false;
+            gridView1.OptionsDetail.EnableMasterViewMode = false;
             gridView1.OptionsSelection.EnableAppearanceFocusedCell = false;
             gridView1.FocusRectStyle = DrawFocusRectStyle.None;
             gridView1.RowHeight = 40;

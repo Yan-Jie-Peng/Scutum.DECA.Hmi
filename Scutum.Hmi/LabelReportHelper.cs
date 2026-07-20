@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.IO;
 using DevExpress.XtraReports.UI;
 using Scutum.Hmi.Api;
@@ -61,7 +62,7 @@ namespace Scutum.Hmi
                     ProductModelNo = "MODEL-SAMPLE",
                     Qty = 100,
                     CpltQty = 0,
-                    QtyPerBox = 50,
+                    CurrentUserName = "当前用户",
                     CavityQty = 2,
                     Memo = "备注示例",
                     OpUserName = "操作员",
@@ -83,7 +84,7 @@ namespace Scutum.Hmi
                     ProductModelNo = "MODEL-SAMPLE",
                     Qty = 100,
                     CpltQty = 0,
-                    QtyPerBox = 50,
+                    CurrentUserName = "当前用户",
                     Memo = "备注示例",
                 }
             };
@@ -155,6 +156,11 @@ namespace Scutum.Hmi
         public static XtraReport LoadForPrint(int printTemplateId, IList<MfgOrderDto> data)
         {
             return LoadForPrintInternal(printTemplateId, data ?? new List<MfgOrderDto>());
+        }
+
+        public static XtraReport LoadForPrint(int printTemplateId, DataTable data)
+        {
+            return LoadForPrintInternal(printTemplateId, data ?? new DataTable());
         }
 
         /// <summary>

@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Printing;
 using System.Linq;
@@ -7,8 +8,10 @@ using DevExpress.LookAndFeel;
 using DevExpress.Utils;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
+using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Base;
+using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraLayout;
 using DevExpress.XtraReports.UI;
 using Scutum.Hmi.Api;
@@ -58,6 +61,10 @@ namespace Scutum.Hmi
         private bool _loadingRow;
         private int _pageIndex = 1;
         private int _pageCount;
+        private GridControl _gridCustomFields;
+        private GridView _viewCustomFields;
+        private BindingList<LabelCustomFieldPrintValue> _customFields;
+        private LayoutControlItem _itemCustomFields;
 
         public UcContainer()
         {
@@ -96,7 +103,6 @@ namespace Scutum.Hmi
             StyleTextEdit(txtProductName);
             StyleTextEdit(txtQty1);
             StyleTextEdit(txtCpltQty);
-            StyleTextEdit(txtQtyPerBox);
             StyleTextEdit(txtRptQty);
 
             StylePrimaryButton(btnSearch);
@@ -329,19 +335,52 @@ namespace Scutum.Hmi
             }
 
             SetupGridColumns();
+            SetupCustomFieldsUi();
             gridView1.FocusedRowChanged += gridView1_FocusedRowChanged;
             gridView1.CustomColumnDisplayText += gridView1_CustomColumnDisplayText;
             cbxLabelTemplate.EditValueChanged += cbxLabelTemplate_EditValueChanged;
-            txtQtyPerBox.Leave += txtQtyPerBox_Leave;
-            txtInvCode.Leave += txtInvCode_Leave;
             UpdatePagerUi();
             SearchWorkOrders(resetPage: true);
+            ReloadCustomFieldsFromSelectedTemplate();
+        }
+
+        private void SetupCustomFieldsUi()
+        {
+            _customFields = LabelCustomFieldPrintHelper.CreateBindingList();
+            _gridCustomFields = new GridControl();
+            _viewCustomFields = new GridView(_gridCustomFields);
+            LabelCustomFieldPrintHelper.SetupGrid(_gridCustomFields, _viewCustomFields, _customFields);
+            _itemCustomFields = LabelCustomFieldPrintHelper.AttachToPrintGroup(
+                layoutControl1,
+                layoutGroupPrint,
+                lblLabelTemplate,
+                _gridCustomFields);
         }
 
         private void cbxLabelTemplate_EditValueChanged(object sender, EventArgs e)
         {
             if (TryGetSelectedTemplateId(out int templateId))
                 LabelTemplatePreferenceStore.SetLastContainerTemplateId(templateId);
+            ReloadCustomFieldsFromSelectedTemplate();
+        }
+
+        private void ReloadCustomFieldsFromSelectedTemplate()
+        {
+            try
+            {
+                int? templateId = null;
+                if (TryGetSelectedTemplateId(out int id))
+                    templateId = id;
+
+                LabelCustomFieldPrintHelper.ReloadFromTemplate(_customFields, templateId);
+                LabelCustomFieldPrintHelper.ApplyVisibility(_itemCustomFields, _customFields, _viewCustomFields);
+            }
+            catch (Exception ex)
+            {
+                _customFields?.Clear();
+                LabelCustomFieldPrintHelper.ApplyVisibility(_itemCustomFields, _customFields, _viewCustomFields);
+                XtraMessageBox.Show(this, ex.Message, "加载自定义字段", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private bool TryGetSelectedTemplateId(out int templateId)
@@ -531,7 +570,6 @@ namespace Scutum.Hmi
             if (_loadingRow)
                 return;
 
-            SaveQtyPerBoxToCache();
             if (gridView1.GetFocusedRow() is WorkOrderDto wo)
                 ApplyWorkOrder(wo);
         }
@@ -548,31 +586,12 @@ namespace Scutum.Hmi
                 txtQty1.Text = wo.Qty.ToString("G29");
                 txtCpltQty.Text = wo.CpltQty.ToString("G29");
                 dtDate.DateTime = wo.WorkOrderDate == default ? DateTime.Now : wo.WorkOrderDate;
-                ApplyQtyPerBoxFromCache(wo.ProductCode);
             }
             finally
             {
                 _loadingRow = false;
             }
         }
-
-        private void ApplyQtyPerBoxFromCache(string productCode)
-        {
-            if (QtyPerBoxPreferenceStore.TryGet(productCode, out var qtyPerBox))
-                txtQtyPerBox.Text = qtyPerBox.ToString("G29");
-            else
-                txtQtyPerBox.Text = string.Empty;
-        }
-
-        private void SaveQtyPerBoxToCache()
-        {
-            QtyPerBoxPreferenceStore.SetFromText(txtInvCode.Text, txtQtyPerBox.Text);
-        }
-
-        private void txtQtyPerBox_Leave(object sender, EventArgs e) => SaveQtyPerBoxToCache();
-
-        private void txtInvCode_Leave(object sender, EventArgs e) =>
-            ApplyQtyPerBoxFromCache(txtInvCode.Text);
 
         private void btnPreview_Click(object sender, EventArgs e) => PreviewReport();
 
@@ -629,7 +648,6 @@ namespace Scutum.Hmi
                 txtProductName.Text,
                 txtQty1.Text,
                 txtCpltQty.Text,
-                txtQtyPerBox.Text,
                 dtDate.DateTime);
 
             if (gridView1.GetFocusedRow() is WorkOrderDto selected)
@@ -640,8 +658,11 @@ namespace Scutum.Hmi
                 dto.CavityQty = selected.CavityQty;
             }
 
-            SaveQtyPerBoxToCache();
-            return LabelPrintPageHelper.LoadPrintReport(printTemplateId, dto, labelCount);
+            return LabelPrintPageHelper.LoadPrintReport(
+                printTemplateId,
+                dto,
+                labelCount,
+                LabelCustomFieldPrintHelper.CollectValues(_viewCustomFields, _customFields));
         }
 
         private int? GetSelectedAreaId()
