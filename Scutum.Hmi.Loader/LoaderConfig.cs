@@ -6,7 +6,7 @@ namespace Scutum.Hmi.Loader
     internal static class LoaderConfig
     {
         public static string UpdateServerBaseUrl =>
-            NormalizeBaseUrl(GetSetting("UpdateServerBaseUrl", "http://192.168.76.121:10086/"));
+            NormalizeBaseUrl(GetSetting("UpdateServerBaseUrl", "http://192.168.76.113:10086/"));
 
         public static string ManifestRelativePath =>
             GetSetting("ManifestRelativePath", "hmi/latest.json").TrimStart('/');
@@ -38,7 +38,7 @@ namespace Scutum.Hmi.Loader
         private static string NormalizeBaseUrl(string url)
         {
             if (string.IsNullOrWhiteSpace(url))
-                return "http://192.168.76.121:10086/";
+                return "http://192.168.76.113:10086/";
             return url.EndsWith("/", StringComparison.Ordinal) ? url : url + "/";
         }
     }
