@@ -107,6 +107,7 @@
     <Compile Include="Api\MfgOrderDto.cs" />
     <Compile Include="Api\PrintTemplateCatalog.cs" />
     <Compile Include="Api\PrintTemplateDto.cs" />
+    <Compile Include="Api\TemplateCustomFieldDto.cs" />
     <Compile Include="Api\RoleDataRightDto.cs" />
     <Compile Include="Api\UserLoginDto.cs" />
     <Compile Include="Api\WorkOrderDto.cs" />
@@ -121,9 +122,9 @@
     <Compile Include="LabelReportHelper.cs" />
     <Compile Include="LabelLookupHelper.cs" />
     <Compile Include="LabelPrintPageHelper.cs" />
+    <Compile Include="LabelCustomFieldPrintHelper.cs" />
     <Compile Include="LabelTemplateStorage.cs" />
     <Compile Include="LabelTemplatePreferenceStore.cs" />
-    <Compile Include="QtyPerBoxPreferenceStore.cs" />
     <Compile Include="Md5Helper.cs" />
     <Compile Include="OrderStatusCatalog.cs" />
     <Compile Include="QueryResult.cs" />
