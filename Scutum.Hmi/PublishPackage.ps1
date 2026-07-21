@@ -1,9 +1,11 @@
 ﻿# Release 编译后自动打包：client 目录 + hmi/latest.json + hmi/Scutum.Hmi-{版本}.zip
+# 若本机已安装 Inno Setup 6，额外生成 publish\installer\Scutum.Hmi-Setup-{版本}.exe
 param(
     [string]$Configuration = "Release",
     [string]$ServerBaseUrl = "http://192.168.76.113:10086/",
     [string]$OutputRoot = "",
-    [string]$ProjectDir = $PSScriptRoot
+    [string]$ProjectDir = $PSScriptRoot,
+    [switch]$SkipInstaller
 )
 
 $ErrorActionPreference = "Stop"
@@ -76,3 +78,47 @@ Write-Host "[PublishPackage] 更新服务器部署:"
 Write-Host "  $manifestPath  ->  $($ServerBaseUrl.TrimEnd('/'))/hmi/latest.json"
 Write-Host "  $zipPath       ->  $packageUrl"
 Write-Host "  SHA256: $hash"
+
+# --- Inno Setup 安装包 ---
+function Find-ISCC {
+    $candidates = @(
+        "${env:LocalAppData}\Programs\Inno Setup 6\ISCC.exe",
+        "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+        "${env:ProgramFiles}\Inno Setup 6\ISCC.exe"
+    )
+    foreach ($p in $candidates) {
+        if ($p -and (Test-Path $p)) { return $p }
+    }
+    $cmd = Get-Command ISCC.exe -ErrorAction SilentlyContinue
+    if ($cmd) { return $cmd.Source }
+    return $null
+}
+
+if ($SkipInstaller) {
+    Write-Host "[PublishPackage] 已跳过安装包（-SkipInstaller）"
+} else {
+    $iscc = Find-ISCC
+    $issPath = Join-Path (Split-Path -Parent $ProjectDir) "deploy\setup.iss"
+    $installerDir = Join-Path $OutputRoot "installer"
+
+    if (-not $iscc) {
+        Write-Warning "[PublishPackage] 未找到 Inno Setup 6（ISCC.exe），跳过安装包。安装后重跑本脚本即可：https://jrsoftware.org/isdl.php"
+    } elseif (-not (Test-Path $issPath)) {
+        Write-Warning "[PublishPackage] 找不到 $issPath，跳过安装包。"
+    } else {
+        if (-not (Test-Path $installerDir)) {
+            New-Item -ItemType Directory -Path $installerDir -Force | Out-Null
+        }
+        Write-Host "[PublishPackage] 正在生成安装包..."
+        & $iscc `
+            "/DMyAppVersion=$Version" `
+            "/DSourceDir=$clientDir" `
+            "/DOutputDir=$installerDir" `
+            $issPath
+        if ($LASTEXITCODE -ne 0) {
+            throw "Inno Setup 编译失败（退出码 $LASTEXITCODE）。"
+        }
+        $setupExe = Join-Path $installerDir "Scutum.Hmi-Setup-$Version.exe"
+        Write-Host "[PublishPackage] 安装包: $setupExe"
+    }
+}

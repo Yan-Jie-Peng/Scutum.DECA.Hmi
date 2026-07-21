@@ -16,3 +16,6 @@ if ($LASTEXITCODE -ne 0) { throw "编译失败。" }
 
 Write-Host ""
 Write-Host "输出目录: $(Join-Path $repoRoot 'publish')"
+Write-Host "  client\     客户端文件"
+Write-Host "  server\hmi\ 更新包（上传到更新服务器）"
+Write-Host "  installer\  安装包（需本机已装 Inno Setup 6）"

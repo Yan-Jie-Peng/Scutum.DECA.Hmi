@@ -1,11 +1,31 @@
 # Scutum HMI Loader 部署说明
 
-## 客户端目录结构
+## 首次安装（推荐）
 
-将 `publish\client` 整个文件夹复制到工控机（例如 `D:\ScutumHmi\`）：
+Release 打包成功且本机已安装 [Inno Setup 6](https://jrsoftware.org/isdl.php) 时，会额外生成：
 
 ```
-D:\ScutumHmi\
+publish\installer\Scutum.Hmi-Setup-{版本}.exe
+```
+
+在工控机上运行该安装程序即可（默认目录 `C:\ScutumHmi`，快捷方式指向 Loader）。
+
+静默安装示例：
+
+```powershell
+.\Scutum.Hmi-Setup-1.0.0.1.exe /VERYSILENT /NORESTART
+```
+
+跳过安装包：`.\Scutum.Hmi\PublishPackage.ps1 -SkipInstaller`
+
+未安装 Inno Setup 时，打包脚本会警告并跳过安装包，其余产物（client / server）不受影响。
+
+## 客户端目录结构
+
+安装包会写入如下结构；也可将 `publish\client` 整个文件夹手工复制到工控机（例如 `C:\ScutumHmi\`）：
+
+```
+C:\ScutumHmi\
 ├── Scutum.Hmi.Loader.exe          ← 快捷方式只指向此文件
 ├── Scutum.Hmi.Loader.exe.config
 ├── app\
@@ -16,6 +36,8 @@ D:\ScutumHmi\
 ```
 
 用户数据（标签模板等）仍在 `%LocalAppData%\Scutum.Hmi\`，更新不会覆盖。
+
+> 安装目录需对运行用户可写，否则 Loader 无法热更新。安装脚本已为 `{app}` 授予 Users 修改权限。
 
 ## 更新服务器（192.168.76.113:10086）
 
@@ -38,8 +60,9 @@ msbuild Scutum.Hmi\Scutum.Hmi.csproj /p:Configuration=Release
 Release 编译完成后会自动：
 
 1. 编译 `Scutum.Hmi.Loader`
-2. 生成 `publish\client\`（给客户部署）
+2. 生成 `publish\client\`（给客户部署 / 安装包源）
 3. 生成 `publish\server\hmi\latest.json` 与 `Scutum.Hmi-{版本}.zip`
+4. 若已安装 Inno Setup 6：生成 `publish\installer\Scutum.Hmi-Setup-{版本}.exe`
 
 版本号来自 `Scutum.Hmi\Properties\AssemblyInfo.cs` 中的 `AssemblyFileVersion`。
 
