@@ -77,6 +77,7 @@ namespace Scutum.Hmi.Loader
             FormBorderStyle = FormBorderStyle.None;
             ShowInTaskbar = true;
             DoubleBuffered = true;
+            TryApplyAppIcon();
 
             lblEyebrow.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
             lblEyebrow.ForeColor = Accent;
@@ -111,6 +112,20 @@ namespace Scutum.Hmi.Loader
             }
 
             Paint += Form_Paint;
+        }
+
+        private void TryApplyAppIcon()
+        {
+            try
+            {
+                var exe = Application.ExecutablePath;
+                if (!string.IsNullOrEmpty(exe) && System.IO.File.Exists(exe))
+                    Icon = Icon.ExtractAssociatedIcon(exe);
+            }
+            catch
+            {
+                // 图标非关键路径，忽略
+            }
         }
 
         private static Image LoadEmbeddedLogo()

@@ -322,6 +322,9 @@
       <Install>false</Install>
     </BootstrapperPackage>
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\logo.ico" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="PublishLoaderPackage" AfterTargets="Build" Condition="'$(Configuration)' == 'Release' And '$(PublishLoaderPackage)' == 'true'">
     <Message Importance="high" Text="正在编译 Loader 并打包更新文件..." />
