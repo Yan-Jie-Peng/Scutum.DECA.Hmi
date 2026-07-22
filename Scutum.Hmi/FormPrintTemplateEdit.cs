@@ -442,7 +442,7 @@ namespace Scutum.Hmi
                 }
                 catch (Exception ex)
                 {
-                    FormYouthfulMsg.Warn(this, ex.Message, "加载失败");
+                    FormMsg.Warn(this, ex.Message, "加载失败");
                     _detail = _editing;
                 }
 
@@ -496,7 +496,7 @@ namespace Scutum.Hmi
             var row = _viewCustomFields.GetFocusedRow() as TemplateCustomFieldDto;
             if (row == null)
             {
-                FormYouthfulMsg.Warn(this, "先选中要删除的自定义字段。", "还差一点");
+                FormMsg.Warn(this, "先选中要删除的自定义字段。", "还差一点");
                 return;
             }
 
@@ -508,14 +508,14 @@ namespace Scutum.Hmi
             var name = (_txtName.Text ?? string.Empty).Trim();
             if (string.IsNullOrEmpty(name))
             {
-                FormYouthfulMsg.Warn(this, "先给模板起个名字吧。", "还差一点");
+                FormMsg.Warn(this, "先给模板起个名字吧。", "还差一点");
                 return;
             }
 
             var dataSource = _cbxDataSource.EditValue as string;
             if (string.IsNullOrWhiteSpace(dataSource))
             {
-                FormYouthfulMsg.Warn(this, "选一个数据源，打印时才会有字段可用。", "还差一点");
+                FormMsg.Warn(this, "选一个数据源，打印时才会有字段可用。", "还差一点");
                 return;
             }
 
@@ -558,7 +558,7 @@ namespace Scutum.Hmi
             }
             catch (Exception ex)
             {
-                FormYouthfulMsg.Warn(this, ex.Message, "保存失败");
+                FormMsg.Warn(this, ex.Message, "保存失败");
             }
         }
 
@@ -580,25 +580,25 @@ namespace Scutum.Hmi
 
                 if (string.IsNullOrEmpty(fieldName))
                 {
-                    FormYouthfulMsg.Warn(this, "自定义字段的字段名不能为空。", "还差一点");
+                    FormMsg.Warn(this, "自定义字段的字段名不能为空。", "还差一点");
                     return false;
                 }
 
                 if (fieldName.Length > 50)
                 {
-                    FormYouthfulMsg.Warn(this, "字段名最长 50 个字符：「" + fieldName + "」", "还差一点");
+                    FormMsg.Warn(this, "字段名最长 50 个字符：「" + fieldName + "」", "还差一点");
                     return false;
                 }
 
                 if (defaultValue.Length > 50)
                 {
-                    FormYouthfulMsg.Warn(this, "默认值最长 50 个字符：「" + fieldName + "」", "还差一点");
+                    FormMsg.Warn(this, "默认值最长 50 个字符：「" + fieldName + "」", "还差一点");
                     return false;
                 }
 
                 if (result.Any(x => string.Equals(x.FieldName, fieldName, StringComparison.OrdinalIgnoreCase)))
                 {
-                    FormYouthfulMsg.Warn(this, "字段名重复：「" + fieldName + "」", "还差一点");
+                    FormMsg.Warn(this, "字段名重复：「" + fieldName + "」", "还差一点");
                     return false;
                 }
 

@@ -359,7 +359,7 @@ namespace Scutum.Hmi
 
         private void DeleteTemplate(PrintTemplateDto row)
         {
-            var confirm = FormYouthfulMsg.Confirm(
+            var confirm = FormMsg.Confirm(
                 this,
                 "确定删除打印模板「" + row.PrintTemplateName + "」吗？\n删了之后就找不回来啦。",
                 "删除模板",
@@ -375,7 +375,7 @@ namespace Scutum.Hmi
             }
             catch (Exception ex)
             {
-                FormYouthfulMsg.Warn(this, ex.Message, "删除失败");
+                FormMsg.Warn(this, ex.Message, "删除失败");
             }
         }
 
@@ -395,7 +395,7 @@ namespace Scutum.Hmi
                 var detail = PrintTemplateService.GetById(row.PrintTemplateId);
                 if (detail?.TemplateFile == null || detail.TemplateFile.Length == 0)
                 {
-                    FormYouthfulMsg.Warn(this, "模板「" + row.PrintTemplateName + "」尚未设计保存，无法导出。", "导出失败");
+                    FormMsg.Warn(this, "模板「" + row.PrintTemplateName + "」尚未设计保存，无法导出。", "导出失败");
                     return;
                 }
 
@@ -410,12 +410,12 @@ namespace Scutum.Hmi
                         return;
 
                     File.WriteAllBytes(dialog.FileName, detail.TemplateFile);
-                    FormYouthfulMsg.Success(this, "已导出到：\n" + dialog.FileName, "导出完成");
+                    FormMsg.Success(this, "已导出到：\n" + dialog.FileName, "导出完成");
                 }
             }
             catch (Exception ex)
             {
-                FormYouthfulMsg.Warn(this, ex.Message, "导出失败");
+                FormMsg.Warn(this, ex.Message, "导出失败");
             }
         }
 
@@ -429,7 +429,7 @@ namespace Scutum.Hmi
                 if (dialog.ShowDialog(FindForm()) != DialogResult.OK)
                     return;
 
-                var confirm = FormYouthfulMsg.Confirm(
+                var confirm = FormMsg.Confirm(
                     this,
                     "确定将「" + Path.GetFileName(dialog.FileName) + "」导入到模板「"
                     + row.PrintTemplateName + "」吗？\n导入后会覆盖该模板当前的设计文件。",
@@ -444,7 +444,7 @@ namespace Scutum.Hmi
                     var bytes = File.ReadAllBytes(dialog.FileName);
                     if (bytes.Length == 0)
                     {
-                        FormYouthfulMsg.Warn(this, "所选文件为空，无法导入。", "导入失败");
+                        FormMsg.Warn(this, "所选文件为空，无法导入。", "导入失败");
                         return;
                     }
 
@@ -464,11 +464,11 @@ namespace Scutum.Hmi
                     }
 
                     SearchTemplates();
-                    FormYouthfulMsg.Success(this, "标签文件已导入到「" + row.PrintTemplateName + "」。", "导入完成");
+                    FormMsg.Success(this, "标签文件已导入到「" + row.PrintTemplateName + "」。", "导入完成");
                 }
                 catch (Exception ex)
                 {
-                    FormYouthfulMsg.Warn(this, ex.Message, "导入失败");
+                    FormMsg.Warn(this, ex.Message, "导入失败");
                 }
             }
         }

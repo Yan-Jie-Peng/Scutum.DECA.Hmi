@@ -11,7 +11,7 @@ namespace Scutum.Hmi
     /// <summary>
     /// 年轻化消息弹框：信息 / 成功 / 警告 / 确认。
     /// </summary>
-    public sealed class FormYouthfulMsg : XtraForm
+    public sealed class FormMsg : XtraForm
     {
         private static readonly Color FormBg = Color.FromArgb(252, 252, 254);
         private static readonly Color Accent = Color.FromArgb(236, 42, 58);
@@ -34,7 +34,7 @@ namespace Scutum.Hmi
         private MessageKind _kind = MessageKind.Info;
         private Color _tone = Accent;
 
-        private FormYouthfulMsg()
+        private FormMsg()
         {
             FormBorderStyle = FormBorderStyle.None;
             StartPosition = FormStartPosition.CenterParent;
@@ -139,7 +139,7 @@ namespace Scutum.Hmi
                 return form.ShowDialog(owner);
         }
 
-        private static FormYouthfulMsg Create(
+        private static FormMsg Create(
             string title,
             string message,
             MessageKind kind,
@@ -148,7 +148,7 @@ namespace Scutum.Hmi
             string secondaryText = null,
             string tertiaryText = null)
         {
-            var form = new FormYouthfulMsg();
+            var form = new FormMsg();
             form._lblTitle.Text = title ?? string.Empty;
             form._lblMessage.Text = (message ?? string.Empty).Replace("\n", "<br>");
             form.ApplyKind(kind);

@@ -124,30 +124,6 @@ namespace Scutum.Hmi
             report.SaveLayout(filePath);
         }
 
-        public static void SeedDefaultTemplatesIfEmpty()
-        {
-            LabelTemplateStorage.EnsureDirectoryExists();
-            if (LabelTemplateStorage.GetTemplateFiles().Count > 0)
-                return;
-
-            ExportTemplate(new RptStandardContainer(), PrintTemplateCatalog.StandardPack, PrintTemplateCatalog.DataSourceMfgOrder);
-            ExportTemplate(new RptDuplexContainer(), PrintTemplateCatalog.DuplexContainer, PrintTemplateCatalog.DataSourceWorkOrder);
-            ExportTemplate(new RptSimpleContainer(), PrintTemplateCatalog.SimpleContainer, PrintTemplateCatalog.DataSourceWorkOrder);
-            ExportTemplate(new RptMwContainer(), PrintTemplateCatalog.MwPack, PrintTemplateCatalog.DataSourceMfgOrder);
-            ExportTemplate(new RptSimpleOldContainer(), PrintTemplateCatalog.SimpleOldContainer, PrintTemplateCatalog.DataSourceWorkOrder);
-            ExportTemplate(new RptSimple2Container(), PrintTemplateCatalog.Simple2Container, PrintTemplateCatalog.DataSourceWorkOrder);
-        }
-
-        private static void ExportTemplate(XtraReport source, string name, string dataSourceName = null)
-        {
-            var path = LabelTemplateStorage.GetTemplatePath(name);
-            if (File.Exists(path))
-                return;
-
-            BindDesignTimeDataSource(source, dataSourceName);
-            source.SaveLayout(path);
-        }
-
         public static XtraReport LoadForPrint(int printTemplateId, IList<WorkOrderDto> data)
         {
             return LoadForPrintInternal(printTemplateId, data ?? new List<WorkOrderDto>());

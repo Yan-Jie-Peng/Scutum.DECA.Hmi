@@ -609,7 +609,7 @@ namespace Scutum.Hmi
             }
             catch (Exception ex)
             {
-                FormYouthfulMsg.Warn(this, ex.Message, "预览失败");
+                FormMsg.Warn(this, ex.Message, "预览失败");
             }
         }
 
@@ -630,7 +630,7 @@ namespace Scutum.Hmi
             }
             catch (Exception ex)
             {
-                FormYouthfulMsg.Warn(this, ex.Message, "打印失败");
+                FormMsg.Warn(this, ex.Message, "打印失败");
             }
         }
 

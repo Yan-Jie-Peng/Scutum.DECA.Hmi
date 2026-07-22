@@ -31,7 +31,6 @@ namespace Scutum.Hmi
                 return;
 
             LabelTemplateStorage.EnsureDirectoryExists();
-            LabelReportHelper.SeedDefaultTemplatesIfEmpty();
 
             rptDesigner.Form = this;
             CreateToolStrip();

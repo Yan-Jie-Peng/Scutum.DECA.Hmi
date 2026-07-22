@@ -68,10 +68,10 @@ namespace Scutum.Hmi
         public UcPackage()
         {
             InitializeComponent();
-            ApplyYouthfulStyle();
+            ApplyStyle();
         }
 
-        private void ApplyYouthfulStyle()
+        private void ApplyStyle()
         {
             LookAndFeel.UseDefaultLookAndFeel = false;
             LookAndFeel.Style = LookAndFeelStyle.Flat;
@@ -605,7 +605,7 @@ namespace Scutum.Hmi
             }
             catch (Exception ex)
             {
-                FormYouthfulMsg.Warn(this, ex.Message, "预览失败");
+                FormMsg.Warn(this, ex.Message, "预览失败");
             }
         }
 
@@ -626,7 +626,7 @@ namespace Scutum.Hmi
             }
             catch (Exception ex)
             {
-                FormYouthfulMsg.Warn(this, ex.Message, "打印失败");
+                FormMsg.Warn(this, ex.Message, "打印失败");
             }
         }
 
