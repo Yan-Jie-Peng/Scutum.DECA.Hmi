@@ -7,7 +7,6 @@ using System.Windows.Forms;
 using DevExpress.LookAndFeel;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
-using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraLayout;
 using Scutum.Hmi.Api;
@@ -15,7 +14,7 @@ using Scutum.Hmi.Services;
 
 namespace Scutum.Hmi
 {
-    public class FormPrintTemplateEdit : XtraForm
+    public partial class FormPrintTemplateEdit : XtraForm
     {
         private static readonly Color FormBg = Color.FromArgb(252, 252, 254);
         private static readonly Color Accent = Color.FromArgb(236, 42, 58);
@@ -32,289 +31,125 @@ namespace Scutum.Hmi
         private static readonly Color GridHeader = Color.FromArgb(245, 246, 250);
 
         private readonly PrintTemplateDto _editing;
-        private TextEdit _txtName;
-        private LookUpEdit _cbxDataSource;
-        private TextEdit _txtMemo;
-        private LabelControl _lblEyebrow;
-        private LabelControl _lblTitle;
-        private LabelControl _lblSubtitle;
-        private GridControl _gridCustomFields;
-        private GridView _viewCustomFields;
         private BindingList<TemplateCustomFieldDto> _customFields;
         private PrintTemplateDto _detail;
 
         public FormPrintTemplateEdit(PrintTemplateDto editing = null)
         {
             _editing = editing;
-            InitializeUi();
+            InitializeComponent();
+            _customFields = new BindingList<TemplateCustomFieldDto>();
+            gridCustomFields.DataSource = _customFields;
+            ApplyRuntimeTexts();
+            ApplyFormStyle();
             LoadData();
         }
 
-        private void InitializeUi()
+        private void ApplyRuntimeTexts()
         {
             Text = _editing == null ? "添加打印模板" : "编辑打印模板";
-            StartPosition = FormStartPosition.CenterParent;
-            FormBorderStyle = FormBorderStyle.FixedDialog;
-            MaximizeBox = false;
-            MinimizeBox = false;
-            ClientSize = new Size(720, 620);
-            Font = new Font("微软雅黑", 10F);
+            lblTitle.Text = _editing == null ? "新建模板" : "编辑模板";
+            lblSubtitle.Text = _editing == null
+                ? "起个好认的名字，选好数据源，还可维护自定义字段。"
+                : "改基础信息与自定义字段；版式设计在列表里点「设计」。";
+        }
 
+        private void ApplyFormStyle()
+        {
             LookAndFeel.UseDefaultLookAndFeel = false;
             LookAndFeel.Style = LookAndFeelStyle.Flat;
             Appearance.BackColor = FormBg;
             Appearance.Options.UseBackColor = true;
             BackColor = FormBg;
 
-            var layout = new LayoutControl { Dock = DockStyle.Fill };
-            layout.LookAndFeel.UseDefaultLookAndFeel = false;
-            layout.LookAndFeel.Style = LookAndFeelStyle.Flat;
-            layout.BackColor = FormBg;
-            layout.OptionsView.HighlightFocusedItem = false;
-            // 避免 LayoutControl 作为 StyleController 冲掉输入框自定义底色/边框
-            layout.OptionsView.ShareLookAndFeelWithChildren = false;
-
-            _lblEyebrow = new LabelControl { Text = "PRINT TEMPLATE" };
-            _lblTitle = new LabelControl { Text = _editing == null ? "新建模板" : "编辑模板" };
-            _lblSubtitle = new LabelControl
-            {
-                Text = _editing == null
-                    ? "起个好认的名字，选好数据源，还可维护自定义字段。"
-                    : "改基础信息与自定义字段；版式设计在列表里点「设计」。",
-            };
-            StyleHeaderLabels();
-
-            _txtName = new TextEdit();
-            _cbxDataSource = new LookUpEdit();
-            _txtMemo = new TextEdit();
-            _customFields = new BindingList<TemplateCustomFieldDto>();
-            _gridCustomFields = new GridControl();
-            _viewCustomFields = new GridView(_gridCustomFields);
-            _gridCustomFields.MainView = _viewCustomFields;
-            _gridCustomFields.ViewCollection.Add(_viewCustomFields);
-            _gridCustomFields.DataSource = _customFields;
-
-            var btnAddField = new SimpleButton { Text = "添加字段" };
-            var btnRemoveField = new SimpleButton { Text = "删除字段" };
-            var btnOk = new SimpleButton { Text = "保存" };
-            var btnCancel = new SimpleButton { Text = "取消", DialogResult = DialogResult.Cancel };
-
-            _cbxDataSource.Properties.NullText = string.Empty;
-            _cbxDataSource.Properties.ShowHeader = false;
-            _cbxDataSource.Properties.ShowFooter = false;
-            _cbxDataSource.Properties.Buttons.Clear();
-            _cbxDataSource.Properties.Buttons.Add(new EditorButton(ButtonPredefines.Combo));
-
-            SetupCustomFieldGrid();
-
-            layout.Controls.Add(_lblEyebrow);
-            layout.Controls.Add(_lblTitle);
-            layout.Controls.Add(_lblSubtitle);
-            layout.Controls.Add(_txtName);
-            layout.Controls.Add(_cbxDataSource);
-            layout.Controls.Add(_txtMemo);
-            layout.Controls.Add(_gridCustomFields);
-            layout.Controls.Add(btnAddField);
-            layout.Controls.Add(btnRemoveField);
-            layout.Controls.Add(btnOk);
-            layout.Controls.Add(btnCancel);
+            layoutControl.LookAndFeel.UseDefaultLookAndFeel = false;
+            layoutControl.LookAndFeel.Style = LookAndFeelStyle.Flat;
+            layoutControl.BackColor = FormBg;
+            layoutControl.OptionsView.HighlightFocusedItem = false;
+            layoutControl.OptionsView.ShareLookAndFeelWithChildren = false;
 
             // 脱离 StyleController 后再设样式，保证底色/边框生效
-            _txtName.StyleController = null;
-            _cbxDataSource.StyleController = null;
-            _txtMemo.StyleController = null;
+            txtName.StyleController = null;
+            cbxDataSource.StyleController = null;
+            txtMemo.StyleController = null;
             btnAddField.StyleController = null;
             btnRemoveField.StyleController = null;
             btnOk.StyleController = null;
             btnCancel.StyleController = null;
 
-            StyleTextEdit(_txtName);
-            StyleLookUpEdit(_cbxDataSource);
-            StyleTextEdit(_txtMemo);
+            StyleHeaderLabels();
+            StyleTextEdit(txtName);
+            StyleLookUpEdit(cbxDataSource);
+            StyleTextEdit(txtMemo);
             StyleSecondaryButton(btnAddField);
             StyleSecondaryButton(btnRemoveField);
             StylePrimaryButton(btnOk);
             StyleSecondaryButton(btnCancel);
-
-            var root = new LayoutControlGroup { EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.True };
-            root.GroupBordersVisible = false;
-            root.Padding = new DevExpress.XtraLayout.Utils.Padding(24, 24, 20, 20);
-            layout.Root = root;
-
-            var itemEyebrow = root.AddItem(string.Empty, _lblEyebrow);
-            itemEyebrow.TextVisible = false;
-            itemEyebrow.SizeConstraintsType = SizeConstraintsType.Custom;
-            itemEyebrow.MinSize = new Size(10, 22);
-            itemEyebrow.MaxSize = new Size(0, 22);
-
-            var itemTitle = root.AddItem(string.Empty, _lblTitle);
-            itemTitle.TextVisible = false;
-            itemTitle.SizeConstraintsType = SizeConstraintsType.Custom;
-            itemTitle.MinSize = new Size(10, 34);
-            itemTitle.MaxSize = new Size(0, 34);
-
-            var itemSubtitle = root.AddItem(string.Empty, _lblSubtitle);
-            itemSubtitle.TextVisible = false;
-            itemSubtitle.SizeConstraintsType = SizeConstraintsType.Custom;
-            itemSubtitle.MinSize = new Size(10, 28);
-            itemSubtitle.MaxSize = new Size(0, 28);
-
-            var itemName = root.AddItem("模板名称", _txtName);
-            itemName.TextAlignMode = TextAlignModeItem.CustomSize;
-            itemName.TextSize = new Size(72, 21);
-            itemName.SizeConstraintsType = SizeConstraintsType.Custom;
-            itemName.MinSize = new Size(120, 36);
-            itemName.MaxSize = new Size(0, 36);
-            itemName.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 2, 2);
             StyleLayoutItem(itemName);
-
-            var itemDs = root.AddItem("数据源", _cbxDataSource);
-            itemDs.TextAlignMode = TextAlignModeItem.CustomSize;
-            itemDs.TextSize = new Size(72, 21);
-            itemDs.SizeConstraintsType = SizeConstraintsType.Custom;
-            itemDs.MinSize = new Size(120, 36);
-            itemDs.MaxSize = new Size(0, 36);
-            itemDs.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 2, 2);
-            StyleLayoutItem(itemDs);
-
-            var itemMemo = root.AddItem("备注", _txtMemo);
-            itemMemo.TextAlignMode = TextAlignModeItem.CustomSize;
-            itemMemo.TextSize = new Size(72, 21);
-            itemMemo.SizeConstraintsType = SizeConstraintsType.Custom;
-            itemMemo.MinSize = new Size(120, 36);
-            itemMemo.MaxSize = new Size(0, 36);
-            itemMemo.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 2, 2);
+            StyleLayoutItem(itemDataSource);
             StyleLayoutItem(itemMemo);
-
-            var emptyFieldBtns = new EmptySpaceItem();
-            emptyFieldBtns.SizeConstraintsType = SizeConstraintsType.Custom;
-            emptyFieldBtns.MinSize = new Size(10, 34);
-            emptyFieldBtns.MaxSize = new Size(0, 34);
-            emptyFieldBtns.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 0, 6, 2);
-            root.Add(emptyFieldBtns);
-
-            var itemAddField = root.AddItem(string.Empty, btnAddField);
-            itemAddField.TextVisible = false;
-            itemAddField.SizeConstraintsType = SizeConstraintsType.Custom;
-            itemAddField.MaxSize = new Size(100, 34);
-            itemAddField.MinSize = new Size(100, 34);
-            itemAddField.Padding = new DevExpress.XtraLayout.Utils.Padding(0, 8, 6, 2);
-            itemAddField.Spacing = new DevExpress.XtraLayout.Utils.Padding(0);
-
-            var itemRemoveField = root.AddItem(string.Empty, btnRemoveField);
-            itemRemoveField.TextVisible = false;
-            itemRemoveField.SizeConstraintsType = SizeConstraintsType.Custom;
-            itemRemoveField.MaxSize = new Size(100, 34);
-            itemRemoveField.MinSize = new Size(100, 34);
-            itemRemoveField.Padding = new DevExpress.XtraLayout.Utils.Padding(0, 2, 6, 2);
-            itemRemoveField.Spacing = new DevExpress.XtraLayout.Utils.Padding(0);
-
-            itemAddField.Move(emptyFieldBtns, DevExpress.XtraLayout.Utils.InsertType.Right);
-            itemRemoveField.Move(itemAddField, DevExpress.XtraLayout.Utils.InsertType.Right);
-
-            var itemGrid = root.AddItem("自定义字段", _gridCustomFields);
-            itemGrid.TextLocation = DevExpress.Utils.Locations.Top;
-            itemGrid.TextAlignMode = TextAlignModeItem.CustomSize;
-            itemGrid.TextSize = new Size(0, 22);
-            itemGrid.SizeConstraintsType = SizeConstraintsType.Custom;
-            itemGrid.MinSize = new Size(400, 240);
-            itemGrid.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 2, 2);
             StyleLayoutItem(itemGrid);
-
-            // 底部右对齐：取消在左、保存在右；保存右缘与上方输入框右缘对齐
-            var emptyButtons = new EmptySpaceItem();
-            emptyButtons.SizeConstraintsType = SizeConstraintsType.Custom;
-            emptyButtons.MinSize = new Size(10, 38);
-            emptyButtons.MaxSize = new Size(0, 38);
-            emptyButtons.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 0, 8, 2);
-            root.Add(emptyButtons);
-
-            var itemCancel = root.AddItem(string.Empty, btnCancel);
-            itemCancel.TextVisible = false;
-            itemCancel.SizeConstraintsType = SizeConstraintsType.Custom;
-            itemCancel.MaxSize = new Size(108, 38);
-            itemCancel.MinSize = new Size(108, 38);
-            itemCancel.Padding = new DevExpress.XtraLayout.Utils.Padding(0, 8, 8, 2);
-            itemCancel.Spacing = new DevExpress.XtraLayout.Utils.Padding(0);
-
-            var itemOk = root.AddItem(string.Empty, btnOk);
-            itemOk.TextVisible = false;
-            itemOk.SizeConstraintsType = SizeConstraintsType.Custom;
-            itemOk.MaxSize = new Size(108, 38);
-            itemOk.MinSize = new Size(108, 38);
-            // 右侧 Padding 与上方字段一致，保证与输入框右对齐
-            itemOk.Padding = new DevExpress.XtraLayout.Utils.Padding(0, 2, 8, 2);
-            itemOk.Spacing = new DevExpress.XtraLayout.Utils.Padding(0);
-
-            itemCancel.Move(emptyButtons, DevExpress.XtraLayout.Utils.InsertType.Right);
-            itemOk.Move(itemCancel, DevExpress.XtraLayout.Utils.InsertType.Right);
-
-            Controls.Add(layout);
-            AcceptButton = btnOk;
-            CancelButton = btnCancel;
-            btnAddField.Click += BtnAddField_Click;
-            btnRemoveField.Click += BtnRemoveField_Click;
-            btnOk.Click += BtnOk_Click;
+            SetupCustomFieldGrid();
         }
 
         private void SetupCustomFieldGrid()
         {
-            _gridCustomFields.LookAndFeel.UseDefaultLookAndFeel = false;
-            _gridCustomFields.LookAndFeel.Style = LookAndFeelStyle.Flat;
-            _gridCustomFields.BackColor = PanelBg;
+            gridCustomFields.LookAndFeel.UseDefaultLookAndFeel = false;
+            gridCustomFields.LookAndFeel.Style = LookAndFeelStyle.Flat;
+            gridCustomFields.BackColor = PanelBg;
 
-            _viewCustomFields.OptionsView.ShowGroupPanel = false;
-            _viewCustomFields.OptionsView.ColumnAutoWidth = true;
-            _viewCustomFields.OptionsView.EnableAppearanceEvenRow = true;
-            _viewCustomFields.OptionsView.ShowIndicator = false;
-            _viewCustomFields.OptionsSelection.EnableAppearanceFocusedCell = true;
-            _viewCustomFields.OptionsBehavior.Editable = true;
-            _viewCustomFields.OptionsBehavior.AllowAddRows = DevExpress.Utils.DefaultBoolean.False;
-            _viewCustomFields.OptionsBehavior.AllowDeleteRows = DevExpress.Utils.DefaultBoolean.False;
-            _viewCustomFields.FocusRectStyle = DrawFocusRectStyle.RowFocus;
-            _viewCustomFields.RowHeight = 32;
+            viewCustomFields.OptionsView.ShowGroupPanel = false;
+            viewCustomFields.OptionsView.ColumnAutoWidth = true;
+            viewCustomFields.OptionsView.EnableAppearanceEvenRow = true;
+            viewCustomFields.OptionsView.ShowIndicator = false;
+            viewCustomFields.OptionsSelection.EnableAppearanceFocusedCell = true;
+            viewCustomFields.OptionsBehavior.Editable = true;
+            viewCustomFields.OptionsBehavior.AllowAddRows = DevExpress.Utils.DefaultBoolean.False;
+            viewCustomFields.OptionsBehavior.AllowDeleteRows = DevExpress.Utils.DefaultBoolean.False;
+            viewCustomFields.FocusRectStyle = DrawFocusRectStyle.RowFocus;
+            viewCustomFields.RowHeight = 32;
 
-            _viewCustomFields.Appearance.Row.Font = new Font("微软雅黑", 10F);
-            _viewCustomFields.Appearance.Row.ForeColor = TextMain;
-            _viewCustomFields.Appearance.Row.Options.UseFont = true;
-            _viewCustomFields.Appearance.Row.Options.UseForeColor = true;
+            viewCustomFields.Appearance.Row.Font = new Font("微软雅黑", 10F);
+            viewCustomFields.Appearance.Row.ForeColor = TextMain;
+            viewCustomFields.Appearance.Row.Options.UseFont = true;
+            viewCustomFields.Appearance.Row.Options.UseForeColor = true;
 
-            _viewCustomFields.Appearance.EvenRow.BackColor = GridAlt;
-            _viewCustomFields.Appearance.EvenRow.Options.UseBackColor = true;
+            viewCustomFields.Appearance.EvenRow.BackColor = GridAlt;
+            viewCustomFields.Appearance.EvenRow.Options.UseBackColor = true;
 
-            _viewCustomFields.Appearance.FocusedRow.BackColor = InputFocus;
-            _viewCustomFields.Appearance.FocusedRow.ForeColor = TextMain;
-            _viewCustomFields.Appearance.FocusedRow.Options.UseBackColor = true;
-            _viewCustomFields.Appearance.FocusedRow.Options.UseForeColor = true;
+            viewCustomFields.Appearance.FocusedRow.BackColor = InputFocus;
+            viewCustomFields.Appearance.FocusedRow.ForeColor = TextMain;
+            viewCustomFields.Appearance.FocusedRow.Options.UseBackColor = true;
+            viewCustomFields.Appearance.FocusedRow.Options.UseForeColor = true;
 
-            _viewCustomFields.Appearance.HeaderPanel.BackColor = GridHeader;
-            _viewCustomFields.Appearance.HeaderPanel.ForeColor = TextLabel;
-            _viewCustomFields.Appearance.HeaderPanel.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
-            _viewCustomFields.Appearance.HeaderPanel.Options.UseBackColor = true;
-            _viewCustomFields.Appearance.HeaderPanel.Options.UseForeColor = true;
-            _viewCustomFields.Appearance.HeaderPanel.Options.UseFont = true;
+            viewCustomFields.Appearance.HeaderPanel.BackColor = GridHeader;
+            viewCustomFields.Appearance.HeaderPanel.ForeColor = TextLabel;
+            viewCustomFields.Appearance.HeaderPanel.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
+            viewCustomFields.Appearance.HeaderPanel.Options.UseBackColor = true;
+            viewCustomFields.Appearance.HeaderPanel.Options.UseForeColor = true;
+            viewCustomFields.Appearance.HeaderPanel.Options.UseFont = true;
 
-            _viewCustomFields.Columns.Clear();
-            _viewCustomFields.Columns.AddVisible(nameof(TemplateCustomFieldDto.FieldName), "字段名");
-            _viewCustomFields.Columns.AddVisible(nameof(TemplateCustomFieldDto.DefaultValue), "默认值");
+            viewCustomFields.Columns.Clear();
+            viewCustomFields.Columns.AddVisible(nameof(TemplateCustomFieldDto.FieldName), "字段名");
+            viewCustomFields.Columns.AddVisible(nameof(TemplateCustomFieldDto.DefaultValue), "默认值");
         }
 
         private void StyleHeaderLabels()
         {
-            _lblEyebrow.Appearance.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
-            _lblEyebrow.Appearance.ForeColor = Accent;
-            _lblEyebrow.Appearance.Options.UseFont = true;
-            _lblEyebrow.Appearance.Options.UseForeColor = true;
+            lblEyebrow.Appearance.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
+            lblEyebrow.Appearance.ForeColor = Accent;
+            lblEyebrow.Appearance.Options.UseFont = true;
+            lblEyebrow.Appearance.Options.UseForeColor = true;
 
-            _lblTitle.Appearance.Font = new Font("微软雅黑", 18F, FontStyle.Bold);
-            _lblTitle.Appearance.ForeColor = TextMain;
-            _lblTitle.Appearance.Options.UseFont = true;
-            _lblTitle.Appearance.Options.UseForeColor = true;
+            lblTitle.Appearance.Font = new Font("微软雅黑", 18F, FontStyle.Bold);
+            lblTitle.Appearance.ForeColor = TextMain;
+            lblTitle.Appearance.Options.UseFont = true;
+            lblTitle.Appearance.Options.UseForeColor = true;
 
-            _lblSubtitle.Appearance.Font = new Font("微软雅黑", 9.5F);
-            _lblSubtitle.Appearance.ForeColor = TextLabel;
-            _lblSubtitle.Appearance.Options.UseFont = true;
-            _lblSubtitle.Appearance.Options.UseForeColor = true;
+            lblSubtitle.Appearance.Font = new Font("微软雅黑", 9.5F);
+            lblSubtitle.Appearance.ForeColor = TextLabel;
+            lblSubtitle.Appearance.Options.UseFont = true;
+            lblSubtitle.Appearance.Options.UseForeColor = true;
         }
 
         private static void StyleLayoutItem(LayoutControlItem item)
@@ -427,11 +262,11 @@ namespace Scutum.Hmi
                 });
             }
 
-            _cbxDataSource.Properties.DataSource = list;
-            _cbxDataSource.Properties.DisplayMember = nameof(DataSourceOption.DisplayName);
-            _cbxDataSource.Properties.ValueMember = nameof(DataSourceOption.Value);
-            _cbxDataSource.Properties.Columns.Clear();
-            _cbxDataSource.Properties.Columns.Add(
+            cbxDataSource.Properties.DataSource = list;
+            cbxDataSource.Properties.DisplayMember = nameof(DataSourceOption.DisplayName);
+            cbxDataSource.Properties.ValueMember = nameof(DataSourceOption.Value);
+            cbxDataSource.Properties.Columns.Clear();
+            cbxDataSource.Properties.Columns.Add(
                 new LookUpColumnInfo(nameof(DataSourceOption.DisplayName), "数据源"));
 
             if (_editing != null)
@@ -446,9 +281,9 @@ namespace Scutum.Hmi
                     _detail = _editing;
                 }
 
-                _txtName.Text = _detail.PrintTemplateName;
-                _cbxDataSource.EditValue = _detail.DataSourceName;
-                _txtMemo.Text = _detail.Memo;
+                txtName.Text = _detail.PrintTemplateName;
+                cbxDataSource.EditValue = _detail.DataSourceName;
+                txtMemo.Text = _detail.Memo;
 
                 _customFields.Clear();
                 if (_detail.TemplateCustomField != null)
@@ -468,14 +303,14 @@ namespace Scutum.Hmi
             }
             else if (list.Count > 0)
             {
-                _cbxDataSource.EditValue = list[0].Value;
+                cbxDataSource.EditValue = list[0].Value;
             }
         }
 
         private void BtnAddField_Click(object sender, EventArgs e)
         {
-            _viewCustomFields.PostEditor();
-            _viewCustomFields.UpdateCurrentRow();
+            viewCustomFields.PostEditor();
+            viewCustomFields.UpdateCurrentRow();
             _customFields.Add(new TemplateCustomFieldDto
             {
                 Id = 0,
@@ -483,17 +318,17 @@ namespace Scutum.Hmi
                 FieldName = string.Empty,
                 DefaultValue = string.Empty,
             });
-            _viewCustomFields.FocusedRowHandle = _viewCustomFields.RowCount - 1;
-            _viewCustomFields.FocusedColumn = _viewCustomFields.Columns[nameof(TemplateCustomFieldDto.FieldName)];
-            _viewCustomFields.ShowEditor();
+            viewCustomFields.FocusedRowHandle = viewCustomFields.RowCount - 1;
+            viewCustomFields.FocusedColumn = viewCustomFields.Columns[nameof(TemplateCustomFieldDto.FieldName)];
+            viewCustomFields.ShowEditor();
         }
 
         private void BtnRemoveField_Click(object sender, EventArgs e)
         {
-            _viewCustomFields.PostEditor();
-            _viewCustomFields.UpdateCurrentRow();
+            viewCustomFields.PostEditor();
+            viewCustomFields.UpdateCurrentRow();
 
-            var row = _viewCustomFields.GetFocusedRow() as TemplateCustomFieldDto;
+            var row = viewCustomFields.GetFocusedRow() as TemplateCustomFieldDto;
             if (row == null)
             {
                 FormMsg.Warn(this, "先选中要删除的自定义字段。", "还差一点");
@@ -505,14 +340,14 @@ namespace Scutum.Hmi
 
         private void BtnOk_Click(object sender, EventArgs e)
         {
-            var name = (_txtName.Text ?? string.Empty).Trim();
+            var name = (txtName.Text ?? string.Empty).Trim();
             if (string.IsNullOrEmpty(name))
             {
                 FormMsg.Warn(this, "先给模板起个名字吧。", "还差一点");
                 return;
             }
 
-            var dataSource = _cbxDataSource.EditValue as string;
+            var dataSource = cbxDataSource.EditValue as string;
             if (string.IsNullOrWhiteSpace(dataSource))
             {
                 FormMsg.Warn(this, "选一个数据源，打印时才会有字段可用。", "还差一点");
@@ -531,7 +366,7 @@ namespace Scutum.Hmi
                     {
                         PrintTemplateName = name,
                         DataSourceName = dataSource,
-                        Memo = _txtMemo.Text?.Trim() ?? string.Empty,
+                        Memo = txtMemo.Text?.Trim() ?? string.Empty,
                         TemplateCustomField = customFields,
                     });
                 }
@@ -544,7 +379,7 @@ namespace Scutum.Hmi
                         PrintTemplateId = _editing.PrintTemplateId,
                         PrintTemplateName = name,
                         DataSourceName = dataSource,
-                        Memo = _txtMemo.Text?.Trim() ?? string.Empty,
+                        Memo = txtMemo.Text?.Trim() ?? string.Empty,
                         ServerPath = source.ServerPath,
                         FileName = source.FileName,
                         FileType = source.FileType,
@@ -565,8 +400,8 @@ namespace Scutum.Hmi
         private bool TryBuildCustomFields(out List<TemplateCustomFieldDto> result)
         {
             result = new List<TemplateCustomFieldDto>();
-            _viewCustomFields.PostEditor();
-            _viewCustomFields.UpdateCurrentRow();
+            viewCustomFields.PostEditor();
+            viewCustomFields.UpdateCurrentRow();
 
             foreach (var item in _customFields)
             {
