@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormLogin));
             this.panelBrand = new DevExpress.XtraEditors.PanelControl();
+            this.lblVersion = new DevExpress.XtraEditors.LabelControl();
             this.lblBrandHint = new DevExpress.XtraEditors.LabelControl();
             this.imgLogo = new DevExpress.XtraEditors.PictureEdit();
             this.panelForm = new DevExpress.XtraEditors.PanelControl();
@@ -55,6 +56,7 @@
             // panelBrand
             // 
             this.panelBrand.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            this.panelBrand.Controls.Add(this.lblVersion);
             this.panelBrand.Controls.Add(this.lblBrandHint);
             this.panelBrand.Controls.Add(this.imgLogo);
             this.panelBrand.Dock = System.Windows.Forms.DockStyle.Left;
@@ -62,6 +64,17 @@
             this.panelBrand.Name = "panelBrand";
             this.panelBrand.Size = new System.Drawing.Size(300, 460);
             this.panelBrand.TabIndex = 0;
+            // 
+            // lblVersion
+            // 
+            this.lblVersion.Appearance.Options.UseTextOptions = true;
+            this.lblVersion.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.lblVersion.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            this.lblVersion.Location = new System.Drawing.Point(28, 420);
+            this.lblVersion.Name = "lblVersion";
+            this.lblVersion.Size = new System.Drawing.Size(244, 24);
+            this.lblVersion.TabIndex = 2;
+            this.lblVersion.Text = "v0.0.0.0";
             // 
             // lblBrandHint
             // 
@@ -142,7 +155,7 @@
             // 
             // txtPassword
             // 
-            this.txtPassword.EnterMoveNextControl = true;
+            this.txtPassword.EnterMoveNextControl = false;
             this.txtPassword.Location = new System.Drawing.Point(48, 272);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Properties.AutoHeight = false;
@@ -241,6 +254,7 @@
         private DevExpress.XtraEditors.PanelControl panelBrand;
         private DevExpress.XtraEditors.PanelControl panelForm;
         private DevExpress.XtraEditors.PictureEdit imgLogo;
+        private DevExpress.XtraEditors.LabelControl lblVersion;
         private DevExpress.XtraEditors.LabelControl lblBrandHint;
         private DevExpress.XtraEditors.LabelControl lblGreeting;
         private DevExpress.XtraEditors.LabelControl lblTitle;

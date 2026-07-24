@@ -102,6 +102,7 @@ namespace Scutum.Hmi
             StyleTextEdit(txtQty1);
             StyleTextEdit(txtCpltQty);
             StyleTextEdit(txtRptQty);
+            SetOrderInfoReadOnly();
 
             StylePrimaryButton(btnSearch);
             StylePrimaryButton(btnPrint);
@@ -182,6 +183,30 @@ namespace Scutum.Hmi
 
             edit.Properties.CalendarTimeProperties.Appearance.Font = font;
             edit.Properties.CalendarTimeProperties.Appearance.Options.UseFont = true;
+        }
+
+        private void SetOrderInfoReadOnly()
+        {
+            SetReadOnly(txtPrintProdOrderNo);
+            SetReadOnly(txtWoNo);
+            SetReadOnly(txtInvCode);
+            SetReadOnly(txtProductName);
+            SetReadOnly(txtQty1);
+            SetReadOnly(txtCpltQty);
+            SetReadOnly(dtDate);
+        }
+
+        private static void SetReadOnly(BaseEdit edit)
+        {
+            edit.Properties.ReadOnly = true;
+            edit.TabStop = false;
+
+            if (edit is DateEdit dateEdit)
+            {
+                dateEdit.Properties.Buttons.Clear();
+                dateEdit.Properties.ShowDropDown = ShowDropDown.Never;
+                dateEdit.Properties.TextEditStyle = TextEditStyles.DisableTextEditor;
+            }
         }
 
         private void StyleCalendarPart(AppearanceObject appearance, Font font)

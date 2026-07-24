@@ -24,6 +24,7 @@ namespace Scutum.Hmi
         private static readonly Color TileHover = Color.FromArgb(255, 236, 238);
 
         private SimpleButton _activeNavButton;
+        private LabelControl _lblNavVersion;
 
         public FormMain()
         {
@@ -53,6 +54,7 @@ namespace Scutum.Hmi
             ucContainer.BackColor = ContentBg;
 
             StyleNavPanel();
+            CreateNavVersionLabel();
             StyleNavButton(btnNavHome, "主页", CreateHomeIcon);
             StyleNavButton(btnNavContainer, "周转箱标签", CreateContainerIcon);
             StyleNavButton(btnNavPackage, "包装箱标签", CreatePackageIcon);
@@ -60,6 +62,23 @@ namespace Scutum.Hmi
             StyleNavButton(btnNavDesign, "标签设计", CreateDesignIcon);
 
             panelNav.Resize += (s, e) => LayoutNavButtons();
+        }
+
+        private void CreateNavVersionLabel()
+        {
+            _lblNavVersion = new LabelControl
+            {
+                Text = AppVersion.Display,
+                AutoSizeMode = LabelAutoSizeMode.None
+            };
+            _lblNavVersion.Appearance.Font = new Font("微软雅黑", 9F);
+            _lblNavVersion.Appearance.ForeColor = TextMute;
+            _lblNavVersion.Appearance.Options.UseFont = true;
+            _lblNavVersion.Appearance.Options.UseForeColor = true;
+            _lblNavVersion.Appearance.Options.UseTextOptions = true;
+            _lblNavVersion.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
+            panelNav.Controls.Add(_lblNavVersion);
+            _lblNavVersion.BringToFront();
         }
 
         private void StyleNavPanel()
@@ -131,6 +150,8 @@ namespace Scutum.Hmi
             const int sideGap = 24;
             const int buttonGap = 12;
             const int buttonHeight = 112;
+            const int versionHeight = 28;
+            const int bottomGap = 16;
 
             int width = Math.Max(120, panelNav.ClientSize.Width - sideGap * 2);
             int x = sideGap;
@@ -140,6 +161,14 @@ namespace Scutum.Hmi
             {
                 button.SetBounds(x, y, width, buttonHeight);
                 y += buttonHeight + buttonGap;
+            }
+
+            if (_lblNavVersion != null)
+            {
+                int versionTop = Math.Max(
+                    y + 8,
+                    panelNav.ClientSize.Height - bottomGap - versionHeight);
+                _lblNavVersion.SetBounds(x, versionTop, width, versionHeight);
             }
         }
 
@@ -280,8 +309,8 @@ namespace Scutum.Hmi
                 ? GlobalArgs.UserCode
                 : GlobalArgs.UserName;
             var title = string.IsNullOrWhiteSpace(user)
-                ? "DECA 标签打印台"
-                : "DECA 标签打印台  ·  " + user;
+                ? "DECA 标签打印台  ·  " + AppVersion.Display
+                : "DECA 标签打印台  ·  " + user + "  ·  " + AppVersion.Display;
 
             HtmlText = string.Format(
                 "<b><color=#{0:X2}{1:X2}{2:X2}>{3}</color></b>",

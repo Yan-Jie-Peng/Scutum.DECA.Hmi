@@ -149,6 +149,7 @@
     <Compile Include="Api\UserLoginDto.cs" />
     <Compile Include="Api\WorkOrderDto.cs" />
     <Compile Include="AppConfiguration.cs" />
+    <Compile Include="AppVersion.cs" />
     <Compile Include="FormMain.cs">
       <SubType>Form</SubType>
     </Compile>

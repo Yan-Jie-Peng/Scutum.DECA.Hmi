@@ -44,13 +44,30 @@ namespace Scutum.Hmi
             StyleFormPanel();
             StyleLogo();
             StyleTypography();
+            StyleVersionLabel();
             StyleInput(txtUserCode);
             StyleInput(txtPassword);
             StylePrimaryButton(btnLogin);
             StyleGhostButton(btnQuit);
             StyleCpuIdLabel();
 
+            // 用户名回车 → 密码；密码回车 → 登录（AcceptButton）
+            txtUserCode.EnterMoveNextControl = true;
+            txtPassword.EnterMoveNextControl = false;
+            AcceptButton = btnLogin;
+
+            lblVersion.Text = AppVersion.Display;
             ApplyRoundedCorners(16);
+        }
+
+        private void StyleVersionLabel()
+        {
+            lblVersion.Appearance.Font = new Font("微软雅黑", 9F);
+            lblVersion.Appearance.ForeColor = Color.FromArgb(200, 255, 255, 255);
+            lblVersion.Appearance.Options.UseFont = true;
+            lblVersion.Appearance.Options.UseForeColor = true;
+            lblVersion.Appearance.Options.UseTextOptions = true;
+            lblVersion.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
         }
 
         private void StyleCpuIdLabel()
@@ -241,6 +258,7 @@ namespace Scutum.Hmi
             AttachDragHandlers(panelForm);
             AttachDragHandlers(imgLogo);
             AttachDragHandlers(lblBrandHint);
+            AttachDragHandlers(lblVersion);
             AttachDragHandlers(lblGreeting);
             AttachDragHandlers(lblTitle);
             AttachDragHandlers(lblSubtitle);
