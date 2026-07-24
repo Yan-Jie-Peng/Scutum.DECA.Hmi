@@ -609,7 +609,7 @@ namespace Scutum.Hmi
             }
             catch (Exception ex)
             {
-                FormYouthfulMsg.Warn(this, ex.Message, "预览失败");
+                FormMsg.Warn(this, ex.Message, "预览失败");
             }
         }
 
@@ -619,7 +619,7 @@ namespace Scutum.Hmi
             {
                 if (!(gridView1.GetFocusedRow() is WorkOrderDto order) || order.WorkOrderId <= 0)
                 {
-                    FormYouthfulMsg.Warn(this, "请先在列表中选择工单，以便记录打印历史。", "还差一点");
+                    FormMsg.Warn(this, "请先在列表中选择工单，以便记录打印历史。", "还差一点");
                     return;
                 }
 
@@ -648,12 +648,12 @@ namespace Scutum.Hmi
                 }
                 catch (Exception ex)
                 {
-                    FormYouthfulMsg.Warn(this, "标签已打印，但打印记录提交失败：\n" + ex.Message, "打印记录");
+                    FormMsg.Warn(this, "标签已打印，但打印记录提交失败：\n" + ex.Message, "打印记录");
                 }
             }
             catch (Exception ex)
             {
-                FormYouthfulMsg.Warn(this, ex.Message, "打印失败");
+                FormMsg.Warn(this, ex.Message, "打印失败");
             }
         }
 

@@ -11,7 +11,7 @@ using Scutum.Hmi.Services;
 namespace Scutum.Hmi
 {
     /// <summary>
-    /// 标签报表创建、加载与保存。
+    /// 标签报表创建、设计期绑定与打印加载。
     /// </summary>
     public static class LabelReportHelper
     {
@@ -183,64 +183,6 @@ namespace Scutum.Hmi
                     Memo = "备注示例",
                 }
             };
-        }
-
-        /// <summary>兼容旧调用，默认 WorkOrder 示例数据。</summary>
-        public static IList<WorkOrderDto> CreateDesignSampleData() => CreateWorkOrderSampleData();
-
-        public static void BindDesignTimeDataSource(XtraReport report) =>
-            BindDesignTimeDataSource(report, PrintTemplateCatalog.DataSourceWorkOrder);
-
-        public static XtraReport LoadFromFile(string filePath)
-        {
-            if (string.IsNullOrWhiteSpace(filePath))
-                throw new ArgumentException("模板路径不能为空。", nameof(filePath));
-            if (!File.Exists(filePath))
-                throw new FileNotFoundException("找不到标签模板文件。", filePath);
-
-            var report = new XtraReport();
-            LoadLayoutSafe(report, filePath);
-            BindDesignTimeDataSource(report);
-            return report;
-        }
-
-        public static void SaveToFile(XtraReport report, string filePath)
-        {
-            if (report == null)
-                throw new ArgumentNullException(nameof(report));
-            if (string.IsNullOrWhiteSpace(filePath))
-                throw new ArgumentException("保存路径不能为空。", nameof(filePath));
-
-            LabelTemplateStorage.EnsureDirectoryExists();
-            var directory = Path.GetDirectoryName(filePath);
-            if (!string.IsNullOrEmpty(directory))
-                Directory.CreateDirectory(directory);
-
-            report.SaveLayout(filePath);
-        }
-
-        public static void SeedDefaultTemplatesIfEmpty()
-        {
-            LabelTemplateStorage.EnsureDirectoryExists();
-            if (LabelTemplateStorage.GetTemplateFiles().Count > 0)
-                return;
-
-            ExportTemplate(new RptStandardContainer(), PrintTemplateCatalog.StandardPack, PrintTemplateCatalog.DataSourceMfgOrder);
-            ExportTemplate(new RptDuplexContainer(), PrintTemplateCatalog.DuplexContainer, PrintTemplateCatalog.DataSourceWorkOrder);
-            ExportTemplate(new RptSimpleContainer(), PrintTemplateCatalog.SimpleContainer, PrintTemplateCatalog.DataSourceWorkOrder);
-            ExportTemplate(new RptMwContainer(), PrintTemplateCatalog.MwPack, PrintTemplateCatalog.DataSourceMfgOrder);
-            ExportTemplate(new RptSimpleOldContainer(), PrintTemplateCatalog.SimpleOldContainer, PrintTemplateCatalog.DataSourceWorkOrder);
-            ExportTemplate(new RptSimple2Container(), PrintTemplateCatalog.Simple2Container, PrintTemplateCatalog.DataSourceWorkOrder);
-        }
-
-        private static void ExportTemplate(XtraReport source, string name, string dataSourceName = null)
-        {
-            var path = LabelTemplateStorage.GetTemplatePath(name);
-            if (File.Exists(path))
-                return;
-
-            BindDesignTimeDataSource(source, dataSourceName);
-            source.SaveLayout(path);
         }
 
         public static XtraReport LoadForPrint(int printTemplateId, IList<WorkOrderDto> data)

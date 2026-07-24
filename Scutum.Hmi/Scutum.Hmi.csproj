@@ -23,7 +23,7 @@
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>3</ApplicationRevision>
+    <ApplicationRevision>4</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
@@ -61,10 +61,16 @@
     <ManifestKeyFile>Scutum.Hmi_TemporaryKey.pfx</ManifestKeyFile>
   </PropertyGroup>
   <PropertyGroup>
-    <GenerateManifests>true</GenerateManifests>
+    <GenerateManifests>false</GenerateManifests>
   </PropertyGroup>
   <PropertyGroup>
-    <SignManifests>true</SignManifests>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetZone>LocalIntranet</TargetZone>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Accessibility" />
@@ -172,10 +178,13 @@
     <Compile Include="FormPrintTemplateEdit.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FormPrintTemplateEdit.Designer.cs">
+      <DependentUpon>FormPrintTemplateEdit.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormPrintTemplateDesigner.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormYouthfulMsg.cs">
+    <Compile Include="FormMsg.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Services\ApiClient.cs" />
@@ -186,7 +195,6 @@
     <Compile Include="Services\PrintHistoryService.cs" />
     <Compile Include="Services\PrintTemplateAccess.cs" />
     <Compile Include="Services\PrintTemplateService.cs" />
-    <Compile Include="Services\PrintTemplateSyncService.cs" />
     <Compile Include="Services\TokenValidator.cs" />
     <Compile Include="Services\WorkOrderService.cs" />
     <Compile Include="UcPrintTemplate.cs">
@@ -213,48 +221,6 @@
     <Compile Include="UcPackage.Designer.cs">
       <DependentUpon>UcPackage.cs</DependentUpon>
     </Compile>
-    <Compile Include="RptSimpleContainer.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="RptSimpleContainer.Designer.cs">
-      <DependentUpon>RptSimpleContainer.cs</DependentUpon>
-    </Compile>
-    <Compile Include="RptMwContainer.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="RptMwContainer.Designer.cs">
-      <DependentUpon>RptMwContainer.cs</DependentUpon>
-    </Compile>
-    <Compile Include="RptSimple2Container.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="RptSimple2Container.Designer.cs">
-      <DependentUpon>RptSimple2Container.cs</DependentUpon>
-    </Compile>
-    <Compile Include="RptStandardContainer.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="RptStandardContainer.Designer.cs">
-      <DependentUpon>RptStandardContainer.cs</DependentUpon>
-    </Compile>
-    <Compile Include="RptSimpleOldContainer.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="RptSimpleOldContainer.Designer.cs">
-      <DependentUpon>RptSimpleOldContainer.cs</DependentUpon>
-    </Compile>
-    <Compile Include="RptDuplexContainer.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="RptDuplexContainer.Designer.cs">
-      <DependentUpon>RptDuplexContainer.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormLabelDesigner.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormLabelDesigner.Designer.cs">
-      <DependentUpon>FormLabelDesigner.cs</DependentUpon>
-    </Compile>
     <EmbeddedResource Include="FormMain.resx">
       <DependentUpon>FormMain.cs</DependentUpon>
     </EmbeddedResource>
@@ -271,27 +237,6 @@
     </Compile>
     <EmbeddedResource Include="FormLogin.resx">
       <DependentUpon>FormLogin.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="RptSimpleContainer.resx">
-      <DependentUpon>RptSimpleContainer.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="RptMwContainer.resx">
-      <DependentUpon>RptMwContainer.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="RptSimple2Container.resx">
-      <DependentUpon>RptSimple2Container.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="RptStandardContainer.resx">
-      <DependentUpon>RptStandardContainer.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="RptSimpleOldContainer.resx">
-      <DependentUpon>RptSimpleOldContainer.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="RptDuplexContainer.resx">
-      <DependentUpon>RptDuplexContainer.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormLabelDesigner.resx">
-      <DependentUpon>FormLabelDesigner.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UcPrintTemplate.resx">
       <DependentUpon>UcPrintTemplate.cs</DependentUpon>
@@ -310,6 +255,7 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Include="packages.config" />
+    <None Include="Properties\app.manifest" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

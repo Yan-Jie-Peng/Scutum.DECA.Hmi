@@ -49,7 +49,7 @@ namespace Scutum.Hmi
             }
             catch (Exception ex)
             {
-                FormYouthfulMsg.Warn(this, ex.Message, "打开设计器失败");
+                FormMsg.Warn(this, ex.Message, "打开设计器失败");
                 Close();
             }
         }
@@ -91,7 +91,7 @@ namespace Scutum.Hmi
             var report = panel?.Report;
             if (report == null)
             {
-                FormYouthfulMsg.Info(this, "当前没有可保存的报表。", "设计模板");
+                FormMsg.Info(this, "当前没有可保存的报表。", "设计模板");
                 return false;
             }
 
@@ -115,12 +115,12 @@ namespace Scutum.Hmi
                 if (panel != null)
                     panel.ReportState = ReportState.Saved;
 
-                FormYouthfulMsg.Success(this, "模板已保存，打印页马上就能用了。", "保存成功");
+                FormMsg.Success(this, "模板已保存，打印页马上就能用了。", "保存成功");
                 return true;
             }
             catch (Exception ex)
             {
-                FormYouthfulMsg.Warn(this, ex.Message, "保存失败");
+                FormMsg.Warn(this, ex.Message, "保存失败");
                 return false;
             }
         }
@@ -129,7 +129,7 @@ namespace Scutum.Hmi
         {
             if (_hasUnsavedChanges)
             {
-                var result = FormYouthfulMsg.ConfirmYesNoCancel(
+                var result = FormMsg.ConfirmYesNoCancel(
                     this,
                     "当前模板还有未保存的修改，要先存一下吗？",
                     "先别走");
