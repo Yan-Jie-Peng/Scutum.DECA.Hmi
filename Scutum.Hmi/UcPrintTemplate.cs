@@ -255,7 +255,7 @@ namespace Scutum.Hmi
             gridView1.Columns.AddVisible(nameof(PrintTemplateDto.PrintTemplateName), "模板名称");
             gridView1.Columns.AddVisible(nameof(PrintTemplateDto.DataSourceName), "数据源");
             gridView1.Columns.AddVisible(nameof(PrintTemplateDto.FileName), "模板路径");
-            gridView1.Columns.AddVisible(nameof(PrintTemplateDto.Memo), "备注");
+            gridView1.Columns.AddVisible(nameof(PrintTemplateDto.Memo), "白名单");
 
             _actionButtons = new RepositoryItemButtonEdit();
             _actionButtons.TextEditStyle = TextEditStyles.HideTextEditor;

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using DevExpress.XtraEditors;
 using Scutum.Hmi.Api;
+using Scutum.Hmi.Services;
 
 namespace Scutum.Hmi
 {
@@ -53,7 +54,8 @@ namespace Scutum.Hmi
             IList<PrintTemplateDto> templates,
             int? preferredTemplateId = null)
         {
-            var list = templates ?? new List<PrintTemplateDto>();
+            // 打印端按本机 CPUID 过滤白名单；标签设计列表不走此绑定
+            var list = PrintTemplateAccess.FilterForCurrentClient(templates);
             lookUp.Properties.DataSource = list;
             lookUp.Properties.DisplayMember = nameof(PrintTemplateDto.PrintTemplateName);
             lookUp.Properties.ValueMember = nameof(PrintTemplateDto.PrintTemplateId);

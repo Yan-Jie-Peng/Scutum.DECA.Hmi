@@ -59,13 +59,10 @@ namespace Scutum.Hmi
             var detail = PrintTemplateService.GetById(_printTemplateId);
             if (detail?.TemplateFile != null && detail.TemplateFile.Length > 0)
             {
-                using (var ms = new MemoryStream(detail.TemplateFile))
-                {
-                    var report = new XtraReport();
-                    report.LoadLayout(ms);
-                    LabelReportHelper.BindDesignTimeDataSource(report, _dataSourceName);
-                    return report;
-                }
+                var report = new XtraReport();
+                LabelReportHelper.LoadLayoutSafe(report, detail.TemplateFile);
+                LabelReportHelper.BindDesignTimeDataSource(report, _dataSourceName);
+                return report;
             }
 
             return LabelReportHelper.CreateNewReport(_dataSourceName);

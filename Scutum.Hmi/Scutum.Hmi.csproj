@@ -127,12 +127,15 @@
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Api\AreaDto.cs" />
     <Compile Include="Api\MfgOrderDto.cs" />
+    <Compile Include="Api\OrderTypeCodes.cs" />
+    <Compile Include="Api\PrintHistoryDto.cs" />
     <Compile Include="Api\PrintTemplateCatalog.cs" />
     <Compile Include="Api\PrintTemplateDto.cs" />
     <Compile Include="Api\TemplateCustomFieldDto.cs" />
@@ -176,9 +179,12 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Services\ApiClient.cs" />
+    <Compile Include="Services\ClientIdentityHelper.cs" />
     <Compile Include="Services\DataPermissionService.cs" />
     <Compile Include="Services\FactoryModelService.cs" />
     <Compile Include="Services\MfgOrderService.cs" />
+    <Compile Include="Services\PrintHistoryService.cs" />
+    <Compile Include="Services\PrintTemplateAccess.cs" />
     <Compile Include="Services\PrintTemplateService.cs" />
     <Compile Include="Services\PrintTemplateSyncService.cs" />
     <Compile Include="Services\TokenValidator.cs" />
@@ -188,6 +194,12 @@
     </Compile>
     <Compile Include="UcPrintTemplate.Designer.cs">
       <DependentUpon>UcPrintTemplate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UcPrintHistory.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UcPrintHistory.Designer.cs">
+      <DependentUpon>UcPrintHistory.cs</DependentUpon>
     </Compile>
     <Compile Include="UcContainer.cs">
       <SubType>UserControl</SubType>
@@ -283,6 +295,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UcPrintTemplate.resx">
       <DependentUpon>UcPrintTemplate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UcPrintHistory.resx">
+      <DependentUpon>UcPrintHistory.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UcPackage.resx">
       <DependentUpon>UcPackage.cs</DependentUpon>

@@ -48,8 +48,20 @@ namespace Scutum.Hmi
             StyleInput(txtPassword);
             StylePrimaryButton(btnLogin);
             StyleGhostButton(btnQuit);
+            StyleCpuIdLabel();
 
             ApplyRoundedCorners(16);
+        }
+
+        private void StyleCpuIdLabel()
+        {
+            lblCpuId.Appearance.Font = new Font("微软雅黑", 8.5F);
+            lblCpuId.Appearance.ForeColor = TextHint;
+            lblCpuId.Appearance.Options.UseFont = true;
+            lblCpuId.Appearance.Options.UseForeColor = true;
+            lblCpuId.Appearance.Options.UseTextOptions = true;
+            lblCpuId.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            lblCpuId.ToolTip = "点击复制本机 CPUID，用于模板白名单";
         }
 
         private void StyleBrandPanel()
@@ -234,6 +246,7 @@ namespace Scutum.Hmi
             AttachDragHandlers(lblSubtitle);
             AttachDragHandlers(lblFieldUser);
             AttachDragHandlers(lblFieldPassword);
+            // lblCpuId 可点击复制，不挂拖拽
         }
 
         private void AttachDragHandlers(Control control)
@@ -343,6 +356,7 @@ namespace Scutum.Hmi
         private void FormLogin_Load(object sender, System.EventArgs e)
         {
             ApplyRoundedCorners(16);
+            BindCpuId();
 
             if (!string.IsNullOrEmpty(GlobalArgs.UserCode))
             {
@@ -352,6 +366,32 @@ namespace Scutum.Hmi
             else
             {
                 txtUserCode.Focus();
+            }
+        }
+
+        private void BindCpuId()
+        {
+            var cpuId = ClientIdentityHelper.GetCpuId();
+            lblCpuId.Text = string.IsNullOrEmpty(cpuId)
+                ? "本机 CPUID：无法读取"
+                : "本机 CPUID：" + cpuId;
+            lblCpuId.Tag = cpuId;
+        }
+
+        private void lblCpuId_Click(object sender, System.EventArgs e)
+        {
+            var cpuId = lblCpuId.Tag as string;
+            if (string.IsNullOrEmpty(cpuId))
+                return;
+
+            try
+            {
+                Clipboard.SetText(cpuId);
+                lblCpuId.Text = "已复制 CPUID：" + cpuId;
+            }
+            catch
+            {
+                // 剪贴板偶发占用，忽略
             }
         }
     }

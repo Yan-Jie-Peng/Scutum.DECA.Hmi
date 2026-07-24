@@ -177,7 +177,10 @@ namespace Scutum.Hmi
             itemDs.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 2, 2);
             StyleLayoutItem(itemDs);
 
-            var itemMemo = root.AddItem("备注", _txtMemo);
+            _txtMemo.Properties.NullValuePrompt = "CPUID，逗号分隔；空=不限制";
+            _txtMemo.Properties.NullValuePromptShowForEmptyValue = true;
+
+            var itemMemo = root.AddItem("白名单", _txtMemo);
             itemMemo.TextAlignMode = TextAlignModeItem.CustomSize;
             itemMemo.TextSize = new Size(72, 21);
             itemMemo.SizeConstraintsType = SizeConstraintsType.Custom;

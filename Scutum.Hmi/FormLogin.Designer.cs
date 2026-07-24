@@ -33,6 +33,7 @@
             this.lblBrandHint = new DevExpress.XtraEditors.LabelControl();
             this.imgLogo = new DevExpress.XtraEditors.PictureEdit();
             this.panelForm = new DevExpress.XtraEditors.PanelControl();
+            this.lblCpuId = new DevExpress.XtraEditors.LabelControl();
             this.btnQuit = new DevExpress.XtraEditors.SimpleButton();
             this.btnLogin = new DevExpress.XtraEditors.SimpleButton();
             this.txtPassword = new DevExpress.XtraEditors.TextEdit();
@@ -92,6 +93,7 @@
             // panelForm
             // 
             this.panelForm.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            this.panelForm.Controls.Add(this.lblCpuId);
             this.panelForm.Controls.Add(this.btnQuit);
             this.panelForm.Controls.Add(this.btnLogin);
             this.panelForm.Controls.Add(this.txtPassword);
@@ -106,6 +108,19 @@
             this.panelForm.Name = "panelForm";
             this.panelForm.Size = new System.Drawing.Size(440, 460);
             this.panelForm.TabIndex = 1;
+            // 
+            // lblCpuId
+            // 
+            this.lblCpuId.Appearance.Options.UseTextOptions = true;
+            this.lblCpuId.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.lblCpuId.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            this.lblCpuId.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.lblCpuId.Location = new System.Drawing.Point(48, 430);
+            this.lblCpuId.Name = "lblCpuId";
+            this.lblCpuId.Size = new System.Drawing.Size(344, 20);
+            this.lblCpuId.TabIndex = 9;
+            this.lblCpuId.Text = "本机 CPUID：读取中…";
+            this.lblCpuId.Click += new System.EventHandler(this.lblCpuId_Click);
             // 
             // btnQuit
             // 
@@ -236,5 +251,6 @@
         private DevExpress.XtraEditors.TextEdit txtPassword;
         private DevExpress.XtraEditors.SimpleButton btnLogin;
         private DevExpress.XtraEditors.SimpleButton btnQuit;
+        private DevExpress.XtraEditors.LabelControl lblCpuId;
     }
 }

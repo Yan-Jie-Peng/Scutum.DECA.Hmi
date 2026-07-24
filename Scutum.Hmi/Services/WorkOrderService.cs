@@ -78,20 +78,6 @@ namespace Scutum.Hmi.Services
             AddContainsFilter(filters, "WorkOrderNo", workOrderNo);
             AddContainsFilter(filters, "ProductCode", productCode);
 
-            // 排除「创建」(100)、「下达」(200)
-            filters.Add(new QueryFilter
-            {
-                FieldName = "WorkOrderStatus",
-                FieldValues = new List<string> { "100" },
-                Operator = QueryFilterOperator.DoesNotEqual,
-            });
-            filters.Add(new QueryFilter
-            {
-                FieldName = "WorkOrderStatus",
-                FieldValues = new List<string> { "200" },
-                Operator = QueryFilterOperator.DoesNotEqual,
-            });
-
             return filters;
         }
 

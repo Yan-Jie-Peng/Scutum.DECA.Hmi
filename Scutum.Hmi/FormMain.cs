@@ -56,6 +56,7 @@ namespace Scutum.Hmi
             StyleNavButton(btnNavHome, "主页", CreateHomeIcon);
             StyleNavButton(btnNavContainer, "周转箱标签", CreateContainerIcon);
             StyleNavButton(btnNavPackage, "包装箱标签", CreatePackageIcon);
+            StyleNavButton(btnNavHistory, "打印记录", CreateHistoryIcon);
             StyleNavButton(btnNavDesign, "标签设计", CreateDesignIcon);
 
             panelNav.Resize += (s, e) => LayoutNavButtons();
@@ -128,14 +129,14 @@ namespace Scutum.Hmi
         {
             const int topGap = 28;
             const int sideGap = 24;
-            const int buttonGap = 14;
-            const int buttonHeight = 130;
+            const int buttonGap = 12;
+            const int buttonHeight = 112;
 
             int width = Math.Max(120, panelNav.ClientSize.Width - sideGap * 2);
             int x = sideGap;
             int y = topGap;
 
-            foreach (var button in new[] { btnNavHome, btnNavContainer, btnNavPackage, btnNavDesign })
+            foreach (var button in new[] { btnNavHome, btnNavContainer, btnNavPackage, btnNavHistory, btnNavDesign })
             {
                 button.SetBounds(x, y, width, buttonHeight);
                 y += buttonHeight + buttonGap;
@@ -213,6 +214,27 @@ namespace Scutum.Hmi
                     g.FillRectangle(brush, body);
                     g.DrawRectangle(pen, body);
                     g.DrawLine(pen, 24, 16, 24, 38);
+                }
+            });
+        }
+
+        private static Image CreateHistoryIcon(Color color)
+        {
+            return DrawIcon(48, g =>
+            {
+                using (var pen = new Pen(color, 2.4f))
+                using (var brush = new SolidBrush(Color.FromArgb(40, color)))
+                {
+                    var page = new Rectangle(12, 10, 22, 28);
+                    g.FillRectangle(brush, page);
+                    g.DrawRectangle(pen, page);
+                    g.DrawLine(pen, 16, 18, 30, 18);
+                    g.DrawLine(pen, 16, 24, 30, 24);
+                    g.DrawLine(pen, 16, 30, 26, 30);
+
+                    g.DrawArc(pen, 26, 26, 14, 14, 220, 280);
+                    g.DrawLine(pen, 33, 33, 33, 29);
+                    g.DrawLine(pen, 33, 33, 36, 33);
                 }
             });
         }
@@ -304,6 +326,7 @@ namespace Scutum.Hmi
 
             var btnContainer = CreateHomeTile("周转箱标签打印", "工单扫码 · 一键出标", btnContainerPrint_Click);
             var btnPackage = CreateHomeTile("包装箱标签打印", "包装装箱 · 快速出标", btnPackagePrint_Click);
+            var btnHistory = CreateHomeTile("打印记录", "历史追溯 · 按单查询", btnPrintHistory_Click);
             var btnDesign = CreateHomeTile("标签设计", "模板设计 · 随改随用", btnLabelDesigner_Click);
 
             root.Controls.Add(lblEyebrow);
@@ -311,11 +334,12 @@ namespace Scutum.Hmi
             root.Controls.Add(lblSub);
             root.Controls.Add(btnContainer);
             root.Controls.Add(btnPackage);
+            root.Controls.Add(btnHistory);
             root.Controls.Add(btnDesign);
             root.Controls.Add(lblHint);
 
-            root.Resize += (s, e) => LayoutHome(root, lblEyebrow, lblHello, lblSub, btnContainer, btnPackage, btnDesign, lblHint);
-            LayoutHome(root, lblEyebrow, lblHello, lblSub, btnContainer, btnPackage, btnDesign, lblHint);
+            root.Resize += (s, e) => LayoutHome(root, lblEyebrow, lblHello, lblSub, btnContainer, btnPackage, btnHistory, btnDesign, lblHint);
+            LayoutHome(root, lblEyebrow, lblHello, lblSub, btnContainer, btnPackage, btnHistory, btnDesign, lblHint);
 
             return root;
         }
@@ -375,6 +399,7 @@ namespace Scutum.Hmi
             Control tile1,
             Control tile2,
             Control tile3,
+            Control tile4,
             Control hint)
         {
             const int left = 48;
@@ -385,13 +410,14 @@ namespace Scutum.Hmi
             sub.SetBounds(left, 118, width, 28);
 
             int tileTop = 180;
-            int tileHeight = 88;
-            int gap = 16;
+            int tileHeight = 80;
+            int gap = 14;
             tile1.SetBounds(left, tileTop, width, tileHeight);
             tile2.SetBounds(left, tileTop + tileHeight + gap, width, tileHeight);
             tile3.SetBounds(left, tileTop + (tileHeight + gap) * 2, width, tileHeight);
+            tile4.SetBounds(left, tileTop + (tileHeight + gap) * 3, width, tileHeight);
 
-            hint.SetBounds(left, tileTop + (tileHeight + gap) * 3 + 12, width, 24);
+            hint.SetBounds(left, tileTop + (tileHeight + gap) * 4 + 12, width, 24);
         }
 
         private void HomePanel_Paint(object sender, PaintEventArgs e)
@@ -415,6 +441,12 @@ namespace Scutum.Hmi
         {
             SetActiveNav(btnNavPackage);
             ShowUc(new UcPackage());
+        }
+
+        private void btnPrintHistory_Click(object sender, EventArgs e)
+        {
+            SetActiveNav(btnNavHistory);
+            ShowUc(new UcPrintHistory());
         }
 
         private void btnLabelDesigner_Click(object sender, EventArgs e)

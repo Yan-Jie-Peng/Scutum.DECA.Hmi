@@ -617,6 +617,15 @@ namespace Scutum.Hmi
         {
             try
             {
+                if (!(gridView1.GetFocusedRow() is WorkOrderDto order) || order.WorkOrderId <= 0)
+                {
+                    FormYouthfulMsg.Warn(this, "请先在列表中选择工单，以便记录打印历史。", "还差一点");
+                    return;
+                }
+
+                if (!LabelPrintPageHelper.TryGetSelectedTemplate(this, cbxLabelTemplate.EditValue, out int printTemplateId))
+                    return;
+
                 var report = BuildReport();
                 if (report == null) return;
                 report.CreateDocument();
@@ -626,6 +635,20 @@ namespace Scutum.Hmi
                     if (printDialog.ShowDialog(FindForm()) != DialogResult.OK) return;
                     report.PrintingSystem.PageSettings.PrinterName = printDialog.PrinterSettings.PrinterName;
                     report.Print();
+                }
+
+                var pageCount = report.Pages.Count > 0 ? report.Pages.Count : 1;
+                try
+                {
+                    PrintHistoryService.Create(
+                        printTemplateId,
+                        OrderTypeCodes.WorkOrder,
+                        order.WorkOrderId,
+                        pageCount);
+                }
+                catch (Exception ex)
+                {
+                    FormYouthfulMsg.Warn(this, "标签已打印，但打印记录提交失败：\n" + ex.Message, "打印记录");
                 }
             }
             catch (Exception ex)

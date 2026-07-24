@@ -32,6 +32,7 @@
             this.ucContainer = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormContainer();
             this.panelNav = new DevExpress.XtraEditors.PanelControl();
             this.btnNavDesign = new DevExpress.XtraEditors.SimpleButton();
+            this.btnNavHistory = new DevExpress.XtraEditors.SimpleButton();
             this.btnNavPackage = new DevExpress.XtraEditors.SimpleButton();
             this.btnNavContainer = new DevExpress.XtraEditors.SimpleButton();
             this.btnNavHome = new DevExpress.XtraEditors.SimpleButton();
@@ -55,6 +56,7 @@
             // 
             this.panelNav.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             this.panelNav.Controls.Add(this.btnNavDesign);
+            this.panelNav.Controls.Add(this.btnNavHistory);
             this.panelNav.Controls.Add(this.btnNavPackage);
             this.panelNav.Controls.Add(this.btnNavContainer);
             this.panelNav.Controls.Add(this.btnNavHome);
@@ -66,18 +68,27 @@
             // 
             // btnNavDesign
             // 
-            this.btnNavDesign.Location = new System.Drawing.Point(24, 460);
+            this.btnNavDesign.Location = new System.Drawing.Point(24, 544);
             this.btnNavDesign.Name = "btnNavDesign";
-            this.btnNavDesign.Size = new System.Drawing.Size(192, 130);
-            this.btnNavDesign.TabIndex = 3;
+            this.btnNavDesign.Size = new System.Drawing.Size(192, 112);
+            this.btnNavDesign.TabIndex = 4;
             this.btnNavDesign.Text = "标签设计";
             this.btnNavDesign.Click += new System.EventHandler(this.btnLabelDesigner_Click);
             // 
+            // btnNavHistory
+            // 
+            this.btnNavHistory.Location = new System.Drawing.Point(24, 420);
+            this.btnNavHistory.Name = "btnNavHistory";
+            this.btnNavHistory.Size = new System.Drawing.Size(192, 112);
+            this.btnNavHistory.TabIndex = 3;
+            this.btnNavHistory.Text = "打印记录";
+            this.btnNavHistory.Click += new System.EventHandler(this.btnPrintHistory_Click);
+            // 
             // btnNavPackage
             // 
-            this.btnNavPackage.Location = new System.Drawing.Point(24, 316);
+            this.btnNavPackage.Location = new System.Drawing.Point(24, 296);
             this.btnNavPackage.Name = "btnNavPackage";
-            this.btnNavPackage.Size = new System.Drawing.Size(192, 130);
+            this.btnNavPackage.Size = new System.Drawing.Size(192, 112);
             this.btnNavPackage.TabIndex = 2;
             this.btnNavPackage.Text = "包装箱标签";
             this.btnNavPackage.Click += new System.EventHandler(this.btnPackagePrint_Click);
@@ -86,7 +97,7 @@
             // 
             this.btnNavContainer.Location = new System.Drawing.Point(24, 172);
             this.btnNavContainer.Name = "btnNavContainer";
-            this.btnNavContainer.Size = new System.Drawing.Size(192, 130);
+            this.btnNavContainer.Size = new System.Drawing.Size(192, 112);
             this.btnNavContainer.TabIndex = 1;
             this.btnNavContainer.Text = "周转箱标签";
             this.btnNavContainer.Click += new System.EventHandler(this.btnContainerPrint_Click);
@@ -95,7 +106,7 @@
             // 
             this.btnNavHome.Location = new System.Drawing.Point(24, 28);
             this.btnNavHome.Name = "btnNavHome";
-            this.btnNavHome.Size = new System.Drawing.Size(192, 130);
+            this.btnNavHome.Size = new System.Drawing.Size(192, 112);
             this.btnNavHome.TabIndex = 0;
             this.btnNavHome.Text = "主页";
             this.btnNavHome.Click += new System.EventHandler(this.btnNavHome_Click);
@@ -143,6 +154,7 @@
         private DevExpress.XtraEditors.SimpleButton btnNavHome;
         private DevExpress.XtraEditors.SimpleButton btnNavContainer;
         private DevExpress.XtraEditors.SimpleButton btnNavPackage;
+        private DevExpress.XtraEditors.SimpleButton btnNavHistory;
         private DevExpress.XtraEditors.SimpleButton btnNavDesign;
         private DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl fluentDesignFormControl1;
         private DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager fluentFormDefaultManager1;
