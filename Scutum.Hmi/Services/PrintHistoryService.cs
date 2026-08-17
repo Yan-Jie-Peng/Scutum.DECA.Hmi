@@ -29,6 +29,8 @@ namespace Scutum.Hmi.Services
 
         public static QueryResult<PrintHistoryDto> Search(
             string orderNo = null,
+            int? areaId = null,
+            string productCode = null,
             DateTime? printedFrom = null,
             DateTime? printedTo = null,
             int pageIndex = 1,
@@ -40,8 +42,28 @@ namespace Scutum.Hmi.Services
             {
                 filters.Add(new QueryFilter
                 {
-                    FieldName = "OrderNo",
+                    FieldName = "MfgOrderNo",
                     FieldValues = new List<string> { orderNo.Trim() },
+                    Operator = QueryFilterOperator.Contains,
+                });
+            }
+
+            if (areaId.HasValue && areaId.Value > 0)
+            {
+                filters.Add(new QueryFilter
+                {
+                    FieldName = "AreaId",
+                    FieldValues = new List<string> { areaId.Value.ToString() },
+                    Operator = QueryFilterOperator.Equals,
+                });
+            }
+
+            if (!string.IsNullOrWhiteSpace(productCode))
+            {
+                filters.Add(new QueryFilter
+                {
+                    FieldName = "ProductCode",
+                    FieldValues = new List<string> { productCode.Trim() },
                     Operator = QueryFilterOperator.Contains,
                 });
             }

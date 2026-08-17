@@ -59,6 +59,8 @@ namespace Scutum.Hmi
             StyleLayoutItemLabels();
 
             StyleTextEdit(txtOrderNo);
+            StyleTextEdit(txtFilterProductCode);
+            StyleLookUp(cbxArea);
             StyleDateEdit(dtPrintedFrom);
             StyleDateEdit(dtPrintedTo);
             StylePrimaryButton(btnSearch);
@@ -142,6 +144,21 @@ namespace Scutum.Hmi
 
             edit.Properties.CalendarTimeProperties.Appearance.Font = font;
             edit.Properties.CalendarTimeProperties.Appearance.Options.UseFont = true;
+        }
+
+        private void StyleLookUp(LookUpEdit edit)
+        {
+            StyleTextEdit(edit);
+            var font = new Font("微软雅黑", 10F);
+            edit.Properties.AppearanceDropDown.Font = font;
+            edit.Properties.AppearanceDropDown.ForeColor = TextMain;
+            edit.Properties.AppearanceDropDown.BackColor = PanelBg;
+            edit.Properties.AppearanceDropDown.Options.UseFont = true;
+            edit.Properties.AppearanceDropDown.Options.UseForeColor = true;
+            edit.Properties.AppearanceDropDown.Options.UseBackColor = true;
+            edit.Properties.DropDownItemHeight = 28;
+            edit.Properties.ShowHeader = false;
+            edit.Properties.ShowFooter = false;
         }
 
         private void StyleCalendarPart(AppearanceObject appearance, Font font)
@@ -252,6 +269,16 @@ namespace Scutum.Hmi
 
         private void UcPrintHistory_Load(object sender, EventArgs e)
         {
+            try
+            {
+                LabelLookupHelper.BindAreaLookUp(cbxArea, FactoryModelService.GetAreas(), includeAll: true);
+            }
+            catch (Exception ex)
+            {
+                XtraMessageBox.Show(this, ex.Message, "加载车间", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                LabelLookupHelper.BindAreaLookUp(cbxArea, null, includeAll: true);
+            }
+
             SetupGridColumns();
             SearchHistory(resetPage: true);
         }
@@ -259,7 +286,9 @@ namespace Scutum.Hmi
         private void SetupGridColumns()
         {
             gridView1.Columns.Clear();
-            gridView1.Columns.AddVisible(nameof(PrintHistoryDto.OrderNo), "单据号");
+            gridView1.Columns.AddVisible(nameof(PrintHistoryDto.MfgOrderNo), "ERP工单号");
+            gridView1.Columns.AddVisible(nameof(PrintHistoryDto.AreaName), "车间");
+            gridView1.Columns.AddVisible(nameof(PrintHistoryDto.ProductCode), "产品编码");
             gridView1.Columns.AddVisible(nameof(PrintHistoryDto.OrderTypeName), "单据类型");
             gridView1.Columns.AddVisible(nameof(PrintHistoryDto.PrintTemplateName), "打印模板");
             gridView1.Columns.AddVisible(nameof(PrintHistoryDto.PageCount), "页数");
@@ -304,6 +333,8 @@ namespace Scutum.Hmi
             {
                 var result = PrintHistoryService.Search(
                     txtOrderNo.Text,
+                    GetSelectedAreaId(),
+                    txtFilterProductCode.Text,
                     GetDateOrNull(dtPrintedFrom),
                     GetDateOrNull(dtPrintedTo),
                     _pageIndex,
@@ -331,6 +362,15 @@ namespace Scutum.Hmi
             if (value == DateTime.MinValue)
                 return null;
             return value;
+        }
+
+        private int? GetSelectedAreaId()
+        {
+            if (cbxArea.EditValue == null)
+                return null;
+            if (int.TryParse(cbxArea.EditValue.ToString(), out var areaId) && areaId > 0)
+                return areaId;
+            return null;
         }
 
         private void UpdatePagerUi(int totalCount = 0)

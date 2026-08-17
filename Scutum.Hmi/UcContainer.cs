@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Drawing.Printing;
 using System.Linq;
 using System.Windows.Forms;
+using DevExpress.Data;
 using DevExpress.LookAndFeel;
 using DevExpress.Utils;
 using DevExpress.XtraEditors;
@@ -34,15 +35,14 @@ namespace Scutum.Hmi
             nameof(WorkOrderDto.CpltQty),
         };
 
-        // 剩余宽度按 车间:工作中心:产品名称 = 1:1:2 分配
+        // 剩余宽度按 工作中心:产品名称 = 1:2 分配
         private static readonly string[] FlexibleWidthFields =
         {
-            nameof(WorkOrderDto.AreaName),
             nameof(WorkOrderDto.WorkCenterName),
             nameof(WorkOrderDto.ProductName),
         };
 
-        private static readonly int[] FlexibleWidthWeights = { 1, 1, 2 };
+        private static readonly int[] FlexibleWidthWeights = { 1, 2 };
 
         private static readonly Color Accent = Color.FromArgb(236, 42, 58);
         private static readonly Color AccentHover = Color.FromArgb(255, 68, 84);
@@ -56,9 +56,11 @@ namespace Scutum.Hmi
         private static readonly Color TextLabel = Color.FromArgb(70, 76, 90);
         private static readonly Color GridAlt = Color.FromArgb(248, 249, 252);
         private static readonly Color GridHeader = Color.FromArgb(245, 246, 250);
+        private static readonly Color GridSelected = Color.FromArgb(255, 205, 212);
         private static readonly Color SecondaryBtnBg = Color.FromArgb(241, 243, 248);
 
         private bool _loadingRow;
+        private bool _syncingSelection;
         private int _pageIndex = 1;
         private int _pageCount;
         private GridControl _gridCustomFields;
@@ -301,6 +303,10 @@ namespace Scutum.Hmi
             gridView1.OptionsView.EnableAppearanceEvenRow = true;
             gridView1.OptionsView.ShowIndicator = false;
             gridView1.OptionsSelection.EnableAppearanceFocusedCell = false;
+            gridView1.OptionsSelection.MultiSelect = true;
+            gridView1.OptionsSelection.MultiSelectMode = GridMultiSelectMode.CheckBoxRowSelect;
+            gridView1.OptionsSelection.ShowCheckBoxSelectorInColumnHeader = DefaultBoolean.False;
+            gridView1.OptionsSelection.ShowCheckBoxSelectorInGroupRow = DefaultBoolean.False;
             gridView1.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.None;
             gridView1.RowHeight = 36;
 
@@ -312,12 +318,12 @@ namespace Scutum.Hmi
             gridView1.Appearance.EvenRow.BackColor = GridAlt;
             gridView1.Appearance.EvenRow.Options.UseBackColor = true;
 
-            gridView1.Appearance.FocusedRow.BackColor = InputFocus;
+            gridView1.Appearance.FocusedRow.BackColor = GridSelected;
             gridView1.Appearance.FocusedRow.ForeColor = TextMain;
             gridView1.Appearance.FocusedRow.Options.UseBackColor = true;
             gridView1.Appearance.FocusedRow.Options.UseForeColor = true;
 
-            gridView1.Appearance.SelectedRow.BackColor = InputFocus;
+            gridView1.Appearance.SelectedRow.BackColor = GridSelected;
             gridView1.Appearance.SelectedRow.ForeColor = TextMain;
             gridView1.Appearance.SelectedRow.Options.UseBackColor = true;
             gridView1.Appearance.SelectedRow.Options.UseForeColor = true;
@@ -328,6 +334,28 @@ namespace Scutum.Hmi
             gridView1.Appearance.HeaderPanel.Options.UseBackColor = true;
             gridView1.Appearance.HeaderPanel.Options.UseForeColor = true;
             gridView1.Appearance.HeaderPanel.Options.UseFont = true;
+
+            gridView1.CustomDrawColumnHeader -= gridView1_CustomDrawColumnHeader;
+            gridView1.CustomDrawColumnHeader += gridView1_CustomDrawColumnHeader;
+            ClearCheckBoxSelectorCaption();
+        }
+
+        private void ClearCheckBoxSelectorCaption()
+        {
+            var col = gridView1.Columns.ColumnByFieldName(GridView.CheckBoxSelectorColumnName);
+            if (col == null)
+                return;
+            col.Caption = string.Empty;
+            col.CustomizationCaption = string.Empty;
+            col.OptionsColumn.ShowCaption = false;
+        }
+
+        private void gridView1_CustomDrawColumnHeader(object sender, ColumnHeaderCustomDrawEventArgs e)
+        {
+            if (e.Column == null || e.Column.FieldName != GridView.CheckBoxSelectorColumnName)
+                return;
+
+            e.Info.Caption = string.Empty;
         }
 
         private void UcContainer_Load(object sender, EventArgs e)
@@ -351,17 +379,19 @@ namespace Scutum.Hmi
 
             try
             {
-                LabelLookupHelper.BindAreaLookUp(cbxArea, FactoryModelService.GetAreas());
+                LabelLookupHelper.BindAreaLookUp(cbxArea, FactoryModelService.GetAreas(), includeAll: false);
             }
             catch (Exception ex)
             {
                 XtraMessageBox.Show(this, ex.Message, "加载车间", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                LabelLookupHelper.BindAreaLookUp(cbxArea, null);
+                LabelLookupHelper.BindAreaLookUp(cbxArea, null, includeAll: false);
             }
+
+            cbxArea.Properties.AllowNullInput = DefaultBoolean.False;
 
             SetupGridColumns();
             SetupCustomFieldsUi();
-            gridView1.FocusedRowChanged += gridView1_FocusedRowChanged;
+            gridView1.SelectionChanged += gridView1_SelectionChanged;
             gridView1.CustomColumnDisplayText += gridView1_CustomColumnDisplayText;
             cbxLabelTemplate.EditValueChanged += cbxLabelTemplate_EditValueChanged;
             UpdatePagerUi();
@@ -427,7 +457,6 @@ namespace Scutum.Hmi
         private void SetupGridColumns()
         {
             gridView1.Columns.Clear();
-            gridView1.Columns.AddVisible(nameof(WorkOrderDto.AreaName), "车间");
             gridView1.Columns.AddVisible(nameof(WorkOrderDto.WorkCenterName), "工作中心");
             gridView1.Columns.AddVisible(nameof(WorkOrderDto.MfgOrderNo), "ERP工单号");
             gridView1.Columns.AddVisible(nameof(WorkOrderDto.WorkOrderNo), "工单号");
@@ -452,6 +481,8 @@ namespace Scutum.Hmi
                 col.AppearanceHeader.TextOptions.Trimming = fullDisplay ? Trimming.None : Trimming.EllipsisCharacter;
                 col.AppearanceHeader.Options.UseTextOptions = true;
             }
+
+            ClearCheckBoxSelectorCaption();
         }
 
         private void ApplyColumnLayout()
@@ -532,11 +563,18 @@ namespace Scutum.Hmi
                 e.DisplayText = option.Name;
         }
 
-        private void btnSearch_Click(object sender, EventArgs e) => SearchWorkOrders(resetPage: true);
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            if (!EnsureAreaSelected())
+                return;
+            SearchWorkOrders(resetPage: true);
+        }
 
         private void btnPrevPage_Click(object sender, EventArgs e)
         {
             if (_pageIndex <= 1)
+                return;
+            if (!EnsureAreaSelected())
                 return;
             _pageIndex--;
             SearchWorkOrders(resetPage: false);
@@ -546,8 +584,20 @@ namespace Scutum.Hmi
         {
             if (_pageCount > 0 && _pageIndex >= _pageCount)
                 return;
+            if (!EnsureAreaSelected())
+                return;
             _pageIndex++;
             SearchWorkOrders(resetPage: false);
+        }
+
+        private bool EnsureAreaSelected()
+        {
+            if (GetSelectedAreaId().HasValue)
+                return true;
+
+            XtraMessageBox.Show(this, "请选择车间。", "查询工单", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            cbxArea.Focus();
+            return false;
         }
 
         private void SearchWorkOrders(bool resetPage)
@@ -555,10 +605,28 @@ namespace Scutum.Hmi
             if (resetPage)
                 _pageIndex = 1;
 
+            var areaId = GetSelectedAreaId();
+            if (!areaId.HasValue)
+            {
+                _loadingRow = true;
+                try
+                {
+                    gridControl1.DataSource = new System.Collections.Generic.List<WorkOrderDto>();
+                    gridView1.ClearSelection();
+                    ClearPrintOrderInfo();
+                }
+                finally
+                {
+                    _loadingRow = false;
+                }
+                UpdatePagerUi(0);
+                return;
+            }
+
             try
             {
                 var result = WorkOrderService.Search(
-                    GetSelectedAreaId(),
+                    areaId,
                     txtFilterWorkCenter.Text,
                     txtFilterMfgOrderNo.Text,
                     txtFilterWorkOrderNo.Text,
@@ -571,7 +639,18 @@ namespace Scutum.Hmi
                 if (_pageCount <= 0 && result.TotalCount > 0)
                     _pageCount = (result.TotalCount + PageSize - 1) / PageSize;
 
-                gridControl1.DataSource = result.Collection ?? new System.Collections.Generic.List<WorkOrderDto>();
+                _loadingRow = true;
+                try
+                {
+                    gridControl1.DataSource = result.Collection ?? new System.Collections.Generic.List<WorkOrderDto>();
+                    gridView1.ClearSelection();
+                    ClearPrintOrderInfo();
+                }
+                finally
+                {
+                    _loadingRow = false;
+                }
+
                 ApplyColumnLayout();
                 UpdatePagerUi(result.TotalCount);
             }
@@ -590,13 +669,34 @@ namespace Scutum.Hmi
             btnNextPage.Enabled = _pageCount > 0 && _pageIndex < _pageCount;
         }
 
-        private void gridView1_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e)
+        private void gridView1_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (_loadingRow)
+            if (_loadingRow || _syncingSelection)
                 return;
 
-            if (gridView1.GetFocusedRow() is WorkOrderDto wo)
+            var selected = gridView1.GetSelectedRows();
+            if (selected.Length > 1)
+            {
+                _syncingSelection = true;
+                try
+                {
+                    int keep = selected[selected.Length - 1];
+                    if (e.Action == CollectionChangeAction.Add && e.ControllerRow >= 0)
+                        keep = e.ControllerRow;
+                    gridView1.ClearSelection();
+                    gridView1.SelectRow(keep);
+                }
+                finally
+                {
+                    _syncingSelection = false;
+                }
+                selected = gridView1.GetSelectedRows();
+            }
+
+            if (selected.Length == 1 && gridView1.GetRow(selected[0]) is WorkOrderDto wo)
                 ApplyWorkOrder(wo);
+            else
+                ClearPrintOrderInfo();
         }
 
         private void ApplyWorkOrder(WorkOrderDto wo)
@@ -616,6 +716,25 @@ namespace Scutum.Hmi
             {
                 _loadingRow = false;
             }
+        }
+
+        private void ClearPrintOrderInfo()
+        {
+            txtPrintMfgOrderNo.Text = string.Empty;
+            txtWoNo.Text = string.Empty;
+            txtInvCode.Text = string.Empty;
+            txtProductName.Text = string.Empty;
+            txtQty1.Text = string.Empty;
+            txtCpltQty.Text = string.Empty;
+            dtDate.DateTime = DateTime.Now;
+        }
+
+        private WorkOrderDto GetCheckedWorkOrder()
+        {
+            var rows = gridView1.GetSelectedRows();
+            if (rows == null || rows.Length == 0)
+                return null;
+            return gridView1.GetRow(rows[0]) as WorkOrderDto;
         }
 
         private void btnPreview_Click(object sender, EventArgs e) => PreviewReport();
@@ -642,9 +761,10 @@ namespace Scutum.Hmi
         {
             try
             {
-                if (!(gridView1.GetFocusedRow() is WorkOrderDto order) || order.WorkOrderId <= 0)
+                var order = GetCheckedWorkOrder();
+                if (order == null || order.WorkOrderId <= 0)
                 {
-                    FormMsg.Warn(this, "请先在列表中选择工单，以便记录打印历史。", "还差一点");
+                    FormMsg.Warn(this, "请先在列表中勾选工单，以便记录打印历史。", "还差一点");
                     return;
                 }
 
@@ -698,7 +818,8 @@ namespace Scutum.Hmi
                 txtCpltQty.Text,
                 dtDate.DateTime);
 
-            if (gridView1.GetFocusedRow() is WorkOrderDto selected)
+            var selected = GetCheckedWorkOrder();
+            if (selected != null)
             {
                 dto.ProductModelNo = selected.ProductModelNo;
                 dto.Memo = selected.Memo;

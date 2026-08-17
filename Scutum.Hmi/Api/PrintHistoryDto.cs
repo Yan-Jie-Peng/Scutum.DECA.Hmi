@@ -42,6 +42,10 @@ namespace Scutum.Hmi.Api
         public string PrintTemplateName { get; set; }
         public string OrderTypeName { get; set; }
         public string OrderNo { get; set; }
+        public string MfgOrderNo { get; set; }
+        public int AreaId { get; set; }
+        public string AreaName { get; set; }
+        public string ProductCode { get; set; }
         public string PrintedByName { get; set; }
     }
 }

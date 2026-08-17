@@ -20,9 +20,11 @@ namespace Scutum.Hmi
             lookUp.EditValue = null;
         }
 
-        public static void BindAreaLookUp(LookUpEdit lookUp, IList<AreaDto> areas)
+        public static void BindAreaLookUp(LookUpEdit lookUp, IList<AreaDto> areas, bool includeAll = true)
         {
-            var list = new List<AreaDto> { new AreaDto { AreaId = 0, AreaName = "全部" } };
+            var list = new List<AreaDto>();
+            if (includeAll)
+                list.Add(new AreaDto { AreaId = 0, AreaName = "全部" });
             if (areas != null)
                 list.AddRange(areas);
 
@@ -33,7 +35,14 @@ namespace Scutum.Hmi
             lookUp.Properties.Columns.Clear();
             lookUp.Properties.Columns.Add(new DevExpress.XtraEditors.Controls.LookUpColumnInfo(
                 nameof(AreaDto.AreaName), "车间"));
-            lookUp.EditValue = 0;
+
+            if (includeAll)
+            {
+                lookUp.EditValue = 0;
+                return;
+            }
+
+            lookUp.EditValue = list.Count > 0 ? (object)list[0].AreaId : null;
         }
 
         public static void BindTemplateLookUp(LookUpEdit lookUp, IReadOnlyList<string> templateNames)

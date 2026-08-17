@@ -32,6 +32,8 @@ namespace Scutum.Hmi
             this.btnSearch = new DevExpress.XtraEditors.SimpleButton();
             this.dtPrintedTo = new DevExpress.XtraEditors.DateEdit();
             this.dtPrintedFrom = new DevExpress.XtraEditors.DateEdit();
+            this.txtFilterProductCode = new DevExpress.XtraEditors.TextEdit();
+            this.cbxArea = new DevExpress.XtraEditors.LookUpEdit();
             this.txtOrderNo = new DevExpress.XtraEditors.TextEdit();
             this.btnNextPage = new DevExpress.XtraEditors.SimpleButton();
             this.btnPrevPage = new DevExpress.XtraEditors.SimpleButton();
@@ -41,9 +43,12 @@ namespace Scutum.Hmi
             this.layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutGroupFilter = new DevExpress.XtraLayout.LayoutControlGroup();
             this.itemFilterOrderNo = new DevExpress.XtraLayout.LayoutControlItem();
+            this.itemFilterArea = new DevExpress.XtraLayout.LayoutControlItem();
+            this.itemFilterProductCode = new DevExpress.XtraLayout.LayoutControlItem();
             this.itemFilterFrom = new DevExpress.XtraLayout.LayoutControlItem();
             this.itemFilterTo = new DevExpress.XtraLayout.LayoutControlItem();
             this.emptySpaceItemFilter = new DevExpress.XtraLayout.EmptySpaceItem();
+            this.emptySpaceItemFilterDates = new DevExpress.XtraLayout.EmptySpaceItem();
             this.itemFilterSearch = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutGroupGrid = new DevExpress.XtraLayout.LayoutControlGroup();
             this.itemGrid = new DevExpress.XtraLayout.LayoutControlItem();
@@ -57,15 +62,20 @@ namespace Scutum.Hmi
             ((System.ComponentModel.ISupportInitialize)(this.dtPrintedTo.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtPrintedFrom.Properties.CalendarTimeProperties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtPrintedFrom.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtFilterProductCode.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cbxArea.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtOrderNo.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlGroup1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutGroupFilter)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemFilterOrderNo)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.itemFilterArea)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.itemFilterProductCode)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemFilterFrom)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemFilterTo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItemFilter)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItemFilterDates)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemFilterSearch)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutGroupGrid)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemGrid)).BeginInit();
@@ -80,6 +90,8 @@ namespace Scutum.Hmi
             this.layoutControl1.Controls.Add(this.btnSearch);
             this.layoutControl1.Controls.Add(this.dtPrintedTo);
             this.layoutControl1.Controls.Add(this.dtPrintedFrom);
+            this.layoutControl1.Controls.Add(this.txtFilterProductCode);
+            this.layoutControl1.Controls.Add(this.cbxArea);
             this.layoutControl1.Controls.Add(this.txtOrderNo);
             this.layoutControl1.Controls.Add(this.btnNextPage);
             this.layoutControl1.Controls.Add(this.btnPrevPage);
@@ -106,7 +118,7 @@ namespace Scutum.Hmi
             // dtPrintedTo
             // 
             this.dtPrintedTo.EditValue = null;
-            this.dtPrintedTo.Location = new System.Drawing.Point(748, 45);
+            this.dtPrintedTo.Location = new System.Drawing.Point(404, 77);
             this.dtPrintedTo.Name = "dtPrintedTo";
             this.dtPrintedTo.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
@@ -119,7 +131,7 @@ namespace Scutum.Hmi
             // dtPrintedFrom
             // 
             this.dtPrintedFrom.EditValue = null;
-            this.dtPrintedFrom.Location = new System.Drawing.Point(472, 45);
+            this.dtPrintedFrom.Location = new System.Drawing.Point(124, 77);
             this.dtPrintedFrom.Name = "dtPrintedFrom";
             this.dtPrintedFrom.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
@@ -129,17 +141,35 @@ namespace Scutum.Hmi
             this.dtPrintedFrom.StyleController = this.layoutControl1;
             this.dtPrintedFrom.TabIndex = 20;
             // 
+            // txtFilterProductCode
+            // 
+            this.txtFilterProductCode.Location = new System.Drawing.Point(700, 45);
+            this.txtFilterProductCode.Name = "txtFilterProductCode";
+            this.txtFilterProductCode.Size = new System.Drawing.Size(200, 28);
+            this.txtFilterProductCode.StyleController = this.layoutControl1;
+            this.txtFilterProductCode.TabIndex = 24;
+            // 
+            // cbxArea
+            // 
+            this.cbxArea.Location = new System.Drawing.Point(404, 45);
+            this.cbxArea.Name = "cbxArea";
+            this.cbxArea.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.cbxArea.Size = new System.Drawing.Size(200, 28);
+            this.cbxArea.StyleController = this.layoutControl1;
+            this.cbxArea.TabIndex = 23;
+            // 
             // txtOrderNo
             // 
             this.txtOrderNo.Location = new System.Drawing.Point(124, 45);
             this.txtOrderNo.Name = "txtOrderNo";
-            this.txtOrderNo.Size = new System.Drawing.Size(240, 28);
+            this.txtOrderNo.Size = new System.Drawing.Size(180, 28);
             this.txtOrderNo.StyleController = this.layoutControl1;
             this.txtOrderNo.TabIndex = 19;
             // 
             // btnNextPage
             // 
-            this.btnNextPage.Location = new System.Drawing.Point(328, 700);
+            this.btnNextPage.Location = new System.Drawing.Point(328, 732);
             this.btnNextPage.Name = "btnNextPage";
             this.btnNextPage.Size = new System.Drawing.Size(96, 28);
             this.btnNextPage.StyleController = this.layoutControl1;
@@ -149,7 +179,7 @@ namespace Scutum.Hmi
             // 
             // btnPrevPage
             // 
-            this.btnPrevPage.Location = new System.Drawing.Point(24, 700);
+            this.btnPrevPage.Location = new System.Drawing.Point(24, 732);
             this.btnPrevPage.Name = "btnPrevPage";
             this.btnPrevPage.Size = new System.Drawing.Size(96, 28);
             this.btnPrevPage.StyleController = this.layoutControl1;
@@ -162,7 +192,7 @@ namespace Scutum.Hmi
             this.lblPageInfo.Appearance.Options.UseTextOptions = true;
             this.lblPageInfo.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             this.lblPageInfo.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            this.lblPageInfo.Location = new System.Drawing.Point(124, 700);
+            this.lblPageInfo.Location = new System.Drawing.Point(124, 732);
             this.lblPageInfo.Name = "lblPageInfo";
             this.lblPageInfo.Size = new System.Drawing.Size(200, 28);
             this.lblPageInfo.StyleController = this.layoutControl1;
@@ -171,10 +201,10 @@ namespace Scutum.Hmi
             // 
             // gridControl1
             // 
-            this.gridControl1.Location = new System.Drawing.Point(24, 141);
+            this.gridControl1.Location = new System.Drawing.Point(24, 173);
             this.gridControl1.MainView = this.gridView1;
             this.gridControl1.Name = "gridControl1";
-            this.gridControl1.Size = new System.Drawing.Size(1148, 555);
+            this.gridControl1.Size = new System.Drawing.Size(1148, 523);
             this.gridControl1.TabIndex = 3;
             this.gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gridView1});
@@ -202,6 +232,8 @@ namespace Scutum.Hmi
             // 
             this.layoutGroupFilter.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] {
             this.itemFilterOrderNo,
+            this.itemFilterArea,
+            this.itemFilterProductCode,
             this.itemFilterFrom,
             this.itemFilterTo,
             this.emptySpaceItemFilter,
@@ -217,40 +249,62 @@ namespace Scutum.Hmi
             this.itemFilterOrderNo.Control = this.txtOrderNo;
             this.itemFilterOrderNo.Location = new System.Drawing.Point(0, 0);
             this.itemFilterOrderNo.Name = "itemFilterOrderNo";
-            this.itemFilterOrderNo.Size = new System.Drawing.Size(340, 32);
-            this.itemFilterOrderNo.Text = "单据号";
+            this.itemFilterOrderNo.Size = new System.Drawing.Size(200, 32);
+            this.itemFilterOrderNo.Text = "ERP工单号";
             this.itemFilterOrderNo.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize;
-            this.itemFilterOrderNo.TextSize = new System.Drawing.Size(92, 21);
+            this.itemFilterOrderNo.TextSize = new System.Drawing.Size(72, 21);
             this.itemFilterOrderNo.TextToControlDistance = 4;
+            // 
+            // itemFilterArea
+            // 
+            this.itemFilterArea.Control = this.cbxArea;
+            this.itemFilterArea.Location = new System.Drawing.Point(200, 0);
+            this.itemFilterArea.Name = "itemFilterArea";
+            this.itemFilterArea.Size = new System.Drawing.Size(170, 32);
+            this.itemFilterArea.Text = "车间";
+            this.itemFilterArea.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize;
+            this.itemFilterArea.TextSize = new System.Drawing.Size(40, 21);
+            this.itemFilterArea.TextToControlDistance = 4;
+            // 
+            // itemFilterProductCode
+            // 
+            this.itemFilterProductCode.Control = this.txtFilterProductCode;
+            this.itemFilterProductCode.Location = new System.Drawing.Point(370, 0);
+            this.itemFilterProductCode.Name = "itemFilterProductCode";
+            this.itemFilterProductCode.Size = new System.Drawing.Size(190, 32);
+            this.itemFilterProductCode.Text = "产品编码";
+            this.itemFilterProductCode.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize;
+            this.itemFilterProductCode.TextSize = new System.Drawing.Size(60, 21);
+            this.itemFilterProductCode.TextToControlDistance = 4;
             // 
             // itemFilterFrom
             // 
             this.itemFilterFrom.Control = this.dtPrintedFrom;
-            this.itemFilterFrom.Location = new System.Drawing.Point(340, 0);
+            this.itemFilterFrom.Location = new System.Drawing.Point(560, 0);
             this.itemFilterFrom.Name = "itemFilterFrom";
-            this.itemFilterFrom.Size = new System.Drawing.Size(280, 32);
+            this.itemFilterFrom.Size = new System.Drawing.Size(190, 32);
             this.itemFilterFrom.Text = "打印开始";
             this.itemFilterFrom.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize;
-            this.itemFilterFrom.TextSize = new System.Drawing.Size(72, 21);
+            this.itemFilterFrom.TextSize = new System.Drawing.Size(60, 21);
             this.itemFilterFrom.TextToControlDistance = 4;
             // 
             // itemFilterTo
             // 
             this.itemFilterTo.Control = this.dtPrintedTo;
-            this.itemFilterTo.Location = new System.Drawing.Point(620, 0);
+            this.itemFilterTo.Location = new System.Drawing.Point(750, 0);
             this.itemFilterTo.Name = "itemFilterTo";
-            this.itemFilterTo.Size = new System.Drawing.Size(280, 32);
+            this.itemFilterTo.Size = new System.Drawing.Size(190, 32);
             this.itemFilterTo.Text = "打印结束";
             this.itemFilterTo.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize;
-            this.itemFilterTo.TextSize = new System.Drawing.Size(72, 21);
+            this.itemFilterTo.TextSize = new System.Drawing.Size(60, 21);
             this.itemFilterTo.TextToControlDistance = 4;
             // 
             // emptySpaceItemFilter
             // 
             this.emptySpaceItemFilter.AllowHotTrack = false;
-            this.emptySpaceItemFilter.Location = new System.Drawing.Point(900, 0);
+            this.emptySpaceItemFilter.Location = new System.Drawing.Point(940, 0);
             this.emptySpaceItemFilter.Name = "emptySpaceItemFilter";
-            this.emptySpaceItemFilter.Size = new System.Drawing.Size(140, 32);
+            this.emptySpaceItemFilter.Size = new System.Drawing.Size(100, 32);
             this.emptySpaceItemFilter.TextSize = new System.Drawing.Size(0, 0);
             // 
             // itemFilterSearch
@@ -264,6 +318,15 @@ namespace Scutum.Hmi
             this.itemFilterSearch.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             this.itemFilterSearch.TextSize = new System.Drawing.Size(0, 0);
             this.itemFilterSearch.TextVisible = false;
+            // 
+            // emptySpaceItemFilterDates
+            // 
+            this.emptySpaceItemFilterDates.AllowHotTrack = false;
+            this.emptySpaceItemFilterDates.Location = new System.Drawing.Point(0, 0);
+            this.emptySpaceItemFilterDates.Name = "emptySpaceItemFilterDates";
+            this.emptySpaceItemFilterDates.Size = new System.Drawing.Size(0, 0);
+            this.emptySpaceItemFilterDates.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
+            this.emptySpaceItemFilterDates.TextSize = new System.Drawing.Size(0, 0);
             // 
             // layoutGroupGrid
             // 
@@ -346,15 +409,20 @@ namespace Scutum.Hmi
             ((System.ComponentModel.ISupportInitialize)(this.dtPrintedTo.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtPrintedFrom.Properties.CalendarTimeProperties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtPrintedFrom.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtFilterProductCode.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cbxArea.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtOrderNo.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridView1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlGroup1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutGroupFilter)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemFilterOrderNo)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.itemFilterArea)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.itemFilterProductCode)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemFilterFrom)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemFilterTo)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItemFilter)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItemFilterDates)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemFilterSearch)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutGroupGrid)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemGrid)).EndInit();
@@ -376,8 +444,13 @@ namespace Scutum.Hmi
         private DevExpress.XtraGrid.Views.Grid.GridView gridView1;
         private DevExpress.XtraLayout.LayoutControlItem itemGrid;
         private DevExpress.XtraLayout.EmptySpaceItem emptySpaceItemFilter;
+        private DevExpress.XtraLayout.EmptySpaceItem emptySpaceItemFilterDates;
         private DevExpress.XtraEditors.TextEdit txtOrderNo;
         private DevExpress.XtraLayout.LayoutControlItem itemFilterOrderNo;
+        private DevExpress.XtraEditors.LookUpEdit cbxArea;
+        private DevExpress.XtraLayout.LayoutControlItem itemFilterArea;
+        private DevExpress.XtraEditors.TextEdit txtFilterProductCode;
+        private DevExpress.XtraLayout.LayoutControlItem itemFilterProductCode;
         private DevExpress.XtraEditors.DateEdit dtPrintedFrom;
         private DevExpress.XtraLayout.LayoutControlItem itemFilterFrom;
         private DevExpress.XtraEditors.DateEdit dtPrintedTo;
