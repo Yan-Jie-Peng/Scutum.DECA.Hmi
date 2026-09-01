@@ -18,6 +18,8 @@ namespace Scutum.Hmi
 {
     public partial class UcPrintTemplate : XtraUserControl
     {
+        private const int PageSize = 20;
+
         private static readonly Color Accent = Color.FromArgb(236, 42, 58);
         private static readonly Color AccentHover = Color.FromArgb(255, 68, 84);
         private static readonly Color AccentPressed = Color.FromArgb(200, 28, 42);
@@ -27,6 +29,7 @@ namespace Scutum.Hmi
         private static readonly Color InputFocus = Color.FromArgb(255, 236, 238);
         private static readonly Color TextMain = Color.FromArgb(36, 40, 52);
         private static readonly Color TextLabel = Color.FromArgb(70, 76, 90);
+        private static readonly Color TextMute = Color.FromArgb(128, 136, 152);
         private static readonly Color GridAlt = Color.FromArgb(248, 249, 252);
         private static readonly Color GridHeader = Color.FromArgb(245, 246, 250);
         private static readonly Color SecondaryBtnBg = Color.FromArgb(241, 243, 248);
@@ -46,6 +49,8 @@ namespace Scutum.Hmi
         private static readonly Color ActionImportHover = Color.FromArgb(210, 224, 242);
 
         private RepositoryItemButtonEdit _actionButtons;
+        private int _pageIndex = 1;
+        private int _pageCount;
 
         public UcPrintTemplate()
         {
@@ -73,7 +78,20 @@ namespace Scutum.Hmi
             StyleTextEdit(txtPrintTemplateName);
             StylePrimaryButton(btnSearch);
             StyleSecondaryButton(btnAdd);
+            StyleSecondaryButton(btnPrevPage);
+            StyleSecondaryButton(btnNextPage);
+            StylePagerLabel();
             StyleGrid();
+        }
+
+        private void StylePagerLabel()
+        {
+            lblPageInfo.Appearance.Font = new Font("微软雅黑", 9F);
+            lblPageInfo.Appearance.ForeColor = TextMute;
+            lblPageInfo.Appearance.Options.UseFont = true;
+            lblPageInfo.Appearance.Options.UseForeColor = true;
+            lblPageInfo.Appearance.Options.UseTextOptions = true;
+            lblPageInfo.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
         }
 
         private void StyleLayoutGroup(LayoutControlGroup group)
@@ -232,17 +250,33 @@ namespace Scutum.Hmi
         private void UcPrintTemplate_Load(object sender, EventArgs e)
         {
             SetupGridColumns();
-            SearchTemplates();
+            SearchTemplates(resetPage: true);
         }
 
-        private void btnSearch_Click(object sender, EventArgs e) => SearchTemplates();
+        private void btnSearch_Click(object sender, EventArgs e) => SearchTemplates(resetPage: true);
+
+        private void btnPrevPage_Click(object sender, EventArgs e)
+        {
+            if (_pageIndex <= 1)
+                return;
+            _pageIndex--;
+            SearchTemplates(resetPage: false);
+        }
+
+        private void btnNextPage_Click(object sender, EventArgs e)
+        {
+            if (_pageCount > 0 && _pageIndex >= _pageCount)
+                return;
+            _pageIndex++;
+            SearchTemplates(resetPage: false);
+        }
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
             using (var form = new FormPrintTemplateEdit())
             {
                 if (form.ShowDialog(FindForm()) == DialogResult.OK)
-                    SearchTemplates();
+                    SearchTemplates(resetPage: true);
             }
         }
 
@@ -353,7 +387,7 @@ namespace Scutum.Hmi
             using (var form = new FormPrintTemplateEdit(row))
             {
                 if (form.ShowDialog(FindForm()) == DialogResult.OK)
-                    SearchTemplates();
+                    SearchTemplates(resetPage: false);
             }
         }
 
@@ -371,7 +405,7 @@ namespace Scutum.Hmi
             try
             {
                 PrintTemplateService.Delete(row.PrintTemplateId);
-                SearchTemplates();
+                SearchTemplates(resetPage: false);
             }
             catch (Exception ex)
             {
@@ -384,7 +418,7 @@ namespace Scutum.Hmi
             using (var form = new FormPrintTemplateDesigner(row))
             {
                 form.ShowDialog(FindForm());
-                SearchTemplates();
+                SearchTemplates(resetPage: false);
             }
         }
 
@@ -463,7 +497,7 @@ namespace Scutum.Hmi
                         // 本地缓存失败不影响云端导入结果
                     }
 
-                    SearchTemplates();
+                    SearchTemplates(resetPage: false);
                     FormMsg.Success(this, "标签文件已导入到「" + row.PrintTemplateName + "」。", "导入完成");
                 }
                 catch (Exception ex)
@@ -473,17 +507,49 @@ namespace Scutum.Hmi
             }
         }
 
-        private void SearchTemplates()
+        private void SearchTemplates(bool resetPage)
         {
+            if (resetPage)
+                _pageIndex = 1;
+
             try
             {
-                var result = PrintTemplateService.Search(txtPrintTemplateName.Text);
+                var result = PrintTemplateService.Search(
+                    txtPrintTemplateName.Text,
+                    pageIndex: _pageIndex,
+                    pageSize: PageSize);
+
+                _pageIndex = result.PageNumber > 0 ? result.PageNumber : _pageIndex;
+                _pageCount = result.PageCount;
+                if (_pageCount <= 0 && result.TotalCount > 0)
+                    _pageCount = (result.TotalCount + PageSize - 1) / PageSize;
+
+                // 当前页无数据且不是第一页时，回退一页
+                if ((result.Collection == null || result.Collection.Count == 0)
+                    && _pageIndex > 1
+                    && result.TotalCount > 0)
+                {
+                    _pageIndex--;
+                    SearchTemplates(resetPage: false);
+                    return;
+                }
+
                 gridControl1.DataSource = result.Collection ?? new List<PrintTemplateDto>();
+                UpdatePagerUi(result.TotalCount);
             }
             catch (Exception ex)
             {
                 XtraMessageBox.Show(this, ex.Message, "查询打印模板", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+        }
+
+        private void UpdatePagerUi(int totalCount = 0)
+        {
+            var page = _pageCount <= 0 ? 0 : _pageIndex;
+            var pages = _pageCount;
+            lblPageInfo.Text = string.Format("第 {0} / {1} 页，共 {2} 条", page, pages, totalCount);
+            btnPrevPage.Enabled = _pageIndex > 1;
+            btnNextPage.Enabled = _pageCount > 0 && _pageIndex < _pageCount;
         }
     }
 }

@@ -9,7 +9,7 @@ namespace Scutum.Hmi.Services
         /// <summary>
         /// 提交一次打印记录。PrintedAt / PrintedBy 由服务端写入。
         /// </summary>
-        public static int Create(int printTemplateId, int orderType, int orderId, int pageCount)
+        public static int Create(int printTemplateId, int orderType, int orderId, int pageCount, string dynamicFields = null)
         {
             var result = ApiClient.Post<int>(
                 "api/Reporting/CreatePrintHistory",
@@ -19,6 +19,7 @@ namespace Scutum.Hmi.Services
                     OrderType = orderType,
                     OrderId = orderId,
                     PageCount = pageCount,
+                    DynamicFields = dynamicFields,
                 });
 
             if (!result.IsSuccess)

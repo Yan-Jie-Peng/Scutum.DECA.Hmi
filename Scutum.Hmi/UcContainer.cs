@@ -785,11 +785,14 @@ namespace Scutum.Hmi
                 var pageCount = report.Pages.Count > 0 ? report.Pages.Count : 1;
                 try
                 {
+                    var dynamicFields = LabelCustomFieldPrintHelper.SerializeDynamicFields(
+                        LabelCustomFieldPrintHelper.CollectValues(_viewCustomFields, _customFields));
                     PrintHistoryService.Create(
                         printTemplateId,
                         OrderTypeCodes.WorkOrder,
                         order.WorkOrderId,
-                        pageCount);
+                        pageCount,
+                        dynamicFields);
                 }
                 catch (Exception ex)
                 {

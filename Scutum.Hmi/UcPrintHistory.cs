@@ -7,6 +7,7 @@ using DevExpress.Utils;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid.Columns;
+using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraLayout;
 using Scutum.Hmi.Api;
@@ -225,6 +226,19 @@ namespace Scutum.Hmi
             lblPageInfo.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
         }
 
+        private static readonly (string Field, int Percent)[] ColumnWidthPercents =
+        {
+            (nameof(PrintHistoryDto.MfgOrderNo), 10),
+            (nameof(PrintHistoryDto.AreaName), 10),
+            (nameof(PrintHistoryDto.ProductCode), 15),
+            (nameof(PrintHistoryDto.OrderTypeName), 8),
+            (nameof(PrintHistoryDto.PrintTemplateName), 15),
+            (nameof(PrintHistoryDto.DynamicFields), 22),
+            (nameof(PrintHistoryDto.PageCount), 5),
+            (nameof(PrintHistoryDto.PrintedAt), 12),
+            (nameof(PrintHistoryDto.PrintedByName), 8),
+        };
+
         private void StyleGrid()
         {
             gridControl1.LookAndFeel.UseDefaultLookAndFeel = false;
@@ -232,14 +246,16 @@ namespace Scutum.Hmi
             gridControl1.BackColor = PanelBg;
 
             gridView1.OptionsView.ShowGroupPanel = false;
-            gridView1.OptionsView.ColumnAutoWidth = true;
+            // 关闭自动均分，改由 ApplyColumnWidthPercents 按百分比写像素宽度
+            gridView1.OptionsView.ColumnAutoWidth = false;
+            gridView1.OptionsView.RowAutoHeight = true;
             gridView1.OptionsView.EnableAppearanceEvenRow = true;
             gridView1.OptionsView.ShowIndicator = false;
             gridView1.OptionsDetail.EnableMasterViewMode = false;
             gridView1.OptionsSelection.EnableAppearanceFocusedCell = false;
             gridView1.FocusRectStyle = DrawFocusRectStyle.None;
-            gridView1.RowHeight = 40;
             gridView1.OptionsBehavior.Editable = false;
+            gridView1.HorzScrollVisibility = ScrollVisibility.Never;
 
             gridView1.Appearance.Row.Font = new Font("微软雅黑", 10F);
             gridView1.Appearance.Row.ForeColor = TextMain;
@@ -265,7 +281,150 @@ namespace Scutum.Hmi
             gridView1.Appearance.HeaderPanel.Options.UseBackColor = true;
             gridView1.Appearance.HeaderPanel.Options.UseForeColor = true;
             gridView1.Appearance.HeaderPanel.Options.UseFont = true;
+
+            gridControl1.SizeChanged -= gridControl1_SizeChanged;
+            gridControl1.SizeChanged += gridControl1_SizeChanged;
+
+            SetupDynamicFieldsToolTip();
+            gridView1.DoubleClick -= gridView1_DoubleClick;
+            gridView1.DoubleClick += gridView1_DoubleClick;
         }
+
+        private void SetupDynamicFieldsToolTip()
+        {
+            var tip = gridControl1.ToolTipController;
+            if (tip == null)
+            {
+                tip = new ToolTipController
+                {
+                    AutoPopDelay = 20000,
+                    InitialDelay = 400,
+                    ReshowDelay = 100,
+                    ToolTipType = ToolTipType.SuperTip,
+                    AllowHtmlText = false,
+                };
+                gridControl1.ToolTipController = tip;
+            }
+
+            tip.GetActiveObjectInfo -= tip_GetActiveObjectInfo;
+            tip.GetActiveObjectInfo += tip_GetActiveObjectInfo;
+        }
+
+        private void tip_GetActiveObjectInfo(object sender, ToolTipControllerGetActiveObjectInfoEventArgs e)
+        {
+            if (e.SelectedControl != gridControl1)
+                return;
+
+            var hit = gridView1.CalcHitInfo(e.ControlMousePosition);
+            if (!hit.InRowCell || hit.Column == null
+                || hit.Column.FieldName != nameof(PrintHistoryDto.DynamicFields))
+                return;
+
+            var raw = gridView1.GetRowCellValue(hit.RowHandle, hit.Column) as string;
+            var text = LabelCustomFieldPrintHelper.FormatDynamicFieldsForDisplay(raw);
+            if (string.IsNullOrWhiteSpace(text))
+                return;
+
+            var key = string.Format("df-{0}-{1}", hit.RowHandle, hit.Column.FieldName);
+            if (e.Info != null && Equals(e.Info.Object, key))
+                return;
+
+            var info = new ToolTipControlInfo(key, text)
+            {
+                ToolTipType = ToolTipType.SuperTip,
+            };
+            var superTip = new SuperToolTip();
+            var title = new ToolTipTitleItem { Text = "动态字段（完整内容）" };
+            var body = new ToolTipItem
+            {
+                Text = text,
+                MaxWidth = 420,
+            };
+            body.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+            body.Appearance.Options.UseTextOptions = true;
+            superTip.Items.Add(title);
+            superTip.Items.Add(body);
+            info.SuperTip = superTip;
+            e.Info = info;
+        }
+
+        private void gridView1_DoubleClick(object sender, EventArgs e)
+        {
+            var hit = gridView1.CalcHitInfo(gridControl1.PointToClient(Control.MousePosition));
+            if (!hit.InRowCell || hit.Column == null
+                || hit.Column.FieldName != nameof(PrintHistoryDto.DynamicFields))
+                return;
+
+            var raw = gridView1.GetRowCellValue(hit.RowHandle, hit.Column) as string;
+            ShowDynamicFieldsDetail(raw);
+        }
+
+        private void ShowDynamicFieldsDetail(string rawJson)
+        {
+            var display = LabelCustomFieldPrintHelper.FormatDynamicFieldsForDisplay(rawJson);
+            if (string.IsNullOrWhiteSpace(display) && string.IsNullOrWhiteSpace(rawJson))
+            {
+                FormMsg.Info(this, "本条打印记录没有动态字段。", "动态字段");
+                return;
+            }
+
+            using (var form = new XtraForm())
+            {
+                form.Text = "动态字段详情";
+                form.StartPosition = FormStartPosition.CenterParent;
+                form.MinimizeBox = false;
+                form.MaximizeBox = true;
+                form.ShowInTaskbar = false;
+                form.Size = new Size(560, 420);
+                form.MinimumSize = new Size(420, 300);
+                form.Font = new Font("微软雅黑", 10F);
+                form.LookAndFeel.UseDefaultLookAndFeel = false;
+                form.LookAndFeel.Style = LookAndFeelStyle.Flat;
+                form.Appearance.BackColor = ContentBg;
+                form.Appearance.Options.UseBackColor = true;
+
+                var memo = new MemoEdit
+                {
+                    Dock = DockStyle.Fill,
+                    ReadOnly = true,
+                };
+                memo.Properties.ScrollBars = ScrollBars.Both;
+                memo.Properties.WordWrap = true;
+                memo.Properties.Appearance.Font = new Font("微软雅黑", 10F);
+                memo.Properties.Appearance.ForeColor = TextMain;
+                memo.Properties.Appearance.BackColor = PanelBg;
+                memo.Properties.Appearance.Options.UseFont = true;
+                memo.Properties.Appearance.Options.UseForeColor = true;
+                memo.Properties.Appearance.Options.UseBackColor = true;
+                memo.Properties.BorderStyle = BorderStyles.NoBorder;
+
+                var sb = new System.Text.StringBuilder();
+                sb.AppendLine("【可读内容】");
+                sb.AppendLine(string.IsNullOrWhiteSpace(display) ? "（无）" : display);
+                sb.AppendLine();
+                sb.AppendLine("【原始 JSON】");
+                sb.Append(string.IsNullOrWhiteSpace(rawJson) ? "（无）" : rawJson.Trim());
+                memo.Text = sb.ToString();
+
+                var btnClose = new SimpleButton
+                {
+                    Text = "关闭",
+                    Dock = DockStyle.Bottom,
+                    Height = 40,
+                    DialogResult = DialogResult.OK,
+                    Cursor = Cursors.Hand,
+                };
+                StylePrimaryButton(btnClose);
+
+                form.Controls.Add(btnClose);
+                form.Controls.Add(memo);
+                form.AcceptButton = btnClose;
+                form.CancelButton = btnClose;
+                form.ShowDialog(this);
+            }
+        }
+
+        private void gridControl1_SizeChanged(object sender, EventArgs e) => ApplyColumnWidthPercents();
 
         private void UcPrintHistory_Load(object sender, EventArgs e)
         {
@@ -281,6 +440,7 @@ namespace Scutum.Hmi
 
             SetupGridColumns();
             SearchHistory(resetPage: true);
+            BeginInvoke(new Action(ApplyColumnWidthPercents));
         }
 
         private void SetupGridColumns()
@@ -290,20 +450,85 @@ namespace Scutum.Hmi
             gridView1.Columns.AddVisible(nameof(PrintHistoryDto.AreaName), "车间");
             gridView1.Columns.AddVisible(nameof(PrintHistoryDto.ProductCode), "产品编码");
             gridView1.Columns.AddVisible(nameof(PrintHistoryDto.OrderTypeName), "单据类型");
-            gridView1.Columns.AddVisible(nameof(PrintHistoryDto.PrintTemplateName), "打印模板");
+            var colPrintTemplateName = gridView1.Columns.AddVisible(nameof(PrintHistoryDto.PrintTemplateName), "打印模板");
+            var colDynamicFields = gridView1.Columns.AddVisible(nameof(PrintHistoryDto.DynamicFields), "动态字段");
             gridView1.Columns.AddVisible(nameof(PrintHistoryDto.PageCount), "页数");
             var printedAt = gridView1.Columns.AddVisible(nameof(PrintHistoryDto.PrintedAt), "打印时间");
             printedAt.DisplayFormat.FormatType = FormatType.DateTime;
             printedAt.DisplayFormat.FormatString = "yyyy-MM-dd HH:mm:ss";
             gridView1.Columns.AddVisible(nameof(PrintHistoryDto.PrintedByName), "打印人");
 
+            EnableCellWordWrap(colDynamicFields);
+            EnableCellWordWrap(colPrintTemplateName);
+
             foreach (GridColumn col in gridView1.Columns)
             {
                 col.OptionsColumn.AllowEdit = false;
                 col.OptionsColumn.AllowFocus = false;
+                col.OptionsColumn.FixedWidth = true;
+                col.MinWidth = 1;
                 col.AppearanceHeader.TextOptions.HAlignment = HorzAlignment.Near;
                 col.AppearanceCell.TextOptions.HAlignment = HorzAlignment.Near;
             }
+
+            // 动态字段允许聚焦，便于双击打开详情
+            colDynamicFields.OptionsColumn.AllowFocus = true;
+            colDynamicFields.ToolTip = "悬停查看全文，双击打开详情";
+
+            gridView1.CustomColumnDisplayText -= gridView1_CustomColumnDisplayText;
+            gridView1.CustomColumnDisplayText += gridView1_CustomColumnDisplayText;
+            ApplyColumnWidthPercents();
+        }
+
+        private void ApplyColumnWidthPercents()
+        {
+            if (gridView1.Columns.Count == 0)
+                return;
+
+            int totalWidth = gridView1.ViewRect.Width;
+            if (totalWidth <= 10)
+                totalWidth = gridControl1.ClientSize.Width;
+            if (totalWidth <= 10)
+                return;
+
+            int percentSum = 0;
+            foreach (var item in ColumnWidthPercents)
+                percentSum += item.Percent;
+            if (percentSum <= 0)
+                return;
+
+            int assigned = 0;
+            for (int i = 0; i < ColumnWidthPercents.Length; i++)
+            {
+                var item = ColumnWidthPercents[i];
+                var col = gridView1.Columns[item.Field];
+                if (col == null || !col.Visible)
+                    continue;
+
+                int width;
+                if (i == ColumnWidthPercents.Length - 1)
+                    width = Math.Max(1, totalWidth - assigned);
+                else
+                    width = Math.Max(1, totalWidth * item.Percent / percentSum);
+
+                col.Width = width;
+                assigned += width;
+            }
+        }
+
+        private static void EnableCellWordWrap(GridColumn column)
+        {
+            column.AppearanceCell.TextOptions.WordWrap = WordWrap.Wrap;
+            column.AppearanceCell.TextOptions.VAlignment = VertAlignment.Center;
+            column.AppearanceCell.Options.UseTextOptions = true;
+        }
+
+        private void gridView1_CustomColumnDisplayText(object sender, CustomColumnDisplayTextEventArgs e)
+        {
+            if (e.Column == null || e.Column.FieldName != nameof(PrintHistoryDto.DynamicFields))
+                return;
+
+            e.DisplayText = LabelCustomFieldPrintHelper.FormatDynamicFieldsForDisplay(e.Value as string);
         }
 
         private void btnSearch_Click(object sender, EventArgs e) => SearchHistory(resetPage: true);

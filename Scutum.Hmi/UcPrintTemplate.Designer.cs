@@ -32,6 +32,9 @@ namespace Scutum.Hmi
             this.btnAdd = new DevExpress.XtraEditors.SimpleButton();
             this.btnSearch = new DevExpress.XtraEditors.SimpleButton();
             this.txtPrintTemplateName = new DevExpress.XtraEditors.TextEdit();
+            this.btnNextPage = new DevExpress.XtraEditors.SimpleButton();
+            this.btnPrevPage = new DevExpress.XtraEditors.SimpleButton();
+            this.lblPageInfo = new DevExpress.XtraEditors.LabelControl();
             this.gridControl1 = new DevExpress.XtraGrid.GridControl();
             this.gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
@@ -42,6 +45,10 @@ namespace Scutum.Hmi
             this.itemFilterSearch = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutGroupGrid = new DevExpress.XtraLayout.LayoutControlGroup();
             this.itemGrid = new DevExpress.XtraLayout.LayoutControlItem();
+            this.itemPrevPage = new DevExpress.XtraLayout.LayoutControlItem();
+            this.itemPageInfo = new DevExpress.XtraLayout.LayoutControlItem();
+            this.itemNextPage = new DevExpress.XtraLayout.LayoutControlItem();
+            this.emptySpaceItemPager = new DevExpress.XtraLayout.EmptySpaceItem();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl1)).BeginInit();
             this.layoutControl1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.txtPrintTemplateName.Properties)).BeginInit();
@@ -55,6 +62,10 @@ namespace Scutum.Hmi
             ((System.ComponentModel.ISupportInitialize)(this.itemFilterSearch)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutGroupGrid)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemGrid)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.itemPrevPage)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.itemPageInfo)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.itemNextPage)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItemPager)).BeginInit();
             this.SuspendLayout();
             // 
             // layoutControl1
@@ -62,6 +73,9 @@ namespace Scutum.Hmi
             this.layoutControl1.Controls.Add(this.btnAdd);
             this.layoutControl1.Controls.Add(this.btnSearch);
             this.layoutControl1.Controls.Add(this.txtPrintTemplateName);
+            this.layoutControl1.Controls.Add(this.btnNextPage);
+            this.layoutControl1.Controls.Add(this.btnPrevPage);
+            this.layoutControl1.Controls.Add(this.lblPageInfo);
             this.layoutControl1.Controls.Add(this.gridControl1);
             this.layoutControl1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.layoutControl1.Location = new System.Drawing.Point(0, 0);
@@ -99,12 +113,44 @@ namespace Scutum.Hmi
             this.txtPrintTemplateName.StyleController = this.layoutControl1;
             this.txtPrintTemplateName.TabIndex = 19;
             // 
+            // btnNextPage
+            // 
+            this.btnNextPage.Location = new System.Drawing.Point(328, 732);
+            this.btnNextPage.Name = "btnNextPage";
+            this.btnNextPage.Size = new System.Drawing.Size(96, 28);
+            this.btnNextPage.StyleController = this.layoutControl1;
+            this.btnNextPage.TabIndex = 26;
+            this.btnNextPage.Text = "下一页";
+            this.btnNextPage.Click += new System.EventHandler(this.btnNextPage_Click);
+            // 
+            // btnPrevPage
+            // 
+            this.btnPrevPage.Location = new System.Drawing.Point(24, 732);
+            this.btnPrevPage.Name = "btnPrevPage";
+            this.btnPrevPage.Size = new System.Drawing.Size(96, 28);
+            this.btnPrevPage.StyleController = this.layoutControl1;
+            this.btnPrevPage.TabIndex = 25;
+            this.btnPrevPage.Text = "上一页";
+            this.btnPrevPage.Click += new System.EventHandler(this.btnPrevPage_Click);
+            // 
+            // lblPageInfo
+            // 
+            this.lblPageInfo.Appearance.Options.UseTextOptions = true;
+            this.lblPageInfo.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.lblPageInfo.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            this.lblPageInfo.Location = new System.Drawing.Point(124, 732);
+            this.lblPageInfo.Name = "lblPageInfo";
+            this.lblPageInfo.Size = new System.Drawing.Size(200, 28);
+            this.lblPageInfo.StyleController = this.layoutControl1;
+            this.lblPageInfo.TabIndex = 27;
+            this.lblPageInfo.Text = "第 0 / 0 页，共 0 条";
+            // 
             // gridControl1
             // 
             this.gridControl1.Location = new System.Drawing.Point(24, 141);
             this.gridControl1.MainView = this.gridView1;
             this.gridControl1.Name = "gridControl1";
-            this.gridControl1.Size = new System.Drawing.Size(1148, 599);
+            this.gridControl1.Size = new System.Drawing.Size(1148, 555);
             this.gridControl1.TabIndex = 3;
             this.gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gridView1});
@@ -187,7 +233,11 @@ namespace Scutum.Hmi
             // layoutGroupGrid
             // 
             this.layoutGroupGrid.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] {
-            this.itemGrid});
+            this.itemGrid,
+            this.itemPrevPage,
+            this.itemPageInfo,
+            this.itemNextPage,
+            this.emptySpaceItemPager});
             this.layoutGroupGrid.Location = new System.Drawing.Point(0, 73);
             this.layoutGroupGrid.Name = "layoutGroupGrid";
             this.layoutGroupGrid.Padding = new DevExpress.XtraLayout.Utils.Padding(8, 8, 8, 8);
@@ -199,9 +249,53 @@ namespace Scutum.Hmi
             this.itemGrid.Control = this.gridControl1;
             this.itemGrid.Location = new System.Drawing.Point(0, 0);
             this.itemGrid.Name = "itemGrid";
-            this.itemGrid.Size = new System.Drawing.Size(1148, 611);
+            this.itemGrid.Size = new System.Drawing.Size(1148, 579);
             this.itemGrid.TextSize = new System.Drawing.Size(0, 0);
             this.itemGrid.TextVisible = false;
+            // 
+            // itemPrevPage
+            // 
+            this.itemPrevPage.Control = this.btnPrevPage;
+            this.itemPrevPage.Location = new System.Drawing.Point(0, 579);
+            this.itemPrevPage.MaxSize = new System.Drawing.Size(100, 32);
+            this.itemPrevPage.MinSize = new System.Drawing.Size(100, 32);
+            this.itemPrevPage.Name = "itemPrevPage";
+            this.itemPrevPage.Size = new System.Drawing.Size(100, 32);
+            this.itemPrevPage.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
+            this.itemPrevPage.TextSize = new System.Drawing.Size(0, 0);
+            this.itemPrevPage.TextVisible = false;
+            // 
+            // itemPageInfo
+            // 
+            this.itemPageInfo.Control = this.lblPageInfo;
+            this.itemPageInfo.Location = new System.Drawing.Point(100, 579);
+            this.itemPageInfo.MaxSize = new System.Drawing.Size(200, 32);
+            this.itemPageInfo.MinSize = new System.Drawing.Size(200, 32);
+            this.itemPageInfo.Name = "itemPageInfo";
+            this.itemPageInfo.Size = new System.Drawing.Size(200, 32);
+            this.itemPageInfo.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
+            this.itemPageInfo.TextSize = new System.Drawing.Size(0, 0);
+            this.itemPageInfo.TextVisible = false;
+            // 
+            // itemNextPage
+            // 
+            this.itemNextPage.Control = this.btnNextPage;
+            this.itemNextPage.Location = new System.Drawing.Point(300, 579);
+            this.itemNextPage.MaxSize = new System.Drawing.Size(100, 32);
+            this.itemNextPage.MinSize = new System.Drawing.Size(100, 32);
+            this.itemNextPage.Name = "itemNextPage";
+            this.itemNextPage.Size = new System.Drawing.Size(100, 32);
+            this.itemNextPage.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
+            this.itemNextPage.TextSize = new System.Drawing.Size(0, 0);
+            this.itemNextPage.TextVisible = false;
+            // 
+            // emptySpaceItemPager
+            // 
+            this.emptySpaceItemPager.AllowHotTrack = false;
+            this.emptySpaceItemPager.Location = new System.Drawing.Point(400, 579);
+            this.emptySpaceItemPager.Name = "emptySpaceItemPager";
+            this.emptySpaceItemPager.Size = new System.Drawing.Size(748, 32);
+            this.emptySpaceItemPager.TextSize = new System.Drawing.Size(0, 0);
             // 
             // UcPrintTemplate
             // 
@@ -224,6 +318,10 @@ namespace Scutum.Hmi
             ((System.ComponentModel.ISupportInitialize)(this.itemFilterSearch)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutGroupGrid)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.itemGrid)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.itemPrevPage)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.itemPageInfo)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.itemNextPage)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.emptySpaceItemPager)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -244,5 +342,12 @@ namespace Scutum.Hmi
         private DevExpress.XtraLayout.LayoutControlItem itemFilterSearch;
         private DevExpress.XtraEditors.SimpleButton btnAdd;
         private DevExpress.XtraLayout.LayoutControlItem itemFilterAdd;
+        private DevExpress.XtraEditors.SimpleButton btnPrevPage;
+        private DevExpress.XtraLayout.LayoutControlItem itemPrevPage;
+        private DevExpress.XtraEditors.LabelControl lblPageInfo;
+        private DevExpress.XtraLayout.LayoutControlItem itemPageInfo;
+        private DevExpress.XtraEditors.SimpleButton btnNextPage;
+        private DevExpress.XtraLayout.LayoutControlItem itemNextPage;
+        private DevExpress.XtraLayout.EmptySpaceItem emptySpaceItemPager;
     }
 }

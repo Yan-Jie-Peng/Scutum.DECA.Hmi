@@ -8,13 +8,14 @@ using System.Reflection;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraLayout;
+using Newtonsoft.Json;
 using Scutum.Hmi.Api;
 using Scutum.Hmi.Services;
 
 namespace Scutum.Hmi
 {
     /// <summary>
-    /// 打印页自定义字段：界面编辑值仅用于当次打印，不落库。
+    /// 打印页自定义字段：界面编辑值用于当次打印，并在提交打印记录时以 JSON 快照落库。
     /// </summary>
     public class LabelCustomFieldPrintValue
     {
@@ -24,6 +25,8 @@ namespace Scutum.Hmi
 
     public static class LabelCustomFieldPrintHelper
     {
+        private const int DynamicFieldsMaxLength = 500;
+
         private static readonly Color PanelBg = Color.FromArgb(255, 255, 255);
         private static readonly Color InputBg = Color.FromArgb(241, 243, 248);
         private static readonly Color InputFocus = Color.FromArgb(255, 236, 238);
@@ -259,6 +262,57 @@ namespace Scutum.Hmi
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// 将自定义字段序列化为 JSON 对象字符串（超长截断到 500）；无字段返回 null。
+        /// </summary>
+        public static string SerializeDynamicFields(IList<LabelCustomFieldPrintValue> customFields)
+        {
+            if (customFields == null || customFields.Count == 0)
+                return null;
+
+            var dict = new Dictionary<string, string>();
+            foreach (var item in customFields)
+            {
+                if (item == null) continue;
+                var name = (item.FieldName ?? string.Empty).Trim();
+                if (string.IsNullOrEmpty(name))
+                    continue;
+                if (!dict.ContainsKey(name))
+                    dict[name] = item.Value ?? string.Empty;
+            }
+
+            if (dict.Count == 0)
+                return null;
+
+            var json = JsonConvert.SerializeObject(dict);
+            if (json.Length <= DynamicFieldsMaxLength)
+                return json;
+            return json.Substring(0, DynamicFieldsMaxLength);
+        }
+
+        /// <summary>
+        /// 将 DynamicFields JSON 格式化为可读文本；解析失败时返回原文。
+        /// </summary>
+        public static string FormatDynamicFieldsForDisplay(string dynamicFieldsJson)
+        {
+            if (string.IsNullOrWhiteSpace(dynamicFieldsJson))
+                return string.Empty;
+
+            try
+            {
+                var dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(dynamicFieldsJson);
+                if (dict == null || dict.Count == 0)
+                    return dynamicFieldsJson.Trim();
+
+                return string.Join("; ", dict.Select(kv =>
+                    string.Format("{0}={1}", kv.Key, kv.Value ?? string.Empty)));
+            }
+            catch
+            {
+                return dynamicFieldsJson.Trim();
+            }
         }
 
         /// <summary>
