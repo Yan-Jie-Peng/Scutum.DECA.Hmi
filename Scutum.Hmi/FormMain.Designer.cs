@@ -33,6 +33,7 @@
             this.panelNav = new DevExpress.XtraEditors.PanelControl();
             this.btnNavDesign = new DevExpress.XtraEditors.SimpleButton();
             this.btnNavHistory = new DevExpress.XtraEditors.SimpleButton();
+            this.btnNavFixedLabel = new DevExpress.XtraEditors.SimpleButton();
             this.btnNavPackage = new DevExpress.XtraEditors.SimpleButton();
             this.btnNavContainer = new DevExpress.XtraEditors.SimpleButton();
             this.btnNavHome = new DevExpress.XtraEditors.SimpleButton();
@@ -57,6 +58,7 @@
             this.panelNav.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             this.panelNav.Controls.Add(this.btnNavDesign);
             this.panelNav.Controls.Add(this.btnNavHistory);
+            this.panelNav.Controls.Add(this.btnNavFixedLabel);
             this.panelNav.Controls.Add(this.btnNavPackage);
             this.panelNav.Controls.Add(this.btnNavContainer);
             this.panelNav.Controls.Add(this.btnNavHome);
@@ -66,18 +68,18 @@
             this.panelNav.Size = new System.Drawing.Size(240, 724);
             this.panelNav.TabIndex = 1;
             // 
-            // btnNavDesign
+            // btnNavFixedLabel
             // 
-            this.btnNavDesign.Location = new System.Drawing.Point(24, 544);
-            this.btnNavDesign.Name = "btnNavDesign";
-            this.btnNavDesign.Size = new System.Drawing.Size(192, 112);
-            this.btnNavDesign.TabIndex = 4;
-            this.btnNavDesign.Text = "标签设计";
-            this.btnNavDesign.Click += new System.EventHandler(this.btnLabelDesigner_Click);
+            this.btnNavFixedLabel.Location = new System.Drawing.Point(24, 420);
+            this.btnNavFixedLabel.Name = "btnNavFixedLabel";
+            this.btnNavFixedLabel.Size = new System.Drawing.Size(192, 112);
+            this.btnNavFixedLabel.TabIndex = 5;
+            this.btnNavFixedLabel.Text = "固定标签";
+            this.btnNavFixedLabel.Click += new System.EventHandler(this.btnFixedLabelPrint_Click);
             // 
             // btnNavHistory
             // 
-            this.btnNavHistory.Location = new System.Drawing.Point(24, 420);
+            this.btnNavHistory.Location = new System.Drawing.Point(24, 544);
             this.btnNavHistory.Name = "btnNavHistory";
             this.btnNavHistory.Size = new System.Drawing.Size(192, 112);
             this.btnNavHistory.TabIndex = 3;
@@ -110,6 +112,15 @@
             this.btnNavHome.TabIndex = 0;
             this.btnNavHome.Text = "主页";
             this.btnNavHome.Click += new System.EventHandler(this.btnNavHome_Click);
+            // 
+            // btnNavDesign
+            // 
+            this.btnNavDesign.Location = new System.Drawing.Point(24, 668);
+            this.btnNavDesign.Name = "btnNavDesign";
+            this.btnNavDesign.Size = new System.Drawing.Size(192, 112);
+            this.btnNavDesign.TabIndex = 4;
+            this.btnNavDesign.Text = "标签设计";
+            this.btnNavDesign.Click += new System.EventHandler(this.btnLabelDesigner_Click);
             // 
             // fluentDesignFormControl1
             // 
@@ -154,6 +165,7 @@
         private DevExpress.XtraEditors.SimpleButton btnNavHome;
         private DevExpress.XtraEditors.SimpleButton btnNavContainer;
         private DevExpress.XtraEditors.SimpleButton btnNavPackage;
+        private DevExpress.XtraEditors.SimpleButton btnNavFixedLabel;
         private DevExpress.XtraEditors.SimpleButton btnNavHistory;
         private DevExpress.XtraEditors.SimpleButton btnNavDesign;
         private DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl fluentDesignFormControl1;

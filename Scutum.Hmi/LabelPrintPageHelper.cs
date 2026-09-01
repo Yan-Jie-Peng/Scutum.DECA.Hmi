@@ -117,6 +117,42 @@ namespace Scutum.Hmi
             return dto;
         }
 
+        public static FixedLabelDto BuildFixedLabel(DateTime? printDate = null)
+        {
+            return new FixedLabelDto
+            {
+                PrintDate = (printDate ?? DateTime.Now).Date,
+                CurrentUserName = GlobalArgs.UserName ?? string.Empty,
+            };
+        }
+
+        public static XtraReport LoadPrintReport(
+            int printTemplateId,
+            string dataSourceName,
+            int labelCount,
+            IList<LabelCustomFieldPrintValue> customFields = null)
+        {
+            if (LabelReportHelper.IsFixedLabelDataSource(dataSourceName))
+            {
+                var dto = BuildFixedLabel();
+                var table = LabelCustomFieldPrintHelper.BuildPrintTable(dto, customFields, labelCount);
+                return LabelReportHelper.LoadForPrint(printTemplateId, table);
+            }
+
+            if (LabelReportHelper.IsMfgOrderDataSource(dataSourceName))
+            {
+                var dto = BuildPackageMfgOrder(
+                    string.Empty, string.Empty, string.Empty, string.Empty,
+                    string.Empty, string.Empty, DateTime.Today);
+                return LoadPrintReport(printTemplateId, dto, labelCount, customFields);
+            }
+
+            var workOrder = BuildContainerWorkOrder(
+                string.Empty, string.Empty, string.Empty, string.Empty,
+                string.Empty, string.Empty, DateTime.Today);
+            return LoadPrintReport(printTemplateId, workOrder, labelCount, customFields);
+        }
+
         public static XtraReport LoadPrintReport(
             int printTemplateId,
             WorkOrderDto workOrder,

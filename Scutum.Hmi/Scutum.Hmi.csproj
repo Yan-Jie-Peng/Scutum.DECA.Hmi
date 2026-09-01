@@ -139,6 +139,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Api\AreaDto.cs" />
+    <Compile Include="Api\FixedLabelDto.cs" />
     <Compile Include="Api\MfgOrderDto.cs" />
     <Compile Include="Api\OrderTypeCodes.cs" />
     <Compile Include="Api\PrintHistoryDto.cs" />
@@ -222,6 +223,12 @@
     <Compile Include="UcPackage.Designer.cs">
       <DependentUpon>UcPackage.cs</DependentUpon>
     </Compile>
+    <Compile Include="UcFixedLabel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UcFixedLabel.Designer.cs">
+      <DependentUpon>UcFixedLabel.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="FormMain.resx">
       <DependentUpon>FormMain.cs</DependentUpon>
     </EmbeddedResource>
@@ -247,6 +254,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UcPackage.resx">
       <DependentUpon>UcPackage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UcFixedLabel.resx">
+      <DependentUpon>UcFixedLabel.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UcContainer.resx">
       <DependentUpon>UcContainer.cs</DependentUpon>

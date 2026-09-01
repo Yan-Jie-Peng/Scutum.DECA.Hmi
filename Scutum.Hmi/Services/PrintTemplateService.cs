@@ -116,8 +116,10 @@ namespace Scutum.Hmi.Services
                         .Where(kv =>
                             string.Equals(kv.Value, PrintTemplateCatalog.DataSourceWorkOrder, StringComparison.OrdinalIgnoreCase)
                             || string.Equals(kv.Value, PrintTemplateCatalog.DataSourceMfgOrder, StringComparison.OrdinalIgnoreCase)
+                            || string.Equals(kv.Value, PrintTemplateCatalog.DataSourceFixedLabel, StringComparison.OrdinalIgnoreCase)
                             || string.Equals(kv.Key, nameof(WorkOrderDto), StringComparison.OrdinalIgnoreCase)
-                            || string.Equals(kv.Key, nameof(MfgOrderDto), StringComparison.OrdinalIgnoreCase))
+                            || string.Equals(kv.Key, nameof(MfgOrderDto), StringComparison.OrdinalIgnoreCase)
+                            || string.Equals(kv.Key, nameof(FixedLabelDto), StringComparison.OrdinalIgnoreCase))
                         .ToDictionary(kv => kv.Key, kv => kv.Value);
 
                     if (filtered.Count > 0)
@@ -133,6 +135,7 @@ namespace Scutum.Hmi.Services
             {
                 { nameof(WorkOrderDto), PrintTemplateCatalog.DataSourceWorkOrder },
                 { nameof(MfgOrderDto), PrintTemplateCatalog.DataSourceMfgOrder },
+                { nameof(FixedLabelDto), PrintTemplateCatalog.DataSourceFixedLabel },
             };
         }
 
@@ -147,12 +150,17 @@ namespace Scutum.Hmi.Services
                 else if (kv.Key.IndexOf("MfgOrder", StringComparison.OrdinalIgnoreCase) >= 0
                     || string.Equals(kv.Value, PrintTemplateCatalog.DataSourceMfgOrder, StringComparison.OrdinalIgnoreCase))
                     map[nameof(MfgOrderDto)] = PrintTemplateCatalog.DataSourceMfgOrder;
+                else if (kv.Key.IndexOf("FixedLabel", StringComparison.OrdinalIgnoreCase) >= 0
+                    || string.Equals(kv.Value, PrintTemplateCatalog.DataSourceFixedLabel, StringComparison.OrdinalIgnoreCase))
+                    map[nameof(FixedLabelDto)] = PrintTemplateCatalog.DataSourceFixedLabel;
             }
 
             if (!map.ContainsKey(nameof(WorkOrderDto)))
                 map[nameof(WorkOrderDto)] = PrintTemplateCatalog.DataSourceWorkOrder;
             if (!map.ContainsKey(nameof(MfgOrderDto)))
                 map[nameof(MfgOrderDto)] = PrintTemplateCatalog.DataSourceMfgOrder;
+            if (!map.ContainsKey(nameof(FixedLabelDto)))
+                map[nameof(FixedLabelDto)] = PrintTemplateCatalog.DataSourceFixedLabel;
             return map;
         }
     }

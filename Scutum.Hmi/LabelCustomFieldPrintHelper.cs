@@ -89,7 +89,7 @@ namespace Scutum.Hmi
 
             view.Appearance.HeaderPanel.BackColor = GridHeader;
             view.Appearance.HeaderPanel.ForeColor = TextLabel;
-            view.Appearance.HeaderPanel.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
+            view.Appearance.HeaderPanel.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
             view.Appearance.HeaderPanel.Options.UseBackColor = true;
             view.Appearance.HeaderPanel.Options.UseForeColor = true;
             view.Appearance.HeaderPanel.Options.UseFont = true;
@@ -152,7 +152,7 @@ namespace Scutum.Hmi
             item.MinSize = new Size(120, 54);
             item.MaxSize = new Size(0, 54);
             item.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 2, 2);
-            item.AppearanceItemCaption.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
+            item.AppearanceItemCaption.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
             item.AppearanceItemCaption.ForeColor = TextLabel;
             item.AppearanceItemCaption.Options.UseFont = true;
             item.AppearanceItemCaption.Options.UseForeColor = true;

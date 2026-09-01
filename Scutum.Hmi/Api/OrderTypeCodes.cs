@@ -5,6 +5,7 @@ namespace Scutum.Hmi.Api
     /// </summary>
     public static class OrderTypeCodes
     {
+        public const int None = 0;
         public const int MfgOrder = 1010;
         public const int WorkOrder = 1020;
     }

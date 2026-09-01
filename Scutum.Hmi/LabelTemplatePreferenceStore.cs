@@ -21,6 +21,8 @@ namespace Scutum.Hmi
 
         public static int? GetLastPackageTemplateId() => Load().LastPackageTemplateId;
 
+        public static int? GetLastFixedLabelTemplateId() => Load().LastFixedLabelTemplateId;
+
         public static void SetLastContainerTemplateId(int printTemplateId)
         {
             if (printTemplateId <= 0)
@@ -47,6 +49,21 @@ namespace Scutum.Hmi
                 if (data.LastPackageTemplateId == printTemplateId)
                     return;
                 data.LastPackageTemplateId = printTemplateId;
+                SaveUnlocked(data);
+            }
+        }
+
+        public static void SetLastFixedLabelTemplateId(int printTemplateId)
+        {
+            if (printTemplateId <= 0)
+                return;
+
+            lock (SyncLock)
+            {
+                var data = LoadUnlocked();
+                if (data.LastFixedLabelTemplateId == printTemplateId)
+                    return;
+                data.LastFixedLabelTemplateId = printTemplateId;
                 SaveUnlocked(data);
             }
         }
@@ -86,6 +103,7 @@ namespace Scutum.Hmi
         {
             public int? LastContainerTemplateId { get; set; }
             public int? LastPackageTemplateId { get; set; }
+            public int? LastFixedLabelTemplateId { get; set; }
         }
     }
 }

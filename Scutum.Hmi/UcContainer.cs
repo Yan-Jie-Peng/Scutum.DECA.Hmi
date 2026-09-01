@@ -136,7 +136,7 @@ namespace Scutum.Hmi
                 if (!(item is LayoutControlItem layoutItem) || layoutItem.TextVisible == false)
                     continue;
 
-                layoutItem.AppearanceItemCaption.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
+                layoutItem.AppearanceItemCaption.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
                 layoutItem.AppearanceItemCaption.ForeColor = TextLabel;
                 layoutItem.AppearanceItemCaption.Options.UseFont = true;
                 layoutItem.AppearanceItemCaption.Options.UseForeColor = true;
@@ -284,7 +284,7 @@ namespace Scutum.Hmi
 
         private void StylePageInfo()
         {
-            lblPageInfo.Appearance.Font = new Font("微软雅黑", 9F);
+            lblPageInfo.Appearance.Font = new Font("微软雅黑", 10F);
             lblPageInfo.Appearance.ForeColor = TextMute;
             lblPageInfo.Appearance.Options.UseFont = true;
             lblPageInfo.Appearance.Options.UseForeColor = true;
@@ -330,7 +330,7 @@ namespace Scutum.Hmi
 
             gridView1.Appearance.HeaderPanel.BackColor = GridHeader;
             gridView1.Appearance.HeaderPanel.ForeColor = TextLabel;
-            gridView1.Appearance.HeaderPanel.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
+            gridView1.Appearance.HeaderPanel.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
             gridView1.Appearance.HeaderPanel.Options.UseBackColor = true;
             gridView1.Appearance.HeaderPanel.Options.UseForeColor = true;
             gridView1.Appearance.HeaderPanel.Options.UseFont = true;

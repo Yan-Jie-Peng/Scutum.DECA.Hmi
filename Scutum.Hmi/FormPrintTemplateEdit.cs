@@ -262,7 +262,7 @@ namespace Scutum.Hmi
             {
                 list.Add(new DataSourceOption
                 {
-                    DisplayName = kv.Key,
+                    DisplayName = PrintTemplateCatalog.GetDisplayNameForDto(kv.Key),
                     Value = kv.Value,
                 });
             }

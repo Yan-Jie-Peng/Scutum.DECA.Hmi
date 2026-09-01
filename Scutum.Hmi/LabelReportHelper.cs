@@ -129,7 +129,9 @@ namespace Scutum.Hmi
             if (report == null)
                 throw new ArgumentNullException(nameof(report));
 
-            if (IsMfgOrderDataSource(dataSourceName))
+            if (IsFixedLabelDataSource(dataSourceName))
+                report.DataSource = CreateFixedLabelSampleData();
+            else if (IsMfgOrderDataSource(dataSourceName))
                 report.DataSource = CreateMfgOrderSampleData();
             else
                 report.DataSource = CreateWorkOrderSampleData();
@@ -141,6 +143,24 @@ namespace Scutum.Hmi
         {
             return string.Equals(dataSourceName, PrintTemplateCatalog.DataSourceMfgOrder, StringComparison.OrdinalIgnoreCase)
                    || string.Equals(dataSourceName, nameof(MfgOrderDto), StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static bool IsFixedLabelDataSource(string dataSourceName)
+        {
+            return string.Equals(dataSourceName, PrintTemplateCatalog.DataSourceFixedLabel, StringComparison.OrdinalIgnoreCase)
+                   || string.Equals(dataSourceName, nameof(FixedLabelDto), StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static IList<FixedLabelDto> CreateFixedLabelSampleData()
+        {
+            return new List<FixedLabelDto>
+            {
+                new FixedLabelDto
+                {
+                    PrintDate = DateTime.Today,
+                    CurrentUserName = "当前用户",
+                }
+            };
         }
 
         public static IList<WorkOrderDto> CreateWorkOrderSampleData()
@@ -193,6 +213,11 @@ namespace Scutum.Hmi
         public static XtraReport LoadForPrint(int printTemplateId, IList<MfgOrderDto> data)
         {
             return LoadForPrintInternal(printTemplateId, data ?? new List<MfgOrderDto>());
+        }
+
+        public static XtraReport LoadForPrint(int printTemplateId, IList<FixedLabelDto> data)
+        {
+            return LoadForPrintInternal(printTemplateId, data ?? new List<FixedLabelDto>());
         }
 
         public static XtraReport LoadForPrint(int printTemplateId, DataTable data)

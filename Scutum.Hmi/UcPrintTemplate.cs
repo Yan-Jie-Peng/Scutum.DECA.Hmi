@@ -9,6 +9,7 @@ using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraEditors.Repository;
 using DevExpress.XtraGrid.Columns;
+using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraLayout;
 using Scutum.Hmi.Api;
@@ -288,6 +289,8 @@ namespace Scutum.Hmi
 
             gridView1.Columns.AddVisible(nameof(PrintTemplateDto.PrintTemplateName), "模板名称");
             gridView1.Columns.AddVisible(nameof(PrintTemplateDto.DataSourceName), "数据源");
+            gridView1.CustomColumnDisplayText -= gridView1_CustomColumnDisplayText;
+            gridView1.CustomColumnDisplayText += gridView1_CustomColumnDisplayText;
             gridView1.Columns.AddVisible(nameof(PrintTemplateDto.FileName), "模板路径");
             gridView1.Columns.AddVisible(nameof(PrintTemplateDto.Memo), "白名单");
 
@@ -323,6 +326,14 @@ namespace Scutum.Hmi
                 if (col.FieldName != "Actions")
                     col.OptionsColumn.AllowEdit = false;
             }
+        }
+
+        private void gridView1_CustomColumnDisplayText(object sender, CustomColumnDisplayTextEventArgs e)
+        {
+            if (e.Column.FieldName != nameof(PrintTemplateDto.DataSourceName) || e.Value == null)
+                return;
+
+            e.DisplayText = PrintTemplateCatalog.GetDisplayNameForDataSource(e.Value.ToString());
         }
 
         private static EditorButton CreateActionButton(
