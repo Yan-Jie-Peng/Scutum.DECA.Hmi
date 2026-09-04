@@ -133,6 +133,8 @@ namespace Scutum.Hmi
                 report.DataSource = CreateFixedLabelSampleData();
             else if (IsMfgOrderDataSource(dataSourceName))
                 report.DataSource = CreateMfgOrderSampleData();
+            else if (IsProdCpltOrderDataSource(dataSourceName))
+                report.DataSource = CreateProdCpltOrderSampleData();
             else
                 report.DataSource = CreateWorkOrderSampleData();
 
@@ -149,6 +151,12 @@ namespace Scutum.Hmi
         {
             return string.Equals(dataSourceName, PrintTemplateCatalog.DataSourceFixedLabel, StringComparison.OrdinalIgnoreCase)
                    || string.Equals(dataSourceName, nameof(FixedLabelDto), StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static bool IsProdCpltOrderDataSource(string dataSourceName)
+        {
+            return string.Equals(dataSourceName, PrintTemplateCatalog.DataSourceProdCpltOrder, StringComparison.OrdinalIgnoreCase)
+                   || string.Equals(dataSourceName, nameof(ProdCpltOrderDto), StringComparison.OrdinalIgnoreCase);
         }
 
         public static IList<FixedLabelDto> CreateFixedLabelSampleData()
@@ -205,6 +213,31 @@ namespace Scutum.Hmi
             };
         }
 
+        public static IList<ProdCpltOrderDto> CreateProdCpltOrderSampleData()
+        {
+            return new List<ProdCpltOrderDto>
+            {
+                new ProdCpltOrderDto
+                {
+                    ProdCpltOrderId = 1,
+                    OrderNo = "PC-SAMPLE-001",
+                    OrderDate = DateTime.Today,
+                    MfgOrderNo = "MO-SAMPLE-001",
+                    ProductCode = "P-SAMPLE",
+                    ProductName = "示例产品",
+                    AreaCode = "A01",
+                    AreaName = "示例区域",
+                    StorageZoneCode = "Z01",
+                    StorageZoneName = "示例库区",
+                    StorageCellName = "示例库位",
+                    Qty = 100,
+                    Memo = "备注示例",
+                    CreatedByName = "创建人",
+                    CurrentUserName = "当前用户",
+                }
+            };
+        }
+
         public static XtraReport LoadForPrint(int printTemplateId, IList<WorkOrderDto> data)
         {
             return LoadForPrintInternal(printTemplateId, data ?? new List<WorkOrderDto>());
@@ -218,6 +251,11 @@ namespace Scutum.Hmi
         public static XtraReport LoadForPrint(int printTemplateId, IList<FixedLabelDto> data)
         {
             return LoadForPrintInternal(printTemplateId, data ?? new List<FixedLabelDto>());
+        }
+
+        public static XtraReport LoadForPrint(int printTemplateId, IList<ProdCpltOrderDto> data)
+        {
+            return LoadForPrintInternal(printTemplateId, data ?? new List<ProdCpltOrderDto>());
         }
 
         public static XtraReport LoadForPrint(int printTemplateId, DataTable data)

@@ -117,9 +117,11 @@ namespace Scutum.Hmi.Services
                             string.Equals(kv.Value, PrintTemplateCatalog.DataSourceWorkOrder, StringComparison.OrdinalIgnoreCase)
                             || string.Equals(kv.Value, PrintTemplateCatalog.DataSourceMfgOrder, StringComparison.OrdinalIgnoreCase)
                             || string.Equals(kv.Value, PrintTemplateCatalog.DataSourceFixedLabel, StringComparison.OrdinalIgnoreCase)
+                            || string.Equals(kv.Value, PrintTemplateCatalog.DataSourceProdCpltOrder, StringComparison.OrdinalIgnoreCase)
                             || string.Equals(kv.Key, nameof(WorkOrderDto), StringComparison.OrdinalIgnoreCase)
                             || string.Equals(kv.Key, nameof(MfgOrderDto), StringComparison.OrdinalIgnoreCase)
-                            || string.Equals(kv.Key, nameof(FixedLabelDto), StringComparison.OrdinalIgnoreCase))
+                            || string.Equals(kv.Key, nameof(FixedLabelDto), StringComparison.OrdinalIgnoreCase)
+                            || string.Equals(kv.Key, nameof(ProdCpltOrderDto), StringComparison.OrdinalIgnoreCase))
                         .ToDictionary(kv => kv.Key, kv => kv.Value);
 
                     if (filtered.Count > 0)
@@ -136,6 +138,7 @@ namespace Scutum.Hmi.Services
                 { nameof(WorkOrderDto), PrintTemplateCatalog.DataSourceWorkOrder },
                 { nameof(MfgOrderDto), PrintTemplateCatalog.DataSourceMfgOrder },
                 { nameof(FixedLabelDto), PrintTemplateCatalog.DataSourceFixedLabel },
+                { nameof(ProdCpltOrderDto), PrintTemplateCatalog.DataSourceProdCpltOrder },
             };
         }
 
@@ -153,6 +156,9 @@ namespace Scutum.Hmi.Services
                 else if (kv.Key.IndexOf("FixedLabel", StringComparison.OrdinalIgnoreCase) >= 0
                     || string.Equals(kv.Value, PrintTemplateCatalog.DataSourceFixedLabel, StringComparison.OrdinalIgnoreCase))
                     map[nameof(FixedLabelDto)] = PrintTemplateCatalog.DataSourceFixedLabel;
+                else if (kv.Key.IndexOf("ProdCpltOrder", StringComparison.OrdinalIgnoreCase) >= 0
+                    || string.Equals(kv.Value, PrintTemplateCatalog.DataSourceProdCpltOrder, StringComparison.OrdinalIgnoreCase))
+                    map[nameof(ProdCpltOrderDto)] = PrintTemplateCatalog.DataSourceProdCpltOrder;
             }
 
             if (!map.ContainsKey(nameof(WorkOrderDto)))
@@ -161,6 +167,8 @@ namespace Scutum.Hmi.Services
                 map[nameof(MfgOrderDto)] = PrintTemplateCatalog.DataSourceMfgOrder;
             if (!map.ContainsKey(nameof(FixedLabelDto)))
                 map[nameof(FixedLabelDto)] = PrintTemplateCatalog.DataSourceFixedLabel;
+            if (!map.ContainsKey(nameof(ProdCpltOrderDto)))
+                map[nameof(ProdCpltOrderDto)] = PrintTemplateCatalog.DataSourceProdCpltOrder;
             return map;
         }
     }

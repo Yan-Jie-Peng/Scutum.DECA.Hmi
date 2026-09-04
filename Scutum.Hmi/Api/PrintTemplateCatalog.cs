@@ -10,6 +10,7 @@ namespace Scutum.Hmi.Api
         public const string DataSourceWorkOrder = "WorkOrder";
         public const string DataSourceMfgOrder = "MfgOrder";
         public const string DataSourceFixedLabel = "FixedLabel";
+        public const string DataSourceProdCpltOrder = "ProdCpltOrder";
 
         public static string GetDisplayNameForDto(string dtoTypeName)
         {
@@ -19,6 +20,8 @@ namespace Scutum.Hmi.Api
                 return "包装箱标签";
             if (string.Equals(dtoTypeName, nameof(FixedLabelDto), StringComparison.OrdinalIgnoreCase))
                 return "固定标签";
+            if (string.Equals(dtoTypeName, nameof(ProdCpltOrderDto), StringComparison.OrdinalIgnoreCase))
+                return "完工入库单标签";
             return dtoTypeName ?? string.Empty;
         }
 
@@ -30,6 +33,8 @@ namespace Scutum.Hmi.Api
                 return "包装箱标签";
             if (string.Equals(dataSourceName, DataSourceFixedLabel, StringComparison.OrdinalIgnoreCase))
                 return "固定标签";
+            if (string.Equals(dataSourceName, DataSourceProdCpltOrder, StringComparison.OrdinalIgnoreCase))
+                return "完工入库单标签";
             return dataSourceName ?? string.Empty;
         }
     }

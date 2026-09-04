@@ -145,6 +145,7 @@
     <Compile Include="Api\PrintHistoryDto.cs" />
     <Compile Include="Api\PrintTemplateCatalog.cs" />
     <Compile Include="Api\PrintTemplateDto.cs" />
+    <Compile Include="Api\ProdCpltOrderDto.cs" />
     <Compile Include="Api\TemplateCustomFieldDto.cs" />
     <Compile Include="Api\RoleDataRightDto.cs" />
     <Compile Include="Api\UserLoginDto.cs" />
