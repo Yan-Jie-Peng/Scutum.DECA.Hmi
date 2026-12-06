@@ -67,7 +67,7 @@ namespace Scutum.Hmi
         {
             group.AppearanceGroup.BackColor = PanelBg;
             group.AppearanceGroup.Options.UseBackColor = true;
-            group.AppearanceGroup.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
+            group.AppearanceGroup.Font = new Font("微软雅黑", 12F, FontStyle.Bold);
             group.AppearanceGroup.ForeColor = Accent;
             group.AppearanceGroup.Options.UseFont = true;
             group.AppearanceGroup.Options.UseForeColor = true;
@@ -82,7 +82,7 @@ namespace Scutum.Hmi
                 if (!(item is LayoutControlItem layoutItem) || layoutItem.TextVisible == false)
                     continue;
 
-                layoutItem.AppearanceItemCaption.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
+                layoutItem.AppearanceItemCaption.Font = new Font("微软雅黑", 12F, FontStyle.Bold);
                 layoutItem.AppearanceItemCaption.ForeColor = TextLabel;
                 layoutItem.AppearanceItemCaption.Options.UseFont = true;
                 layoutItem.AppearanceItemCaption.Options.UseForeColor = true;
@@ -93,7 +93,7 @@ namespace Scutum.Hmi
         {
             edit.Properties.Appearance.BackColor = InputBg;
             edit.Properties.Appearance.ForeColor = TextMain;
-            edit.Properties.Appearance.Font = new Font("微软雅黑", 10F);
+            edit.Properties.Appearance.Font = new Font("微软雅黑", 12F);
             edit.Properties.Appearance.Options.UseBackColor = true;
             edit.Properties.Appearance.Options.UseForeColor = true;
             edit.Properties.Appearance.Options.UseFont = true;
@@ -114,7 +114,7 @@ namespace Scutum.Hmi
         private void StyleLookUp(LookUpEdit edit)
         {
             StyleTextEdit(edit);
-            var font = new Font("微软雅黑", 10F);
+            var font = new Font("微软雅黑", 12F);
             edit.Properties.AppearanceDropDown.Font = font;
             edit.Properties.AppearanceDropDown.ForeColor = TextMain;
             edit.Properties.AppearanceDropDown.BackColor = PanelBg;
@@ -134,7 +134,7 @@ namespace Scutum.Hmi
             button.ButtonStyle = BorderStyles.NoBorder;
             button.Appearance.BackColor = Accent;
             button.Appearance.ForeColor = Color.White;
-            button.Appearance.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
+            button.Appearance.Font = new Font("微软雅黑", 12F, FontStyle.Bold);
             button.Appearance.Options.UseBackColor = true;
             button.Appearance.Options.UseForeColor = true;
             button.Appearance.Options.UseFont = true;
@@ -157,7 +157,7 @@ namespace Scutum.Hmi
             button.ButtonStyle = BorderStyles.NoBorder;
             button.Appearance.BackColor = SecondaryBtnBg;
             button.Appearance.ForeColor = Accent;
-            button.Appearance.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
+            button.Appearance.Font = new Font("微软雅黑", 12F, FontStyle.Bold);
             button.Appearance.Options.UseBackColor = true;
             button.Appearance.Options.UseForeColor = true;
             button.Appearance.Options.UseFont = true;

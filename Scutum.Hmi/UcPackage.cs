@@ -26,10 +26,7 @@ namespace Scutum.Hmi
 
         private static readonly string[] FullDisplayFields =
         {
-            nameof(MfgOrderDto.ProdOrderNo),
             nameof(MfgOrderDto.MfgOrderNo),
-            nameof(MfgOrderDto.MfgOrderStatus),
-            nameof(MfgOrderDto.MfgOrderDate),
             nameof(MfgOrderDto.ProductCode),
             nameof(MfgOrderDto.Qty),
             nameof(MfgOrderDto.CpltQty),
@@ -90,6 +87,9 @@ namespace Scutum.Hmi
             StyleLayoutGroup(layoutGroupGrid);
             StyleLayoutGroup(layoutGroupPrint);
             StyleLayoutItemLabels();
+            itemFilterProdOrderNo.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
+            AlignFilterFields();
+            AlignPrintOrderLabels();
 
             StyleLookUp(cbxArea);
             StyleLookUp(cbxLabelTemplate);
@@ -115,11 +115,90 @@ namespace Scutum.Hmi
             StyleGrid();
         }
 
+        private void AlignFilterFields()
+        {
+            var fields = new[] { itemFilterArea, itemFilterMfgOrderNo, itemFilterProductCode };
+            using (var font = new Font("微软雅黑", 12F, FontStyle.Bold))
+            {
+                int captionWidth = 0;
+                foreach (var item in fields)
+                {
+                    var measured = TextRenderer.MeasureText(
+                        item.Text,
+                        font,
+                        Size.Empty,
+                        TextFormatFlags.SingleLine | TextFormatFlags.NoPadding);
+                    if (measured.Width > captionWidth)
+                        captionWidth = measured.Width;
+                }
+
+                captionWidth += 10;
+                var captionSize = new Size(captionWidth, font.Height + 4);
+                var itemMin = new Size(captionWidth + 4 + 180, 36);
+                foreach (var item in fields)
+                {
+                    item.TextAlignMode = TextAlignModeItem.CustomSize;
+                    item.TextToControlDistance = 4;
+                    item.TextSize = captionSize;
+                    item.AppearanceItemCaption.TextOptions.Trimming = Trimming.None;
+                    item.AppearanceItemCaption.TextOptions.WordWrap = WordWrap.NoWrap;
+                    item.AppearanceItemCaption.Options.UseTextOptions = true;
+                    item.FillControlToClientArea = true;
+                    item.SizeConstraintsType = SizeConstraintsType.Custom;
+                    item.MinSize = itemMin;
+                    item.MaxSize = new Size(0, 36);
+                    item.Size = new Size(itemMin.Width, 36);
+                }
+            }
+        }
+
+        private void AlignPrintOrderLabels()
+        {
+            var fields = new[]
+            {
+                itemPrintProdOrderNo,
+                layoutControlItem3,
+                layoutControlItem2,
+                layoutControlItem5,
+                layoutControlItem4,
+                itemPrintCpltQty,
+                layoutControlItem9,
+                lblLabelTemplate,
+                layoutControlItem6,
+            };
+
+            using (var font = new Font("微软雅黑", 12F, FontStyle.Bold))
+            {
+                int captionWidth = 0;
+                foreach (var item in fields)
+                {
+                    var measured = TextRenderer.MeasureText(
+                        item.Text,
+                        font,
+                        Size.Empty,
+                        TextFormatFlags.SingleLine | TextFormatFlags.NoPadding);
+                    if (measured.Width > captionWidth)
+                        captionWidth = measured.Width;
+                }
+
+                captionWidth += 10;
+                var captionSize = new Size(captionWidth, font.Height + 4);
+                foreach (var item in fields)
+                {
+                    item.TextAlignMode = TextAlignModeItem.CustomSize;
+                    item.TextSize = captionSize;
+                    item.AppearanceItemCaption.TextOptions.Trimming = Trimming.None;
+                    item.AppearanceItemCaption.TextOptions.WordWrap = WordWrap.NoWrap;
+                    item.AppearanceItemCaption.Options.UseTextOptions = true;
+                }
+            }
+        }
+
         private void StyleLayoutGroup(LayoutControlGroup group)
         {
             group.AppearanceGroup.BackColor = PanelBg;
             group.AppearanceGroup.Options.UseBackColor = true;
-            group.AppearanceGroup.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
+            group.AppearanceGroup.Font = new Font("微软雅黑", 12F, FontStyle.Bold);
             group.AppearanceGroup.ForeColor = Accent;
             group.AppearanceGroup.Options.UseFont = true;
             group.AppearanceGroup.Options.UseForeColor = true;
@@ -134,7 +213,7 @@ namespace Scutum.Hmi
                 if (!(item is LayoutControlItem layoutItem) || layoutItem.TextVisible == false)
                     continue;
 
-                layoutItem.AppearanceItemCaption.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
+                layoutItem.AppearanceItemCaption.Font = new Font("微软雅黑", 12F, FontStyle.Bold);
                 layoutItem.AppearanceItemCaption.ForeColor = TextLabel;
                 layoutItem.AppearanceItemCaption.Options.UseFont = true;
                 layoutItem.AppearanceItemCaption.Options.UseForeColor = true;
@@ -145,7 +224,7 @@ namespace Scutum.Hmi
         {
             edit.Properties.Appearance.BackColor = InputBg;
             edit.Properties.Appearance.ForeColor = TextMain;
-            edit.Properties.Appearance.Font = new Font("微软雅黑", 10F);
+            edit.Properties.Appearance.Font = new Font("微软雅黑", 12F);
             edit.Properties.Appearance.Options.UseBackColor = true;
             edit.Properties.Appearance.Options.UseForeColor = true;
             edit.Properties.Appearance.Options.UseFont = true;
@@ -166,7 +245,7 @@ namespace Scutum.Hmi
         private void StyleDateEdit(DateEdit edit)
         {
             StyleTextEdit(edit);
-            var font = new Font("微软雅黑", 10F);
+            var font = new Font("微软雅黑", 12F);
             edit.Properties.AppearanceDropDown.Font = font;
             edit.Properties.AppearanceDropDown.ForeColor = TextMain;
             edit.Properties.AppearanceDropDown.Options.UseFont = true;
@@ -222,7 +301,7 @@ namespace Scutum.Hmi
         private void StyleLookUp(LookUpEdit edit)
         {
             StyleTextEdit(edit);
-            var font = new Font("微软雅黑", 10F);
+            var font = new Font("微软雅黑", 12F);
             edit.Properties.AppearanceDropDown.Font = font;
             edit.Properties.AppearanceDropDown.ForeColor = TextMain;
             edit.Properties.AppearanceDropDown.BackColor = PanelBg;
@@ -242,7 +321,7 @@ namespace Scutum.Hmi
             button.ButtonStyle = BorderStyles.NoBorder;
             button.Appearance.BackColor = Accent;
             button.Appearance.ForeColor = Color.White;
-            button.Appearance.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
+            button.Appearance.Font = new Font("微软雅黑", 12F, FontStyle.Bold);
             button.Appearance.Options.UseBackColor = true;
             button.Appearance.Options.UseForeColor = true;
             button.Appearance.Options.UseFont = true;
@@ -265,7 +344,7 @@ namespace Scutum.Hmi
             button.ButtonStyle = BorderStyles.NoBorder;
             button.Appearance.BackColor = SecondaryBtnBg;
             button.Appearance.ForeColor = Accent;
-            button.Appearance.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
+            button.Appearance.Font = new Font("微软雅黑", 12F, FontStyle.Bold);
             button.Appearance.Options.UseBackColor = true;
             button.Appearance.Options.UseForeColor = true;
             button.Appearance.Options.UseFont = true;
@@ -282,7 +361,7 @@ namespace Scutum.Hmi
 
         private void StylePageInfo()
         {
-            lblPageInfo.Appearance.Font = new Font("微软雅黑", 10F);
+            lblPageInfo.Appearance.Font = new Font("微软雅黑", 12F);
             lblPageInfo.Appearance.ForeColor = TextMute;
             lblPageInfo.Appearance.Options.UseFont = true;
             lblPageInfo.Appearance.Options.UseForeColor = true;
@@ -308,7 +387,7 @@ namespace Scutum.Hmi
             gridView1.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.None;
             gridView1.RowHeight = 36;
 
-            gridView1.Appearance.Row.Font = new Font("微软雅黑", 10F);
+            gridView1.Appearance.Row.Font = new Font("微软雅黑", 12F);
             gridView1.Appearance.Row.ForeColor = TextMain;
             gridView1.Appearance.Row.Options.UseFont = true;
             gridView1.Appearance.Row.Options.UseForeColor = true;
@@ -328,7 +407,7 @@ namespace Scutum.Hmi
 
             gridView1.Appearance.HeaderPanel.BackColor = GridHeader;
             gridView1.Appearance.HeaderPanel.ForeColor = TextLabel;
-            gridView1.Appearance.HeaderPanel.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
+            gridView1.Appearance.HeaderPanel.Font = new Font("微软雅黑", 12F, FontStyle.Bold);
             gridView1.Appearance.HeaderPanel.Options.UseBackColor = true;
             gridView1.Appearance.HeaderPanel.Options.UseForeColor = true;
             gridView1.Appearance.HeaderPanel.Options.UseFont = true;
@@ -413,16 +492,7 @@ namespace Scutum.Hmi
         private void SetupGridColumns()
         {
             gridView1.Columns.Clear();
-            gridView1.Columns.AddVisible(nameof(MfgOrderDto.ProdOrderNo), "销售订单号");
             gridView1.Columns.AddVisible(nameof(MfgOrderDto.MfgOrderNo), "ERP工单号");
-            var statusCol = gridView1.Columns.AddVisible(nameof(MfgOrderDto.MfgOrderStatus), "状态");
-            statusCol.AppearanceCell.TextOptions.HAlignment = HorzAlignment.Center;
-            statusCol.AppearanceCell.Options.UseTextOptions = true;
-            statusCol.AppearanceHeader.TextOptions.HAlignment = HorzAlignment.Center;
-            statusCol.AppearanceHeader.Options.UseTextOptions = true;
-            var dateCol = gridView1.Columns.AddVisible(nameof(MfgOrderDto.MfgOrderDate), "订单日期");
-            dateCol.DisplayFormat.FormatType = FormatType.DateTime;
-            dateCol.DisplayFormat.FormatString = "yyyy-MM-dd";
             gridView1.Columns.AddVisible(nameof(MfgOrderDto.ProductCode), "产品编码");
             gridView1.Columns.AddVisible(nameof(MfgOrderDto.ProductName), "产品名称");
             gridView1.Columns.AddVisible(nameof(MfgOrderDto.Qty), "数量");
@@ -479,11 +549,8 @@ namespace Scutum.Hmi
 
         private static int GetFullDisplayMinWidth(string fieldName)
         {
-            if (fieldName == nameof(MfgOrderDto.MfgOrderDate)) return 100;
             if (fieldName == nameof(MfgOrderDto.Qty)) return 64;
             if (fieldName == nameof(MfgOrderDto.CpltQty)) return 72;
-            if (fieldName == nameof(MfgOrderDto.MfgOrderStatus)) return 52;
-            if (fieldName == nameof(MfgOrderDto.ProdOrderNo)) return 120;
             if (fieldName == nameof(MfgOrderDto.MfgOrderNo)) return 120;
             if (fieldName == nameof(MfgOrderDto.ProductCode)) return 110;
             return 60;
@@ -501,21 +568,7 @@ namespace Scutum.Hmi
                     e.DisplayText = dec.ToString("G29");
                 else if (decimal.TryParse(e.Value.ToString(), out var parsed))
                     e.DisplayText = parsed.ToString("G29");
-                return;
             }
-
-            if (e.Column.FieldName != nameof(MfgOrderDto.MfgOrderStatus))
-                return;
-
-            int status;
-            if (e.Value is int i)
-                status = i;
-            else if (!int.TryParse(e.Value.ToString(), out status))
-                return;
-
-            var option = OrderStatusCatalog.MfgOrderStatuses.FirstOrDefault(x => x.Value == status);
-            if (option != null)
-                e.DisplayText = option.Name;
         }
 
         private void btnSearch_Click(object sender, EventArgs e)
@@ -582,7 +635,7 @@ namespace Scutum.Hmi
             {
                 var result = MfgOrderService.Search(
                     areaId,
-                    txtFilterProdOrderNo.Text,
+                    string.Empty,
                     txtFilterMfgOrderNo.Text,
                     txtFilterProductCode.Text,
                     _pageIndex,

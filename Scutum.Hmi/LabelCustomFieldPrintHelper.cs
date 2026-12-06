@@ -62,6 +62,8 @@ namespace Scutum.Hmi
             view.OptionsBehavior.Editable = true;
             view.OptionsBehavior.AllowAddRows = DevExpress.Utils.DefaultBoolean.False;
             view.OptionsBehavior.AllowDeleteRows = DevExpress.Utils.DefaultBoolean.False;
+            view.OptionsCustomization.AllowSort = false;
+            view.OptionsCustomization.AllowGroup = false;
             view.OptionsSelection.EnableAppearanceFocusedCell = true;
             view.VertScrollVisibility = DevExpress.XtraGrid.Views.Base.ScrollVisibility.Never;
             view.HorzScrollVisibility = DevExpress.XtraGrid.Views.Base.ScrollVisibility.Never;
@@ -69,7 +71,7 @@ namespace Scutum.Hmi
             view.RowHeight = 32;
             view.ColumnPanelRowHeight = 30;
 
-            view.Appearance.Row.Font = new Font("微软雅黑", 10F);
+            view.Appearance.Row.Font = new Font("微软雅黑", 12F);
             view.Appearance.Row.ForeColor = TextMain;
             view.Appearance.Row.Options.UseFont = true;
             view.Appearance.Row.Options.UseForeColor = true;
@@ -89,7 +91,7 @@ namespace Scutum.Hmi
 
             view.Appearance.HeaderPanel.BackColor = GridHeader;
             view.Appearance.HeaderPanel.ForeColor = TextLabel;
-            view.Appearance.HeaderPanel.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
+            view.Appearance.HeaderPanel.Font = new Font("微软雅黑", 12F, FontStyle.Bold);
             view.Appearance.HeaderPanel.Options.UseBackColor = true;
             view.Appearance.HeaderPanel.Options.UseForeColor = true;
             view.Appearance.HeaderPanel.Options.UseFont = true;
@@ -103,20 +105,25 @@ namespace Scutum.Hmi
             var colName = view.Columns.AddVisible(nameof(LabelCustomFieldPrintValue.FieldName), "字段");
             colName.OptionsColumn.AllowEdit = false;
             colName.OptionsColumn.ReadOnly = true;
+            colName.OptionsColumn.AllowSort = DevExpress.Utils.DefaultBoolean.False;
+            colName.OptionsColumn.AllowGroup = DevExpress.Utils.DefaultBoolean.False;
             colName.AppearanceCell.BackColor = InputBg;
             colName.AppearanceCell.Options.UseBackColor = true;
             colName.Width = 90;
 
             var colValue = view.Columns.AddVisible(nameof(LabelCustomFieldPrintValue.Value), "值");
             colValue.OptionsColumn.AllowEdit = true;
+            colValue.OptionsColumn.AllowSort = DevExpress.Utils.DefaultBoolean.False;
+            colValue.OptionsColumn.AllowGroup = DevExpress.Utils.DefaultBoolean.False;
             colValue.Width = 120;
+            view.ClearSorting();
 
             var valueEdit = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             valueEdit.LookAndFeel.UseDefaultLookAndFeel = false;
             valueEdit.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Flat;
             valueEdit.Appearance.BackColor = InputBg;
             valueEdit.Appearance.ForeColor = TextMain;
-            valueEdit.Appearance.Font = new Font("微软雅黑", 10F);
+            valueEdit.Appearance.Font = new Font("微软雅黑", 12F);
             valueEdit.Appearance.Options.UseBackColor = true;
             valueEdit.Appearance.Options.UseForeColor = true;
             valueEdit.Appearance.Options.UseFont = true;
@@ -152,7 +159,7 @@ namespace Scutum.Hmi
             item.MinSize = new Size(120, 54);
             item.MaxSize = new Size(0, 54);
             item.Padding = new DevExpress.XtraLayout.Utils.Padding(2, 2, 2, 2);
-            item.AppearanceItemCaption.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
+            item.AppearanceItemCaption.Font = new Font("微软雅黑", 12F, FontStyle.Bold);
             item.AppearanceItemCaption.ForeColor = TextLabel;
             item.AppearanceItemCaption.Options.UseFont = true;
             item.AppearanceItemCaption.Options.UseForeColor = true;
@@ -173,16 +180,15 @@ namespace Scutum.Hmi
             if (detail?.TemplateCustomField == null)
                 return;
 
-            foreach (var field in detail.TemplateCustomField)
-            {
-                if (field == null) continue;
-                var name = (field.FieldName ?? string.Empty).Trim();
-                if (string.IsNullOrEmpty(name))
-                    continue;
+            var ordered = detail.TemplateCustomField
+                .Where(field => field != null && !string.IsNullOrEmpty((field.FieldName ?? string.Empty).Trim()))
+                .OrderBy(field => field.Id);
 
+            foreach (var field in ordered)
+            {
                 list.Add(new LabelCustomFieldPrintValue
                 {
-                    FieldName = name,
+                    FieldName = (field.FieldName ?? string.Empty).Trim(),
                     Value = field.DefaultValue ?? string.Empty,
                 });
             }

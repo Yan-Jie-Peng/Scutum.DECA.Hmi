@@ -455,7 +455,7 @@ namespace Scutum.Hmi
             this.layoutGroupGrid.Location = new System.Drawing.Point(0, 73);
             this.layoutGroupGrid.Name = "layoutGroupGrid";
             this.layoutGroupGrid.Padding = new DevExpress.XtraLayout.Utils.Padding(8, 8, 8, 8);
-            this.layoutGroupGrid.Size = new System.Drawing.Size(912, 667);
+            this.layoutGroupGrid.Size = new System.Drawing.Size(782, 667);
             this.layoutGroupGrid.Text = "制造订单列表";
             // 
             // itemGrid
@@ -463,7 +463,7 @@ namespace Scutum.Hmi
             this.itemGrid.Control = this.gridControl1;
             this.itemGrid.Location = new System.Drawing.Point(0, 0);
             this.itemGrid.Name = "itemGrid";
-            this.itemGrid.Size = new System.Drawing.Size(888, 567);
+            this.itemGrid.Size = new System.Drawing.Size(758, 567);
             this.itemGrid.TextSize = new System.Drawing.Size(0, 0);
             this.itemGrid.TextVisible = false;
             // 
@@ -508,7 +508,7 @@ namespace Scutum.Hmi
             this.emptySpaceItemPager.AllowHotTrack = false;
             this.emptySpaceItemPager.Location = new System.Drawing.Point(404, 567);
             this.emptySpaceItemPager.Name = "emptySpaceItemPager";
-            this.emptySpaceItemPager.Size = new System.Drawing.Size(484, 36);
+            this.emptySpaceItemPager.Size = new System.Drawing.Size(354, 36);
             this.emptySpaceItemPager.TextSize = new System.Drawing.Size(0, 0);
             // 
             // layoutGroupPrint
@@ -526,12 +526,12 @@ namespace Scutum.Hmi
             this.layoutControlItem7,
             this.layoutControlItem8,
             this.emptySpaceItemPrint});
-            this.layoutGroupPrint.Location = new System.Drawing.Point(912, 73);
-            this.layoutGroupPrint.MaxSize = new System.Drawing.Size(260, 0);
-            this.layoutGroupPrint.MinSize = new System.Drawing.Size(240, 100);
+            this.layoutGroupPrint.Location = new System.Drawing.Point(782, 73);
+            this.layoutGroupPrint.MaxSize = new System.Drawing.Size(390, 0);
+            this.layoutGroupPrint.MinSize = new System.Drawing.Size(360, 100);
             this.layoutGroupPrint.Name = "layoutGroupPrint";
             this.layoutGroupPrint.Padding = new DevExpress.XtraLayout.Utils.Padding(6, 6, 6, 6);
-            this.layoutGroupPrint.Size = new System.Drawing.Size(260, 667);
+            this.layoutGroupPrint.Size = new System.Drawing.Size(390, 667);
             this.layoutGroupPrint.Text = "打印参数";
             // 
             // itemPrintProdOrderNo
@@ -541,7 +541,7 @@ namespace Scutum.Hmi
             this.itemPrintProdOrderNo.MaxSize = new System.Drawing.Size(0, 36);
             this.itemPrintProdOrderNo.MinSize = new System.Drawing.Size(120, 36);
             this.itemPrintProdOrderNo.Name = "itemPrintProdOrderNo";
-            this.itemPrintProdOrderNo.Size = new System.Drawing.Size(236, 36);
+            this.itemPrintProdOrderNo.Size = new System.Drawing.Size(366, 36);
             this.itemPrintProdOrderNo.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             this.itemPrintProdOrderNo.Text = "销售订单号";
             this.itemPrintProdOrderNo.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize;
@@ -555,7 +555,7 @@ namespace Scutum.Hmi
             this.layoutControlItem3.MaxSize = new System.Drawing.Size(0, 36);
             this.layoutControlItem3.MinSize = new System.Drawing.Size(120, 36);
             this.layoutControlItem3.Name = "layoutControlItem3";
-            this.layoutControlItem3.Size = new System.Drawing.Size(236, 36);
+            this.layoutControlItem3.Size = new System.Drawing.Size(366, 36);
             this.layoutControlItem3.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             this.layoutControlItem3.Text = "ERP工单号";
             this.layoutControlItem3.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize;
@@ -569,7 +569,7 @@ namespace Scutum.Hmi
             this.layoutControlItem2.MaxSize = new System.Drawing.Size(0, 36);
             this.layoutControlItem2.MinSize = new System.Drawing.Size(120, 36);
             this.layoutControlItem2.Name = "layoutControlItem2";
-            this.layoutControlItem2.Size = new System.Drawing.Size(236, 36);
+            this.layoutControlItem2.Size = new System.Drawing.Size(366, 36);
             this.layoutControlItem2.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             this.layoutControlItem2.Text = "产品编码";
             this.layoutControlItem2.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize;
@@ -583,7 +583,7 @@ namespace Scutum.Hmi
             this.layoutControlItem5.MaxSize = new System.Drawing.Size(0, 36);
             this.layoutControlItem5.MinSize = new System.Drawing.Size(120, 36);
             this.layoutControlItem5.Name = "layoutControlItem5";
-            this.layoutControlItem5.Size = new System.Drawing.Size(236, 36);
+            this.layoutControlItem5.Size = new System.Drawing.Size(366, 36);
             this.layoutControlItem5.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             this.layoutControlItem5.Text = "产品名称";
             this.layoutControlItem5.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize;
@@ -597,7 +597,7 @@ namespace Scutum.Hmi
             this.layoutControlItem4.MaxSize = new System.Drawing.Size(0, 36);
             this.layoutControlItem4.MinSize = new System.Drawing.Size(120, 36);
             this.layoutControlItem4.Name = "layoutControlItem4";
-            this.layoutControlItem4.Size = new System.Drawing.Size(236, 36);
+            this.layoutControlItem4.Size = new System.Drawing.Size(366, 36);
             this.layoutControlItem4.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             this.layoutControlItem4.Text = "数量";
             this.layoutControlItem4.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize;
@@ -611,7 +611,7 @@ namespace Scutum.Hmi
             this.itemPrintCpltQty.MaxSize = new System.Drawing.Size(0, 36);
             this.itemPrintCpltQty.MinSize = new System.Drawing.Size(120, 36);
             this.itemPrintCpltQty.Name = "itemPrintCpltQty";
-            this.itemPrintCpltQty.Size = new System.Drawing.Size(236, 36);
+            this.itemPrintCpltQty.Size = new System.Drawing.Size(366, 36);
             this.itemPrintCpltQty.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             this.itemPrintCpltQty.Text = "完工数量";
             this.itemPrintCpltQty.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize;
@@ -625,7 +625,7 @@ namespace Scutum.Hmi
             this.layoutControlItem9.MaxSize = new System.Drawing.Size(0, 36);
             this.layoutControlItem9.MinSize = new System.Drawing.Size(120, 36);
             this.layoutControlItem9.Name = "layoutControlItem9";
-            this.layoutControlItem9.Size = new System.Drawing.Size(236, 36);
+            this.layoutControlItem9.Size = new System.Drawing.Size(366, 36);
             this.layoutControlItem9.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             this.layoutControlItem9.Text = "日期";
             this.layoutControlItem9.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize;
@@ -639,7 +639,7 @@ namespace Scutum.Hmi
             this.lblLabelTemplate.MaxSize = new System.Drawing.Size(0, 36);
             this.lblLabelTemplate.MinSize = new System.Drawing.Size(120, 36);
             this.lblLabelTemplate.Name = "lblLabelTemplate";
-            this.lblLabelTemplate.Size = new System.Drawing.Size(236, 36);
+            this.lblLabelTemplate.Size = new System.Drawing.Size(366, 36);
             this.lblLabelTemplate.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             this.lblLabelTemplate.Text = "标签模板";
             this.lblLabelTemplate.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize;
@@ -654,7 +654,7 @@ namespace Scutum.Hmi
             this.layoutControlItem6.MaxSize = new System.Drawing.Size(0, 36);
             this.layoutControlItem6.MinSize = new System.Drawing.Size(120, 36);
             this.layoutControlItem6.Name = "layoutControlItem6";
-            this.layoutControlItem6.Size = new System.Drawing.Size(236, 36);
+            this.layoutControlItem6.Size = new System.Drawing.Size(366, 36);
             this.layoutControlItem6.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             this.layoutControlItem6.Text = "标签数量";
             this.layoutControlItem6.TextAlignMode = DevExpress.XtraLayout.TextAlignModeItem.CustomSize;
@@ -668,7 +668,7 @@ namespace Scutum.Hmi
             this.layoutControlItem7.MaxSize = new System.Drawing.Size(0, 44);
             this.layoutControlItem7.MinSize = new System.Drawing.Size(100, 44);
             this.layoutControlItem7.Name = "layoutControlItem7";
-            this.layoutControlItem7.Size = new System.Drawing.Size(118, 44);
+            this.layoutControlItem7.Size = new System.Drawing.Size(183, 44);
             this.layoutControlItem7.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             this.layoutControlItem7.TextSize = new System.Drawing.Size(0, 0);
             this.layoutControlItem7.TextVisible = false;
@@ -676,11 +676,11 @@ namespace Scutum.Hmi
             // layoutControlItem8
             // 
             this.layoutControlItem8.Control = this.btnPrint;
-            this.layoutControlItem8.Location = new System.Drawing.Point(118, 360);
+            this.layoutControlItem8.Location = new System.Drawing.Point(183, 360);
             this.layoutControlItem8.MaxSize = new System.Drawing.Size(0, 44);
             this.layoutControlItem8.MinSize = new System.Drawing.Size(100, 44);
             this.layoutControlItem8.Name = "layoutControlItem8";
-            this.layoutControlItem8.Size = new System.Drawing.Size(118, 44);
+            this.layoutControlItem8.Size = new System.Drawing.Size(183, 44);
             this.layoutControlItem8.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             this.layoutControlItem8.TextSize = new System.Drawing.Size(0, 0);
             this.layoutControlItem8.TextVisible = false;
@@ -690,7 +690,7 @@ namespace Scutum.Hmi
             this.emptySpaceItemPrint.AllowHotTrack = false;
             this.emptySpaceItemPrint.Location = new System.Drawing.Point(0, 404);
             this.emptySpaceItemPrint.Name = "emptySpaceItemPrint";
-            this.emptySpaceItemPrint.Size = new System.Drawing.Size(236, 207);
+            this.emptySpaceItemPrint.Size = new System.Drawing.Size(366, 207);
             this.emptySpaceItemPrint.TextSize = new System.Drawing.Size(0, 0);
             // 
             // UcPackage
